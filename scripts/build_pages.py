@@ -113,9 +113,22 @@ th { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacin
 
 
 
+HERO_GIF = {"lw_progress_1911": "The spring 1911 work month by month: each month's piece of Goldsmith Hill in place (yellow "
+             "April, orange May, red June), then gone. Blue: earth still to cut; pale: already down to today's grade. Built "
+             "from the sheet's spot heights and dated cut areas against the hill as surveyed before the work (M/1697)."}
+PANEL_CAPS = {"lw_progress_1911": ("The sheet (north up)", "Traced: spot heights coloured by height, the dated cut areas, the "
+               "giants and the top of the bulkhead", "The ground cut away by mid-1911")}
+
+
 def hero(sid, title):
     """The survey's relief render (scripts/figures/relief_make.py), when there is one: web JPEG on the card, the
     lossless PNG behind it."""
+    gif = HERE / "topography" / "renders" / f"{sid}.gif"
+    if gif.exists():                                  # an animation in place of the relief render (lw_progress_1911)
+        w, h = Image.open(gif).size
+        cap = html.escape(HERO_GIF.get(sid, ""))
+        return (f'<figure class="hero"><img loading="lazy" src="renders/{gif.name}" width="{w}" height="{h}" '
+                f'alt="{html.escape(title)}: the work month by month, animated"><figcaption>{cap}</figcaption></figure>\n')
     jpg = HERE / "topography" / "renders" / f"{sid}-relief.jpg"
     if not jpg.exists():
         return ""
@@ -229,9 +242,9 @@ def main():
 &middot; datum correction {'none' if corr == 0 else f'{corr:+.1f} ft'}<br>Placed: {html.escape(sv['position'])}; {html.escape(sv['fit'])}
 <br>Layers: {lays} &middot; <a href="../site/#{html.escape(sv['source_id'])}">the sheet in the catalogue</a></p>
 {hero(sid, sv['title'])}<div class="panels">
-<figure><a href="cards/{sid}-original.jpg"><img loading="lazy" src="cards/{sid}-original.jpg" alt="The {html.escape(sv['title'])} as printed"></a><figcaption>The sheet</figcaption></figure>
-<figure><a href="cards/{sid}-contours.jpg"><img loading="lazy" src="cards/{sid}-contours.jpg" alt="Traced contours coloured by height"></a><figcaption>Traced lines, coloured by height</figcaption></figure>
-<figure><a href="cards/{sid}-model.jpg"><img loading="lazy" src="cards/{sid}-model.jpg" alt="Reconstructed ground, shaded relief coloured by height"></a><figcaption>The ground they describe</figcaption></figure>
+<figure><a href="cards/{sid}-original.jpg"><img loading="lazy" src="cards/{sid}-original.jpg" alt="The {html.escape(sv['title'])} as printed"></a><figcaption>{PANEL_CAPS.get(sid, ("The sheet",))[0]}</figcaption></figure>
+<figure><a href="cards/{sid}-contours.jpg"><img loading="lazy" src="cards/{sid}-contours.jpg" alt="Traced contours coloured by height"></a><figcaption>{PANEL_CAPS.get(sid, ("", "Traced lines, coloured by height"))[1]}</figcaption></figure>
+<figure><a href="cards/{sid}-model.jpg"><img loading="lazy" src="cards/{sid}-model.jpg" alt="Reconstructed ground, shaded relief coloured by height"></a><figcaption>{PANEL_CAPS.get(sid, ("", "", "The ground they describe"))[2]}</figcaption></figure>
 </div></section>""")
     cards = "".join(cards)
     topo = f"""
@@ -250,7 +263,7 @@ source &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/
 ground from these surveys. Under Show, tick <b>Survey coverage</b> to outline each survey on the ground; tap an
 outline's label for its card.</p>
 <figure class="overview"><a href="overview.jpg"><img src="overview.jpg" alt="Every survey's traced contours, coloured by height, over today's ground, each titled on its own lines"></a>
-<figcaption>Seven surveys, 1896&ndash;1910, on today's ground: every traced line on one height scale over the 2025
+<figcaption>Eight surveys, 1896&ndash;1911, on today's ground: every traced line on one height scale over the 2025
 aerial photograph and the lidar bare earth. Each title sits on the part of the map that drawing supplies.</figcaption></figure>
 <h2>The surveys</h2>
 <div class="scroll"><table><thead><tr><th>Survey</th><th>Date</th><th>Interval</th><th>Datum correction</th><th>Features</th></tr></thead>

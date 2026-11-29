@@ -62,12 +62,12 @@ SCANS = {   # survey_id: (image, georeference kind, georeference file, shift E, 
 SHORT = {   # overview titles
     "usgs_1896": "USGS 1896", "huber_1902": "Huber & Maxwell 1902", "olmsted_p6_1903": "Olmsted plan 6, 1903",
     "m1698_1906": "Blytheswood 1906", "m1697_westover": "Westover c.1906-10", "job5174_1910": "Balch's Gulch 1910",
-    "forestry_ext_c1910": "Forestry Ext. c.1910",
+    "forestry_ext_c1910": "Forestry Ext. c.1910", "lw_progress_1911": "Westover progress 1911",
 }
 ANCHOR = {   # where each overview title sits (EPSG:2913 ft): on the main body of that survey's lines, placed by hand
     "huber_1902": (7635046, 692771), "olmsted_p6_1903": (7637262, 690178), "job5174_1910": (7635612, 689565),
     "usgs_1896": (7634103, 688716), "forestry_ext_c1910": (7633019, 687679), "m1698_1906": (7634716, 687396),
-    "m1697_westover": (7636178, 686972),
+    "m1697_westover": (7636178, 686972), "lw_progress_1911": (7635560, 688130),
 }
 TURN = {"m1697_westover"}   # sheets photographed on their side: panels turned 90 degrees clockwise so north is up
 CARD_CROP = {"forestry_ext_c1910": (0.063, 0.134, 0.927, 0.900)}   # never show beyond (fractions of the scan)
@@ -285,7 +285,8 @@ def overview(W=1800):
     f = dict(zip(m["fields"], d))
     dates = dict(zip(f["survey_id"], f["date"]))
     feats = {sid: features(sid) for sid in f["survey_id"]}
-    P = np.vstack([np.asarray(part.coords) for fs in feats.values() for q, _ in fs for part in getattr(q, "geoms", [q])])
+    P = np.vstack([np.asarray((part.exterior if part.geom_type == "Polygon" else part).coords)
+                   for fs in feats.values() for q, _ in fs for part in getattr(q, "geoms", [q])])
     frame = (P[:, 0].min() - 350, P[:, 0].max() + 350, P[:, 1].min() - 350, P[:, 1].max() + 350)
     fw, fh = frame[1] - frame[0], frame[3] - frame[2]
     H = int(W * fh / fw)
@@ -310,6 +311,9 @@ def overview(W=1800):
             for part in getattr(q, "geoms", [q]):
                 if part.geom_type == "Point":
                     ax.plot(part.x, part.y, ".", color=col, ms=1.6)
+                elif part.geom_type == "Polygon":           # the 1911 progress map's dated cut areas
+                    x, y = part.exterior.xy
+                    ax.plot(x, y, color="white", lw=0.8, ls=(0, (3, 2)))
                 else:
                     x, y = part.xy
                     ax.plot(x, y, color=col, lw=0.45)
