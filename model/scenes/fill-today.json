@@ -1,0 +1,36 @@
+{
+ "id": "fill-today",
+ "title": "The filled lake today",
+ "summary": "The rail yard on the north arm and the industrial district on the fill, on the 2019 lidar.",
+ "date": "2025",
+ "terrain": "today",
+ "layers": {
+  "city": true,
+  "rivers": true,
+  "streets": true,
+  "rails": true,
+  "backdrop": true
+ },
+ "detail": {
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7634000,
+   693900,
+   30
+  ],
+  "position": [
+   7637900,
+   689800,
+   2700
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "DOGAMI 2019 lidar",
+  "Streets: OpenStreetMap"
+ ]
+}

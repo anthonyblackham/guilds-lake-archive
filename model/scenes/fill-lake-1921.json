@@ -1,0 +1,33 @@
+{
+ "id": "fill-lake-1921",
+ "title": "Guild's Lake before the dredges",
+ "summary": "The lake bed in 1921, before the Port's dredge fill: the sluicers' ground along the south shore, Kittredge Lake to the north-west.",
+ "date": "1921",
+ "terrain": "c1902_05",
+ "layers": {
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "grounds": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7634000,
+   693900,
+   30
+  ],
+  "position": [
+   7637900,
+   689800,
+   2700
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Huber & Maxwell 1902; Olmsted plan 6",
+  "DOGAMI 2019 lidar"
+ ]
+}

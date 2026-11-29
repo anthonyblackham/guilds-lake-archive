@@ -119,6 +119,31 @@
    ]
   },
   {
+   "id": "fill",
+   "label": "Filling Guild's Lake",
+   "kind": "Story",
+   "title": "Filling Guild's Lake",
+   "line": "1921-1929: the Port of Portland's dredges pump the Willamette into the lake for the railroads' freight terminal and then for the landowners. Here the lake bed stands as it was in 1921.",
+   "xy": [
+    7632700,
+    695100
+   ],
+   "scene": "fill-lake-1921",
+   "href": "../stories/fill/",
+   "go": "Read the story",
+   "story": "fill",
+   "places": [
+    {
+     "label": "How deep it was filled",
+     "scene": "fill-change"
+    },
+    {
+     "label": "The filled lake today",
+     "scene": "fill-today"
+    }
+   ]
+  },
+  {
    "id": "lake",
    "label": "Guild's Lake before the fill",
    "kind": "Maps & data",

@@ -176,7 +176,7 @@ def main():
   <a class="door" href="site/"><span class="k">Sources</span><h3>The catalogue</h3>
     <p>{n_sources:,} photographs, maps, surveys, letters and newspaper pages, each linked to the archive that holds the original.</p></a>
   <a class="door" href="stories/"><span class="k">Stories</span><h3>Illustrated write-ups</h3>
-    <p>What the sources say, told with maps and pictures: Lafe Pence and the Scotch Nubbin, Lewis-Wiley and Westover Terraces, and Lincoln Beachey's airship flight over Portland.</p></a>
+    <p>What the sources say, told with maps and pictures: Lafe Pence and the Scotch Nubbin, Lewis-Wiley and Westover Terraces, the dredges that filled the lake, and Lincoln Beachey's airship flight over Portland.</p></a>
   <a class="door" href="topography/"><span class="k">Maps &amp; data</span><h3>Historic topography</h3>
     <p>The ground before it was cut and filled: {len(surveys)} surveys traced into {n_features:,} contours and spot heights, free to download (CC BY 4.0).</p></a>
   <a class="door" href="fair/"><span class="k">The fair</span><h3>The 1905 Exposition</h3>
@@ -197,6 +197,10 @@ def main():
     <div class="meta">Draft &middot; five chapters &middot; 1909-1914</div>
     <p>Two Seattle regraders wash Goldsmith Hill down a half-mile flume into Guild's Lake and sell the terraces it
     leaves: the pumps and trestle, the Olmsted plan, the money troubles, and the hill measured against the old survey.</p></div>
+  <div class="item"><h3><a href="fill/">Filling Guild's Lake</a></h3>
+    <div class="meta">Draft &middot; five chapters &middot; 1921-1929</div>
+    <p>The Port of Portland digs a new channel round Swan Island and pumps the river bottom into the lake: the railroads'
+    terminal, the dredge Tualatin's record month, the owners' fill priced tract by tract, and what it all added up to.</p></div>
   <div class="item"><h3><a href="airship/">Over Portland by Airship</a></h3>
     <div class="meta">Draft &middot; four chapters &middot; September 1905</div>
     <p>Lincoln Beachey, an 18-year-old aeronaut, flies an airship from the Exposition to the roof of the Chamber of
@@ -302,7 +306,7 @@ describe as shaded relief in the same colours. Click any panel for the full-size
     drains to a mud flat. <a href="../stories/pence/">Lafe Pence</a> buys the grounds and starts sluicing the hills.</li>
   <li><span class="yr">1909&ndash;14</span><a href="../stories/westover/">Lewis-Wiley</a> washes the hill under Westover Terraces into the lake bed, and
     subdivisions spread over the hills around the old grounds.</li>
-  <li><span class="yr">1920s</span>The Port of Portland pumps river silt over the rest of the lake, and the industrial
+  <li><span class="yr">1920s</span>The Port of Portland <a href="../stories/fill/">pumps river silt</a> over the rest of the lake, and the industrial
     district rises on the fill.</li>
 </ul>
 
@@ -330,6 +334,8 @@ describe as shaded relief in the same colours. Click any panel for the full-size
     <p>The promoter who bought the fair for scrap and set out to wash the hills into the lake.</p></a>
   <a class="door" href="../stories/westover/"><span class="k">Story</span><h3>Westover Terraces</h3>
     <p>Lewis-Wiley wash Goldsmith Hill into the lake and sell the terraces it leaves, 1909-1914.</p></a>
+  <a class="door" href="../stories/fill/"><span class="k">Story</span><h3>Filling Guild's Lake</h3>
+    <p>The Port's dredges pump the Willamette into the lake for the railroads and the landowners, 1921-1929.</p></a>
   <a class="door" href="../stories/airship/"><span class="k">Story</span><h3>Over Portland by Airship</h3>
     <p>Lincoln Beachey flies from the Aeronautic Concourse to a downtown roof and back, 26 September 1905.</p></a>
   <a class="door" href="../topography/"><span class="k">Maps &amp; data</span><h3>Historic topography and water</h3>

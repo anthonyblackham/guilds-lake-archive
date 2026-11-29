@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filling Guild&#x27;s Lake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f4efe4; --panel: #fbf8f1; --ink: #2a241c; --muted: #6d6354; --rule: #d9cfbd; --accent: #2f5f62; --badge: #8a5a2b;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.62 var(--serif) }
+a { color: var(--accent) }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 0 80px;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)) }
+.top { font: 13px var(--sans); padding-block: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--rule) }
+.top a { text-decoration: none }
+header { padding-block: 48px 28px }
+header h1 { font: 600 clamp(32px, 6vw, 48px)/1.08 var(--serif); margin: 0 0 12px; letter-spacing: -0.015em; text-wrap: balance }
+header p.sub { font: italic 21px/1.4 var(--serif); color: var(--muted); margin: 0 }
+.status { font: 500 12px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--badge); margin-top: 18px }
+h2 { font: 600 28px/1.2 var(--serif); margin: 56px 0 4px; text-wrap: balance }
+p.when { font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 22px }
+p { margin: 0 0 1.05em }
+p a { text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 2px; font-size: 0.86em; font-family: var(--sans) }
+figure.fig { margin: 34px calc(50% - min(50vw - 18px, 560px)); }
+figure.fig.narrow { margin-left: auto; margin-right: auto; max-width: 640px }
+figure.fig.small { margin-left: auto; margin-right: auto; max-width: 360px }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--panel) }
+figcaption { font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 10px auto 0; max-width: 720px }
+figcaption strong { color: var(--ink) }
+figcaption a { font-size: inherit }
+.keynum { margin: 36px 0; padding: 18px 22px; border-left: 3px solid var(--badge); background: var(--panel); font: 16px/1.5 var(--sans) }
+.keynum span { display: block; font: 600 30px/1.15 var(--serif); color: var(--ink); margin-bottom: 4px }
+/* a list of times (<ol class="timeline">), newspaper cards (<div class="papers">), an embedded model view (<div class="loop">) */
+.timeline { margin: 30px 0; padding: 0; list-style: none; font: 15px/1.45 var(--sans); border-left: 3px solid var(--badge); background: var(--panel) }
+.timeline li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 12px; padding: 8px 18px }
+.timeline li + li { border-top: 1px solid var(--rule) }
+.timeline b { font: 600 15px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums }
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 26px 0 }
+.paper { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px;
+  text-decoration: none; color: var(--ink); min-width: 0 }
+.paper:hover { border-color: var(--accent) }
+.paper .src { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.09em; color: var(--badge) }
+.paper .hd { font: 600 18px/1.25 var(--serif); text-wrap: balance }
+.paper .what { font: 14px/1.45 var(--sans); color: var(--muted) }
+.paper .go { font: 600 13px var(--sans); color: var(--accent); margin-top: auto }
+.loop { margin: 34px calc(50% - min(50vw - 18px, 560px)) }
+.loop .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); background: var(--panel); overflow: hidden }
+.loop iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+.loop .wait { position: absolute; inset: 0; display: grid; place-items: center; font: italic 16px var(--serif); color: var(--muted) }
+.loop .row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 10px auto 0; max-width: 720px }
+.loop .row a { font-weight: 600 }
+@media (max-width: 560px) { .loop .frame { aspect-ratio: 4 / 5 } }
+</style>
+<style>.model a { display: inline-block; margin-top: 10px; font: 600 14px var(--sans, system-ui); color: var(--accent, #2f5f62) }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><span><a href="../../">Guild's Lake Archive</a> &nbsp;/&nbsp; <a href="../">Stories</a></span><a href="../../site/">Sources</a></nav>
+  <header>
+    <h1>Filling Guild&#x27;s Lake</h1>
+    <p class="sub">How the Port of Portland pumped the Willamette into Guild&#x27;s Lake for the railroads and the landowners, 1921-1929</p>
+    <p class="status">Draft. All five chapters, for review; 1923-1929 rest on one secondary source.</p>
+    <p class="model"><a href="../../model/#pin-fill">See it in the 3D model &rarr;</a></p>
+  </header>
+  <main>
+<p>Lafe Pence and then Lewis-Wiley set out to fill Guild's Lake by washing the West Hills into it. Between them they
+filled its edges. The lake itself was buried by something larger: the Port of Portland's dredges, digging a new ship
+channel round Swan Island and pumping the river bottom through pipes laid across the Willamette on pontoons. In a
+single month of 1922 one dredge put more earth into the lake than Pence's flumes had moved in all his years of sluicing.</p>
+<h2>1. The lake the sluicers left</h2>
+<p class="when">1906 to 1921</p>
+
+<p>After the fair the lake went back to what it had been: a shallow, reedy basin between the hills and the railroad
+embankment along the river, full in the winter rains and half dry by late summer. Lewis-Wiley's spoil had built new
+ground along its south shore, which they laid out in streets as the "Industrial Center", but by 1911 they had filled
+only about 12 of their 60 lake acres (<a href="../westover/">Westover Terraces</a>). Most of the lake bed was still open.</p>
+<p>In 1921 and 1922 the city laid the Balch Gulch trunk sewer straight across it, a concrete pipe in a sheet-piled
+trench, to carry Balch Creek out to the river (Figure 1.1). It was built on the bare lake bottom. Within
+four years the fill that buried it would heave it out of line.</p>
+<figure class="fig" id="fig-ch1-sewer-1922"><a href="figures/ch1-sewer-1922.jpg"><img loading="lazy" src="figures/ch1-sewer-1922.jpg" alt=""></a><figcaption><strong>Figure 1.1.</strong> The Balch Gulch trunk sewer under construction, looking north across Guild's Lake from
+the O.W.I. roadway, 1922: the pipe runs out across the drained lake bed toward the open water, with the railroad
+embankment and the river beyond. City of Portland Archives &amp; Records Center, A2001-008.05.
+<a href="../../site/#pdx-archives-a2001-008-05-balch-gulch-sewer-across-guilds-lake">Catalogue entry</a></figcaption></figure>
+
+<h2>2. The railroads and the channel</h2>
+<p class="when">1921</p>
+
+<p>The push came from the railroads. In 1921 the Union Pacific, Southern Pacific, Northern Pacific and Great Northern
+agreed to build a joint freight terminal for Portland, and they chose Guild's Lake for it. The Union Pacific's
+Portland Terminal Investment Company already owned about 220 acres there, most of it the lake's north arm, and the
+yards were to go on that. But the north arm was water and mud. The railroads needed it filled "up to trackage level",
+and the only practical source of that much earth was the river
+(<a href="../../site/#news-oregon-journal-1921-03-05-p1-port-dredging-guilds-lake-terminal-west-c">Journal, 5 Mar 1921</a>).</p>
+<p>The Port of Portland had its own reason to dredge. Ships coming up the Willamette had to use the narrow, crooked
+channel east of Swan Island, with a "dreaded turn" at its lower end. A new channel west of the island would give them
+a straight run into the harbor, and the spoil from digging it could be sold. The railroads' contracts were signed in
+July (<a href="../../site/#news-sunday-oregonian-1921-07-17-s1-p1-lines-to-spend-large-sums-guilds-lak">Oregonian, 17 Jul 1921</a>),
+and on 7 December the Port commission closed the deal at a special meeting: the Port would dig a channel 300 feet wide
+round the west side of Swan Island and fill the terminal company's land to elevation 30, at the railroads' expense
+(<a href="../../site/#news-oregonian-1921-12-08-p22-fill-for-railway-terminal-practically-arrange">Oregonian, 8 Dec 1921</a>). The next
+day it voted to buy Swan Island itself for $120,677
+(<a href="../../site/#news-oregon-journal-1921-12-08-p1-port-buys-swan-island">Journal, 8 Dec 1921</a>).</p>
+<p>The Port's president, Frank M. Warren, set out the arithmetic. The cut would move some 4,500,000 cubic yards. A
+million of them would go to the Northern Pacific Terminal Company for $80,000, "carried in pontoon-sustained pipe
+lines directly to the Guilds lake railroad property", and he hoped to sell nearly all the rest, so that the new
+channel and the island would not cost the taxpayers "a penny"
+(<a href="../../site/#news-oregon-journal-1921-12-09-p1-west-channel-dredging-million-yards-to-te">Journal, 9 Dec 1921</a>).</p>
+<div class="keynum"><span>8 cents a yard</span>: what the railroads paid the Port for a million cubic yards of river
+bottom, delivered by pipe onto their land.</div>
+
+<h2>3. The dredge Tualatin</h2>
+<p class="when">February to December 1922</p>
+
+<p>The Port sent the Tualatin, one of its suction dredges, to the terminal fill in February 1922
+(<a href="../../site/#news-sunday-oregonian-1922-02-05-s1-p18-tualatin-to-start-guilds-lake-fill">Oregonian, 5 Feb 1922</a>). A suction
+dredge cuts into the river bottom and pumps it up as a slurry, most of it water, through a pipe floating on pontoons.
+The Tualatin's line crossed the Willamette and ran under the railroad embankment into the lake. By March she was
+"making good progress on the fill at the North Pacific terminal on Guilds lake bottom"
+(<a href="../../site/#news-oregon-journal-1922-03-21-p15-tualatin-progress-north-pacific-terminal">Journal, 21 Mar 1922</a>).</p>
+<p>In April she set a record (Figure 3.1). In 420 working hours she dug 746,545 cubic yards of mud and sand
+from the west channel and pumped it 2,400 feet onto the terminal site, lifting it 25 feet; her best day was 46,555
+yards. A crew of 55 on the dredge and 38 ashore kept her going in three eight-hour shifts. The Journal reckoned the
+month's spoil would fill 10,321,357 wheelbarrows
+(<a href="../../site/#news-oregon-sunday-journal-1922-05-07-p22-dredger-makes-worlds-record">Journal, 7 May 1922</a>).</p>
+<figure class="fig narrow" id="fig-ch3-record-1922"><a href="figures/ch3-record-1922.jpg"><img loading="lazy" src="figures/ch3-record-1922.jpg" alt=""></a><figcaption><strong>Figure 3.1.</strong> "Dredger Makes World's Record: Material Dumped in April 746,545 Cubic Yards; Would Fill
+10,321,357 Wheelbarrows." Oregon Sunday Journal, 7 May 1922, p. 22.
+<a href="../../site/#news-oregon-sunday-journal-1922-05-07-p22-dredger-makes-worlds-record">Catalogue entry</a></figcaption></figure>
+
+<p>The lake bottom did not take it quietly. The same article lists the delays: sticks and sunken debris clogging the
+pumps, and "broken discharge pipelines as a result of sudden sinking of the bottom in several places under the filled
+area". The weight of the new sand was breaking through the old lake bed, and more fill had to go in to make up the
+holes. Through all of it the work went on round the clock; by early May the fill was three-quarters done, 1,214,145 of
+its 1,500,000 cubic yards placed in 49 working days. In mid-June the Tualatin finished her part, and the dredge
+Portland filled the last corner
+(<a href="../../site/#news-oregonian-1922-06-15-p14-tualatin-finishes-terminal-fill">Oregonian, 15 Jun 1922</a>).</p>
+<p>By July men and teams were grading the new ground for track and a roundhouse was going up on it (Figure
+3.2). At the end of the year the Journal counted 1,500,000 yards in the terminal fill, half again what
+had been contracted, and 10 miles of track on top of it, enough for 600 freight cars
+(<a href="../../site/#news-oregon-sunday-journal-1922-12-31-p88-terminal-year-huge-fill-made">Journal, 31 Dec 1922</a>).</p>
+<figure class="fig narrow" id="fig-ch3-terminal-1922"><a href="figures/ch3-terminal-1922.jpg"><img loading="lazy" src="figures/ch3-terminal-1922.jpg" alt=""></a><figcaption><strong>Figure 3.2.</strong> "Business Club Heads Inspect Port". Top: members of the Presidents' Council and port
+executives watching the dredge Columbia at work. Middle: the new roundhouse under construction on the Guild's Lake
+terminal. Bottom: men and teams grading the fill for track. Oregon Sunday Journal, 2 Jul 1922, p. 4.
+<a href="../../site/#news-oregon-sunday-journal-1922-07-02-p4-guilds-lake-terminal-fill-complete">Catalogue entry</a></figcaption></figure>
+
+<div class="keynum"><span>746,545 cubic yards</span> pumped into the lake by one dredge in April 1922: more in a month
+than Lafe Pence's flumes had moved in all.</div>
+
+<h2>4. The owners' fill</h2>
+<p class="when">1922 to 1929</p>
+
+<p>The terminal was one corner of the lake. The rest belonged to a few dozen owners, and the Port had millions of yards
+still to dig. In April 1922 the owners organised and named a committee to work out terms with the Port commission
+(<a href="../../site/#news-sunday-oregonian-1922-04-16-s1-p21-guilds-lake-owners-fill-swan-island">Oregonian, 16 Apr 1922</a>). That
+September the Port surveyed the lake bed and priced the job tract by tract (Figure 4.1).</p>
+<figure class="fig" id="fig-ch4-survey-1922"><a href="figures/ch4-survey-1922.jpg"><img loading="lazy" src="figures/ch4-survey-1922.jpg" alt=""></a><figcaption><strong>Figure 4.1.</strong> "The Port of Portland: Topographic Map of Guild's Lake", surveyed September 1922, signed
+by James H. Polhemus, general manager and chief engineer. The lake's channels meander through the middle; each owner's
+tract is lettered, with its acreage and the cubic yards needed to fill it to +32; the proposed West Channel crosses
+the top, and the Summary of Quantities is at the lower left. City of Portland Archives &amp; Records Center (record
+3903538). <a href="../../site/#map-pop-topographic-map-of-guilds-lake-sheet">Catalogue entry</a></figcaption></figure>
+
+<p>The survey's table puts the whole job at 9,036,530 cubic yards over 345 acres, to elevation +32 (Figure
+4.2). More than half of it was the Portland Terminal Investment Company's. Three tracts in the middle of
+the lake carry no owner's name in the table or on the map, but a faint, erased label across them reads "...SMITH
+GUILD ... 21.04 A.", and the three add up to exactly 21.04 acres. In 1922, it seems, part of the lake still belonged
+to the Guild family, whose name it carried.</p>
+<figure class="fig" id="fig-ch4-owners-1922"><a href="figures/ch4-owners-1922.jpg"><img loading="lazy" src="figures/ch4-owners-1922.jpg" alt=""></a><figcaption><strong>Figure 4.2.</strong> The fill each owner needed, from the survey's "Summary of Quantities": cubic yards to
++32 within each tract, and the extra fill for the slopes outside it. The unnamed tracts G, H1 and I1 are those under
+the erased "...SMITH GUILD ... 21.04 A." label. Made for this story from the Port of Portland's September 1922 survey;
+every column of the transcription adds up to the printed totals.</figcaption></figure>
+
+<p>The terms were agreed that autumn. The Port would fill the first district, about 12,000,000 cubic yards from the west
+channel, and in return take a strip of waterfront 2,200 feet long at its south end. The owners redrew their own
+boundaries among themselves to make the strip, with a 100-foot street behind it. Owners to the north were already
+asking for a second district on the same terms
+(<a href="../../site/#news-oregonian-1922-11-10-p16-owners-negotiate-with-port-for-fills">Oregonian, 10 Nov 1922</a>;
+<a href="../../site/#news-oregon-journal-1922-11-10-p13-port-negotiates-extension-of-filling">Journal, 10 Nov 1922</a>).</p>
+<p>The rest of the story comes from Kathleen Tucker's history of the fill, which draws on the Port's own files (Kathleen
+D. Tucker, "We Want Smokestacks and Not Swamps": Filling in Portland's Guild's Lake, 1906-1925, MA thesis, Portland
+State University, 2005). In 1923 a second contract carried the fill north over 400 acres to the railroad bridge at
+Bridgeport, taking in Kittredge Lake. Not every owner wanted it. Percy Blyth, John Kiernan and the Therkelsen
+Investment Company tried to keep the Port off their land and lost; where owners stayed out, the Port built bulkheads
+round them and filled to the line, which left one owner's dry ground under water. The fill blocked the runoff from
+the hills: a street on the hillside above slid out twice, and in December 1925 the settling lake bed heaved and broke
+the trunk sewer across it, which the city replaced with a wooden flume. The Port finished the first district in 1926.
+By 1929 it had pumped some 25 million cubic yards of river silt over 1,300 acres, from Guild's Lake to Bridgeport, and
+900 of those acres still stood empty.</p>
+<h2>5. What's left</h2>
+<p class="when">1929 to today</p>
+
+<p>The model can measure what all of this added up to (Figure 5.1). Inside the lake's 1902 shoreline the
+ground now stands a median 28.5 feet higher than it did before the fair: about 11.7 million cubic yards, from Pence's
+flumes, Lewis-Wiley's trestle and the Port's dredges together. Today's ground there sits at about 34.7 feet on the
+city datum, close to the "elevation of railroad track" the Olmsted letters gave as the target in 1909. The 1922
+survey will make it possible to split that total between the sluicers and the dredges, once its contours are traced.</p>
+<figure class="fig" id="fig-ch5-fill-depth"><a href="figures/ch5-fill-depth.jpg"><img loading="lazy" src="figures/ch5-fill-depth.jpg" alt=""></a><figcaption><strong>Figure 5.1.</strong> How far the ground has been raised since the 1902-05 surveys, with Guild's Lake's 1852
+and August 1902 shorelines and Kittredge Lake as the Port surveyed it in December 1922. The deepest fill is over the
+old lake bed; the pale island in the middle is the fair's peninsula, which stood above the water. The map covers only
+the ground the historic surveys reach. Made for this story from the 2019 Oregon lidar and the Huber &amp; Maxwell (1902)
+and Olmsted (c. 1903) surveys traced for this archive; shorelines from the archive's historic hydrography.</figcaption></figure>
+
+<p>For years the fill was mostly sand and scrub. The Depression held off the industrial district its promoters had
+promised, and the first large use of the new ground was a housing project: Guild's Lake Courts, built in 1942-43 for
+shipyard workers, with some 2,400 units and a peak of about 10,000 residents in 1945. It sheltered families flooded out
+of Vanport in 1948 and was pulled down in 1951 (Tanya Lyn March, Guild's Lake Courts: An Impermanent Housing Project,
+MA thesis, Portland State University, 2010). Industry came in the 1950s. Today the railroads' Lake Yard covers the
+north arm they filled first, and St. Helens Road still bends along the line of a shore that is no longer there.</p>
+<div class="keynum"><span>About 11.7 million cubic yards</span> inside the 1902 shoreline, by the model: the ground
+raised a median 28.5 feet, from lake bed to rail yard.</div>
+  </main>
+</div>
+</body>
+</html>

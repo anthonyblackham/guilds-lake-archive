@@ -124,5 +124,23 @@
   "title": "Westover Terraces today",
   "summary": "The terraces and Westover Road where the hill stood, on the 2019 lidar.",
   "kind": "3d"
+ },
+ {
+  "id": "fill-lake-1921",
+  "title": "Guild's Lake before the dredges",
+  "summary": "The lake bed in 1921, before the Port's dredge fill: the sluicers' ground along the south shore, Kittredge Lake to the north-west.",
+  "kind": "3d"
+ },
+ {
+  "id": "fill-change",
+  "title": "How deep the lake was filled",
+  "summary": "Orange: the ground raised since the 1902-05 surveys, a median 28.5 ft inside the 1902 shoreline, about 11.7 million cubic yards.",
+  "kind": "3d"
+ },
+ {
+  "id": "fill-today",
+  "title": "The filled lake today",
+  "summary": "The rail yard on the north arm and the industrial district on the fill, on the 2019 lidar.",
+  "kind": "3d"
  }
 ]

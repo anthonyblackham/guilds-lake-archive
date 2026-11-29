@@ -328,7 +328,7 @@ instead (Olmsted job 3740). It went into the King's Heights gulch, filled as muc
 ([Journal, 17 Nov 1912](cat:news-oregon-sunday-journal-1912-11-17-p18-westover-scenic-auto-drives-giant)), into the
 ravines on the property, and, after 1913, onto streets and lots in the new industrial district on the lake. The
 fills were hard: in 1914 Lewis pointed to two houses, one built on 30 feet of fill and one on 70, that had not
-settled at all. The hill filled only part of the lake. The Port of Portland finished the job in the 1920s with silt
+settled at all. The hill filled only part of the lake. The Port of Portland [finished the job](../fill/) in the 1920s with silt
 pumped from the Willamette's new channel past Swan Island; the hillside sluicing, Pence's and Lewis-Wiley's together,
 put in perhaps 3.5 million of the roughly 11.7 million cubic yards now inside the 1902 shoreline (estimated from the
 model).

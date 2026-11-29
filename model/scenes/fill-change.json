@@ -1,0 +1,31 @@
+{
+ "id": "fill-change",
+ "title": "How deep the lake was filled",
+ "summary": "Orange: the ground raised since the 1902-05 surveys, a median 28.5 ft inside the 1902 shoreline, about 11.7 million cubic yards.",
+ "date": "1921",
+ "terrain": "c1902_05",
+ "ground": "change",
+ "layers": {
+  "rivers": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7634000,
+   693900,
+   30
+  ],
+  "position": [
+   7637900,
+   689800,
+   2700
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Huber & Maxwell 1902; Olmsted plan 6",
+  "DOGAMI 2019 lidar"
+ ]
+}
