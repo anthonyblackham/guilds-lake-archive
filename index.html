@@ -31,6 +31,14 @@ h2 { font: 600 24px/1.2 var(--serif); margin: 40px 0 10px }
 .door h3 { font: 600 22px/1.2 var(--serif); margin: 6px 0 8px; color: var(--ink) }
 .door p { margin: 0; font: 14.5px/1.5 var(--sans); color: var(--muted) }
 .door.soon { opacity: 0.6; pointer-events: none }
+.model3d { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; font: 14.5px/1.5 var(--sans); color: var(--muted) }
+.model3d a { font-weight: 600; margin-right: 6px }
+/* the model's door: full width, with a still of the model's opening view */
+.door.feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); padding: 0;
+  overflow: hidden }
+.door.feature img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9 }
+.door.feature .txt { padding: 22px 22px 20px; align-self: center }
+@media (max-width: 640px) { .door.feature { grid-template-columns: 1fr } }
 .list { display: grid; gap: 14px }
 .item { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px }
 .item h3 { font: 600 20px/1.25 var(--serif); margin: 0 0 4px }
@@ -92,6 +100,10 @@ th { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacin
 <header><h1>Guild's Lake Archive</h1><p>Sources, stories and maps for Guild's Lake, the 1905 Lewis and Clark Exposition grounds, and their subsequent development.</p></header>
 <main>
 <div class="doors">
+  <a class="door feature" href="model/"><img src="model/preview.jpg" alt="The 3D model's opening view: Guild's Lake and the exposition in 1905, with the West Hills behind and a pin for each story" width="1120" height="602">
+    <div class="txt"><span class="k">3D model</span><h3>Guild's Lake in 1905</h3>
+    <p>The fair, the lake and the West Hills in three dimensions, with a pin for each story. Change the date, lay old
+    maps and aerials over the ground, and see what was cut and filled.</p></div></a>
   <a class="door" href="site/"><span class="k">Sources</span><h3>The catalogue</h3>
     <p>2,135 photographs, maps, surveys, letters and newspaper pages, each linked to the archive that holds the original.</p></a>
   <a class="door" href="stories/"><span class="k">Stories</span><h3>Illustrated write-ups</h3>

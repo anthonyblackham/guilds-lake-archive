@@ -46,6 +46,14 @@ h2 { font: 600 24px/1.2 var(--serif); margin: 40px 0 10px }
 .door h3 { font: 600 22px/1.2 var(--serif); margin: 6px 0 8px; color: var(--ink) }
 .door p { margin: 0; font: 14.5px/1.5 var(--sans); color: var(--muted) }
 .door.soon { opacity: 0.6; pointer-events: none }
+.model3d { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; font: 14.5px/1.5 var(--sans); color: var(--muted) }
+.model3d a { font-weight: 600; margin-right: 6px }
+/* the model's door: full width, with a still of the model's opening view */
+.door.feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); padding: 0;
+  overflow: hidden }
+.door.feature img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9 }
+.door.feature .txt { padding: 22px 22px 20px; align-self: center }
+@media (max-width: 640px) { .door.feature { grid-template-columns: 1fr } }
 .list { display: grid; gap: 14px }
 .item { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px }
 .item h3 { font: 600 20px/1.25 var(--serif); margin: 0 0 4px }
@@ -161,6 +169,10 @@ def main():
     crumbs_home = [("Guild's Lake Archive", None)]
     doors = f"""
 <div class="doors">
+  <a class="door feature" href="model/"><img src="model/preview.jpg" alt="The 3D model's opening view: Guild's Lake and the exposition in 1905, with the West Hills behind and a pin for each story" width="1120" height="602">
+    <div class="txt"><span class="k">3D model</span><h3>Guild's Lake in 1905</h3>
+    <p>The fair, the lake and the West Hills in three dimensions, with a pin for each story. Change the date, lay old
+    maps and aerials over the ground, and see what was cut and filled.</p></div></a>
   <a class="door" href="site/"><span class="k">Sources</span><h3>The catalogue</h3>
     <p>{n_sources:,} photographs, maps, surveys, letters and newspaper pages, each linked to the archive that holds the original.</p></a>
   <a class="door" href="stories/"><span class="k">Stories</span><h3>Illustrated write-ups</h3>
@@ -230,6 +242,9 @@ on the sheet and its height on the City of Portland datum, how it was traced, an
 &nbsp; <span class="note">GeoPackage, {(HERE / "gis" / "historic_hydrography.gpkg").stat().st_size / 1e6:.1f} MB &middot;
 Guild's Lake in 1852, 1902 and 1905, Balch Creek then and now, and the Pence flumes and canal, each with its date and
 source &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/blob/main/gis/README.md#historic-hydrography">README</a></span></p>
+<p class="model3d"><a href="../model/#pin-lake">See the ground in the 3D model &rarr;</a> The model builds its historic
+ground from these surveys. Under Show, tick <b>Survey coverage</b> to outline each survey on the ground; tap an
+outline's label for its card.</p>
 <figure class="overview"><a href="overview.jpg"><img src="overview.jpg" alt="Every survey's traced contours, coloured by height, over today's ground, each titled on its own lines"></a>
 <figcaption>Seven surveys, 1896&ndash;1910, on today's ground: every traced line on one height scale over the 2025
 aerial photograph and the lidar bare earth. Each title sits on the part of the map that drawing supplies.</figcaption></figure>
@@ -296,14 +311,15 @@ describe as shaded relief in the same colours. Click any panel for the full-size
   <a class="door" href="grounds/"><span class="k">Map &amp; photographs</span><h3>The Official Ground Plan</h3>
     <p>The fair's own 1905 map with a pin for every building: its photographs, floor plans and heights, galleries by
     theme, and the spots where the cameras stood.</p></a>
+  <a class="door" href="../model/#pin-fair"><span class="k">3D model</span><h3>The fair in 3D</h3>
+    <p>The grounds, the lake and the hills in three dimensions, with the airship flying its loop over the Aeronautic
+    Concourse.</p></a>
 </div>
 
 <h2>Coming to this page</h2>
 <div class="doors">
   <div class="door soon"><span class="k">Data</span><h3>Fair buildings</h3>
     <p>The footprints as a free GeoPackage, with names, concessions and sources.</p></div>
-  <div class="door soon"><span class="k">Model</span><h3>The fair in 3D</h3>
-    <p>The grounds, the lake and the hills in three dimensions.</p></div>
   <div class="door soon"><span class="k">Story</span><h3>The fair and the lake</h3>
     <p>How a lake nobody wanted became a world's fair, and what the fair set off.</p></div>
 </div>
