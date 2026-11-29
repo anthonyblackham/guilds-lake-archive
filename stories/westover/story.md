@@ -186,12 +186,23 @@ intersections at its lower right (fit within about 11 feet) and traced; the City
 and the 2019 Oregon lidar. Street names from OpenStreetMap.
 :::
 
-The traced areas also give a rough check on the company's figures. Between the hill as surveyed before the work and
-today's ground, the ground worked by the end of June 1911 holds about 700,000 cubic yards, an upper limit, since not
-all of it was down to final grade yet. Add the 1,250,000 yards of that autumn's run and the total is close to
-2,000,000 by the end of 1911, which leaves about 400,000 for 1912 against the company's 2,400,000 by that November.
-The sums hang together. The heights written on the sheet are another matter: they read about 9 feet below today's
-ground, outside the working as well as in it, which looks like a different datum rather than later filling.
+The map's spot heights show how deep the work had gone. Set against the hill as surveyed before the cutting, they
+give the earth taken out month by month (Figure {ch3-month-by-month}): about 540,000 cubic yards by the end of April
+1911, counting the first season of 1910, then 70,000 more in May and 40,000 in June. Much of the April ground was
+already down to the level of today's terraces. That is about 660,000 cubic yards by midsummer. Add the 1,250,000 of
+that autumn's run and the total is close to 1,900,000 by the end of 1911, which leaves about 500,000 for 1912 against
+the company's 2,400,000 by that November. The sums hang together. The heights written on the sheet read about 9 feet
+below today's ground, outside the working as well as in it, which looks like a different datum; read that way, the
+spring's work comes to about 590,000 cubic yards rather than 660,000.
+
+::: figure ch3-month-by-month.jpg
+**Figure {ch3-month-by-month}.** The work of spring 1911, month by month. Each panel shows that month's piece of the
+hill in place (yellow, orange, red), with the months before it already taken out. Blue: earth still to be cut after
+June 1911; pale: ground already down to today's grade. Looking south-west, up the hill from NW 26th and 27th. Made for
+this story from the progress map's spot heights and dated cut areas (Figure {ch3-progress-1911}), carried to the edges
+of each area, against the City of Portland's M/1697 contour sheet and the 2019 Oregon lidar; vertical exaggeration
+2x.
+:::
 
 ::: figure ch3-plan-1911.jpg
 **Figure {ch3-plan-1911}.** "Westover Terrace, Portland, Oregon, Revised Preliminary Plan", 28 July 1911: lots and
