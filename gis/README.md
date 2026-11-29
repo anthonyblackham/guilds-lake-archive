@@ -2,7 +2,7 @@
 
 `historic_topography.gpkg` holds contour lines and spot heights traced from historic surveys of Guild's Lake, the
 1905 Lewis and Clark Exposition grounds, and the hills to the south and west (the Scotch Nubbin, Blythswood,
-Westover Terraces and Balch Gulch), from 1896 to about 1910, before and during the sluicing and filling that reshaped
+Westover Terraces and Balch Gulch), from 1896 to 1911, before and during the sluicing and filling that reshaped
 them. They're traced from scans in the archives listed in the [catalogue](../catalog/sources.csv).
 
 Licence: **CC BY 4.0** (see [LICENSE](LICENSE)). Credit: *Guild's Lake Archive, historic topography traces (Anthony
@@ -25,9 +25,16 @@ Blackham)*. The scans the lines were traced from belong to their archives; see e
 | `m1697_westover_contours` | City Archives M/1697, Westover Terraces, 25 ft |
 | `job5174_1910_contours`, `job5174_1910_spot_heights` | Lewis-Wiley Co., Balch Gulch north of Thurman St, May 1910 |
 | `forestry_ext_c1910_spot_heights`, `forestry_ext_c1910_contours` | Parks Dept "Contours along Forestry Extension": pencilled creek marks, stadia shots, and Russell & Blyth's contours |
+| `lw_progress_1911_spot_heights`, `lw_progress_1911_cut_areas` | Lewis-Wiley Hydraulic Co.'s Goldsmith Hill progress map (Olmsted job 3740 plan 20), spring 1911: spot heights across the working, two hydraulic giants' stations (`kind` = giant, dated 29 Jun and 2 Jul 1911), and the ground cut by 30 Apr, 31 May and 30 Jun 1911 (one polygon per date's addition) |
 
 ## Fields (all feature layers)
-`survey_id`, `elev_printed`, `elev_city`, `kind`, `method`, `flag`, `source_id`, `note`.
+`survey_id`, `date`, `date_to`, `date_qualifier`, `elev_printed`, `elev_city`, `kind`, `method`, `flag`, `source_id`, `note`.
+
+- **Dates** (in both GeoPackages) are ISO 8601: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. `date_to` closes a span (for a
+  survey made over several years, or a feature that stood from one date to another). `date_qualifier` is blank when
+  the source dates it, `circa` when the date is approximate, and `current` for modern data (as it is today; `date` is
+  when the data was taken). Contours and spot heights take their survey's date; the 1911 progress layers carry the
+  date written on the sheet for each area and giant. The `surveys` layer also keeps the date in words (`date_text`).
 
 - **`method`** says how each line was made: `hand` (traced by hand), `raster_scribe` (the QGIS Raster Scribe
   plugin, then checked), `auto` (machine traced), `mixed` (machine pieces joined and edited by hand), `unknown`.
@@ -43,6 +50,11 @@ Blackham)*. The scans the lines were traced from belong to their archives; see e
   The Average High Water and 1894 high-water lines are given 25 and 30 ft; the "6 ft level" line has no height.
 - **M/1698 and M/1697:** both sheets read 3.4 ft above the city datum and are corrected by -3.4 ft.
 - **Job 5174:** five contours were extrapolated by the tracer to follow the original stream (flagged).
+- **Lewis-Wiley progress map, 1911:** placed by a similarity fit on five street-centre intersections in the city grid
+  at the sheet's lower right (residuals under 11 ft); the drawn Cornell Road and Summit Court fall on today's within
+  10-20 ft. The heights written on the sheet read about 9 ft below today's ground (median), outside the working as well
+  as inside it, which looks like a different datum; it is not confirmed, so `elev_city` = printed and every point is
+  flagged. The cut areas are the user's tracing of the sheet's dated edges; the dates are as written on the lines.
 - **Forestry extension:** the stadia shots carry their own benchmark and read about 15 ft high against the city
   datum; `elev_city` = printed - 15. One short Russell & Blyth 300 ft piece reads ~12 ft below today's ground (flagged).
 - Positions are as good as each sheet's georeference: see `fit` in `surveys` (a few feet on the large-scale sheets,
@@ -63,11 +75,11 @@ and credit (CC BY 4.0), same coordinate system (EPSG:2913) and height datum (Cit
 | `lakes` | Guild's Lake in **1852** (GLO meanders, M/1542, 229 ac), **Aug 1902** (Huber & Maxwell, 8 ft shore, 283 ac) and **1905** (fair time, ~13 ft, 306 ac; derived); **Kittredge Lake** (Port of Portland, Dec 1922) and **Doane Lake** (county survey G8/15, c. 1906-10) |
 | `streams` | Balch Creek as drawn **c. 1910** (Forestry Extension sheet) and **1896** (USGS), and **today** from the USGS National Hydrography Dataset, split into open channel and the piped section under the fill |
 | `sewers` | the Balch Gulch trunk sewer across the lake bed from the City of Portland's storm pipe records: the 1921 54 in monolithic concrete main (part still in service, part abandoned 2016) and the later pipes on its line (1972, 2016, undated), picked out along its path on the Port of Portland's 1924 reclamation map |
-| `water_works` | the Pence Company Canal and High Line Flume as **planned** (1906 map); the flumes, ditch, tunnel and intakes drawn on the Forestry Extension sheet (c. 1906-10, including a flume feeding Westover); and the 1907 spoil flumes from the Oregonian photograph (**built**) |
+| `water_works` | the Pence Company Canal and High Line Flume as **planned** (1906 map); the flumes, ditch, tunnel and intakes drawn on the Forestry Extension sheet (c. 1906-10, including a flume feeding Westover); the 1907 spoil flumes from the Oregonian photograph (**built**); and the top of Lewis-Wiley's bulkhead on Goldsmith Hill from their 1911 progress map |
 
 ## Fields (all layers)
-`name`, `kind` (lake, creek, sewer, flume, spoil flume, canal, ditch, tunnel), `status` (existing as drawn, built, planned,
-abandoned, open or piped today), `date` and `date_to` (text), `level_ft_city` (water level, where known), `method` (hand,
+`name`, `kind` (lake, creek, sewer, flume, spoil flume, canal, ditch, tunnel, bulkhead), `status` (existing as drawn, built, planned,
+abandoned, open or piped today), `date`, `date_to` and `date_qualifier` (ISO 8601, as above), `level_ft_city` (water level, where known), `method` (hand,
 derived, modern data), `source` (in words), `source_id` (catalogue id), `flag`, `note`.
 
 ## Notes

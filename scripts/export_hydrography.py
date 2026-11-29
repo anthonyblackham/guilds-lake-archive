@@ -6,9 +6,10 @@ Reads the research project's layers read-only (lewis-clark-1905/qgis/...) and th
 (lewis-clark-1905/data/nhd/balch_creek_nhd.geojson). Every layer has the same fields:
 
   name           what it is called ("Guild's Lake", "Balch Creek", "Pence Company Canal")
-  kind           lake | creek | sewer | flume | spoil flume | canal | ditch | tunnel
+  kind           lake | creek | sewer | flume | spoil flume | canal | ditch | tunnel | bulkhead
   status         existing (as drawn at that date) | built | planned | abandoned | piped (buried in a pipe today) | open (today)
-  date, date_to  the date the feature shows (text: "1852", "Aug 1902", "c. 1910"); date_to for a span
+  date, date_to  the date the feature shows, ISO 8601 (YYYY, YYYY-MM or YYYY-MM-DD); date_to closes a span
+  date_qualifier blank (as dated) | circa | current (modern data: as it is today; date = when the data was taken)
   level_ft_city  water level on the City of Portland datum (NAVD88 - 2.10 ft), where known
   method         hand (traced from the source) | derived (computed, see note) | modern data
   source         where it came from, in words
@@ -19,6 +20,7 @@ Reads the research project's layers read-only (lewis-clark-1905/qgis/...) and th
 Layers: lakes (polygons), streams (lines), sewers (lines), water_works (flumes, canals, ditches; lines). Add a new
 trace by adding a reader below; the fields stay the same.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -38,7 +40,8 @@ T = Q / "terrain"
 OUT = HERE / "gis" / "historic_hydrography.gpkg"
 TOPO = HERE / "gis" / "historic_topography.gpkg"
 CRS = "EPSG:2913"
-FIELDS = ["name", "kind", "status", "date", "date_to", "level_ft_city", "method", "source", "source_id", "flag", "note"]
+FIELDS = ["name", "kind", "status", "date", "date_to", "date_qualifier", "level_ft_city", "method", "source", "source_id", "flag", "note"]
+MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 HUBER_SHIFT = (20, -10)          # the same shift the exported Huber contours carry (plan 9 re-fit)
 
 
@@ -48,8 +51,34 @@ def layer(path, name):
     return [(q, {k: v[i] for k, v in f.items()}) for i, q in enumerate(from_wkb(g)) if q is not None]
 
 
+def iso(text):
+    """Dates as the sources give them -> (date, date_to, qualifier) in ISO 8601: '1852', 'Aug 1902' -> '1902-08',
+    'c. 1906-10' -> ('1906', '1910', 'circa'), '1906-07' -> ('1906', '1907', ''), 'today' -> qualifier 'current'."""
+    t = str(text or "").strip()
+    if not t:
+        return "", "", ""
+    if t.lower() == "today":
+        return "", "", "current"
+    q = "circa" if t.startswith("c.") else ""
+    t = t[2:].strip() if q else t
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):        # a full date
+        return t, "", q
+    m = re.fullmatch(r"(\d{4})-(\d{2})", t)                  # '1906-07' / '1906-10': a span of years
+    if m:
+        return m.group(1), m.group(1)[:2] + m.group(2), q
+    m = re.fullmatch(r"([A-Z][a-z]{2}) (\d{4})", t)
+    if m:
+        return f"{m.group(2)}-{MONTHS[m.group(1)]:02d}", "", q
+    if re.fullmatch(r"\d{4}", t):
+        return t, "", q
+    raise ValueError(f"date not understood: {text!r}")
+
+
 def rec(name, kind, status, date, source, source_id="", method="hand", date_to="", level=None, flag="", note=""):
-    return {"name": name, "kind": kind, "status": status, "date": date, "date_to": date_to,
+    d, dt, q = iso(date)
+    if date_to:
+        dt = iso(date_to)[0]
+    return {"name": name, "kind": kind, "status": status, "date": d, "date_to": dt, "date_qualifier": q,
             "level_ft_city": level, "method": method, "source": source, "source_id": source_id, "flag": flag,
             "note": note}
 
@@ -175,9 +204,10 @@ def main():
                              (428, "piped", "in a pipe today: the conduit that carries the creek under the filled "
                                             "gulch and the industrial district")):
         if by.get(ft):
-            rows.append((unary_union(by[ft]), rec("Balch Creek", "creek", status, "today",
+            rows.append((unary_union(by[ft]), rec("Balch Creek", "creek", status, "2026-11-15",
                          "USGS National Hydrography Dataset, flowlines named Balch Creek (downloaded 2026-11-15)",
                          method="modern data", note=note)))
+            rows[-1][1]["date_qualifier"] = "current"
     out["streams"] = (rows, "MultiLineString")
     # ---------------------------------------------------------------- water works
     rows = []
@@ -221,6 +251,13 @@ def main():
                      "Morning Oregonian, 11 Mar 1907, p 12 (the flume photograph), the user's linework placed on "
                      "today's ground", "news-oregonian-1907-03-11-p12", flag="placed from a photograph",
                      note=str(a["name"]).replace("_", " "))))
+    # the top of the bulkhead on Lewis-Wiley's 1911 progress map (the user's trace, 2026-11-28)
+    for q, a in layer(T / "westover_progress_1911.gpkg", "bulkhead"):
+        rows.append((q, rec("Top of bulkhead", "bulkhead", "built", "1911-04-30", date_to="1911-06-30",
+                     source="Goldsmith Hill Progress Map, Lewis-Wiley Hydraulic Co. (Olmsted job 3740 plan 20), placed on "
+                     "five street intersections and traced by the user", source_id="map-job03740-plan20-goldsmith-hill-progress",
+                     note="written on the sheet as 'top of bulkhead', across the working on Goldsmith Hill; dated by the "
+                     "sheet's cut edges (30 Apr to 30 Jun 1911)")))
     out["water_works"] = (rows, "MultiLineString")
     if sewer_trace is not None:
         sewers += city_trunk_sewer(sewer_trace)

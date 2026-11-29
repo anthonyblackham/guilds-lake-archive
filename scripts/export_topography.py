@@ -8,6 +8,8 @@ survey's footprint and metadata. CRS EPSG:2913 (NAD83(HARN) / Oregon North, inte
 
 Common fields
   survey_id     key into `surveys`
+  date          ISO 8601 date of what the feature shows (YYYY, YYYY-MM or YYYY-MM-DD); date_to closes a span
+  date_qualifier blank (as dated) | circa
   elev_printed  the figure as it appears on the sheet (ft); for Huber & Maxwell lake soundings, the depth
   elev_city     elevation on the City of Portland datum (= NAVD88 - 2.10 ft), after the survey's correction
   kind          contour | index | spot | sounding | high_water | road | fence | stadia ...
@@ -17,6 +19,7 @@ Common fields
   source_id     the sheet's entry in the Guild's Lake Archive catalogue (catalog/sources.csv)
   note          free text
 """
+import re
 import sys
 from pathlib import Path
 
@@ -31,7 +34,8 @@ OUT = HERE / "gis" / "historic_topography.gpkg"
 EXPO = P / "qgis" / "expo-model.gpkg"
 TER = P / "qgis" / "terrain"
 CRS = "EPSG:2913"
-FIELDS = ["survey_id", "elev_printed", "elev_city", "kind", "method", "flag", "source_id", "note"]
+FIELDS = ["survey_id", "date", "date_to", "date_qualifier", "elev_printed", "elev_city", "kind", "method", "flag", "source_id", "note"]
+PROGRESS = TER / "westover_progress_1911.gpkg"   # the user's layers traced off Olmsted job 3740 plan 20 (2026-11-28)
 
 SURVEYS = [  # survey_id, title, date, surveyor, interval, datum_correction_ft, position, fit, source_id, catalogue note
     ("usgs_1896", "USGS Portland quadrangle (1:62,500), the Scotch Nubbin", "surveyed 1896", "U.S. Geological Survey (E. C. Barnard)",
@@ -58,7 +62,22 @@ SURVEYS = [  # survey_id, title, date, surveyor, interval, datum_correction_ft, 
      "c. 1909-10", "Dept of Parks, after Russell & Blyth", "contours from Russell & Blyth; pencilled creek marks and stadia shots",
      0.0, "thin plate spline warp", "TPS on street and section GCPs, RMS 7.7 ft (leave-one-out median 13.6 ft); "
      "stadia shots read ~15 ft high and are corrected by -15 ft", "pdx-archives-forestry-extension"),
+    ("lw_progress_1911", "Goldsmith Hill Progress Map, Lewis-Wiley Hydraulic Co. (Olmsted job 3740 plan 20)",
+     "30 April to 2 July 1911 (dated cut edges and giant stations)", "Lewis-Wiley Hydraulic Co.",
+     "spot heights; the cut by date", 0.0,
+     "similarity fit on five street-centre intersections at the sheet's lower right (scripts/georef_job3740_plan20.py "
+     "in the research project)",
+     "residuals under 11 ft; the drawn Cornell Rd and Summit Ct fall on today's within 10-20 ft. The sheet's heights "
+     "read about 9 ft below today's ground (median), inside the working and outside it; datum not confirmed, left "
+     "uncorrected", "map-job03740-plan20-goldsmith-hill-progress"),
 ]
+# ISO 8601 dates for each survey (date, date_to, qualifier); the SURVEYS date column stays as words (date_text)
+SURVEY_DATES = {
+    "usgs_1896": ("1896", "", ""), "huber_1902": ("1902-08", "", ""), "olmsted_p6_1903": ("1903", "", "circa"),
+    "m1698_1906": ("1906-11-30", "", ""), "m1697_westover": ("1906", "1910", "circa"),
+    "job5174_1910": ("1910-05-10", "", ""), "forestry_ext_c1910": ("1909", "1910", "circa"),
+    "lw_progress_1911": ("1911-04-30", "1911-07-02", ""),
+}
 
 
 def layer(path, name):
@@ -83,17 +102,24 @@ def put(rows, name, geom_type):
     if not rows:
         return
     geoms = np.array([to_wkb(r[0]) for r in rows], dtype=object)
-    cols = [np.array([r[1].get(k) for r in rows], dtype=object if k not in ("elev_printed", "elev_city") else float)
-            for k in FIELDS]
+    cols = [np.array([r[1].get(k) if r[1].get(k) is not None else (np.nan if k in ("elev_printed", "elev_city") else "")
+                      for r in rows], dtype=object if k not in ("elev_printed", "elev_city") else float) for k in FIELDS]
     write(OUT, geoms, cols, fields=FIELDS, layer=name, driver="GPKG", geometry_type=geom_type, crs=CRS,
           append=OUT.exists() and name != "surveys", promote_to_multi=False)
     print(f"{name}: {len(rows)}")
 
 
-def rec(sid, ep, ec, kind, method, flag="", note=""):
+def rec(sid, ep, ec, kind, method, flag="", note="", date=None):
     src = next(x[8] for x in SURVEYS if x[0] == sid)
-    return {"survey_id": sid, "elev_printed": ep, "elev_city": ec, "kind": kind, "method": method, "flag": flag,
-            "source_id": src, "note": note}
+    d, dt, q = date or SURVEY_DATES[sid]
+    return {"survey_id": sid, "date": d, "date_to": dt, "date_qualifier": q, "elev_printed": ep, "elev_city": ec,
+            "kind": kind, "method": method, "flag": flag, "source_id": src, "note": note}
+
+
+def us_date(v):
+    """'4/30/1911' -> '1911-04-30' (the user's progress layers write dates as M/D/YYYY)."""
+    m = re.match(r"\s*(\d{1,2})/(\d{1,2})/(\d{4})", str(v))
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else ""
 
 
 def main():
@@ -180,16 +206,42 @@ def main():
                             "reads ~15 ft below today's ground: fill or a misread label" if odd else "",
                             "Russell & Blyth contour")))
     out["forestry_ext_c1910_contours"] = (rows, "LineString")
+    # the 1911 progress map (Lewis-Wiley): the user's spot heights, two giant stations and the cut by date
+    rows = []
+    for q, a in layer(PROGRESS, "points"):
+        note = s(a["notes"])
+        if note.lower().startswith("giant"):                 # "Giant June 29 1911 Elev 439.5-C28.01"
+            m = re.search(r"Giant (\w+) (\d+) (\d{4}) Elev ([\d.]+)", note)
+            mo = {"June": 6, "July": 7}.get(m.group(1)) if m else None
+            e = float(m.group(4)) if m else num(a["elevation"])
+            d = (f"{m.group(3)}-{mo:02d}-{int(m.group(2)):02d}", "", "") if mo else None
+            rows.append((q, rec("lw_progress_1911", e, e, "giant", "hand", "datum not confirmed (see surveys.fit)",
+                                "a hydraulic giant's station as written on the sheet: " + note, date=d)))
+        else:
+            e = num(a["elevation"])
+            rows.append((q, rec("lw_progress_1911", e, e, "spot", "hand", "datum not confirmed (see surveys.fit)", note)))
+    out["lw_progress_1911_spot_heights"] = (rows, "Point")
+    rows = []
+    areas = sorted(layer(PROGRESS, "cut_areas_by-date"), key=lambda r: us_date(r[1]["notes"]))
+    first = us_date(areas[0][1]["notes"]) if areas else ""
+    for q, a in areas:
+        d = us_date(a["notes"])
+        rows.append((q, rec("lw_progress_1911", None, None, "cut_area", "hand", "",
+                            "ground worked by this date" if d == first else "ground added since the previous date",
+                            date=(d, "", ""))))
+    out["lw_progress_1911_cut_areas"] = (rows, "Polygon")
 
     # the index: one footprint per survey (hull of its traced features + 100 ft)
     idx = []
     for sid, title, date, who, interval, corr, pos, fit, src in SURVEYS:
         geoms = [g for k, (rows, _) in out.items() if k.startswith(sid) for g, _ in rows]
-        idx.append((union_all(geoms).convex_hull.buffer(100), (sid, title, date, who, interval, corr, pos, fit, src,
+        idx.append((union_all(geoms).convex_hull.buffer(100), (sid, title, *SURVEY_DATES[sid], date, who, interval, corr,
+                                                               pos, fit, src,
                                                                sum(1 for k, (r, _) in out.items() if k.startswith(sid) for _ in r))))
-    ifields = ["survey_id", "title", "date", "surveyor", "interval", "datum_correction_ft", "position", "fit", "source_id", "features"]
+    ifields = ["survey_id", "title", "date", "date_to", "date_qualifier", "date_text", "surveyor", "interval",
+               "datum_correction_ft", "position", "fit", "source_id", "features"]
     write(OUT, np.array([to_wkb(g) for g, _ in idx], dtype=object),
-          [np.array([v[i] for _, v in idx], dtype=object if i not in (5, 9) else float) for i in range(len(ifields))],
+          [np.array([v[i] for _, v in idx], dtype=object if i not in (8, 12) else float) for i in range(len(ifields))],
           fields=ifields, layer="surveys", driver="GPKG", geometry_type="Polygon", crs=CRS)
     print("surveys:", len(idx))
     for name, (rows, gt) in out.items():

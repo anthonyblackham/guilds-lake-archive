@@ -198,7 +198,7 @@ def main():
     for s in surveys:
         corr = float(s["datum_correction_ft"])
         rows.append(f"""<tr><td><a href="../site/#{html.escape(s['source_id'])}">{html.escape(s['title'])}</a></td>
-<td>{html.escape(s['date'])}</td><td>{html.escape(s['interval'])}</td>
+<td>{html.escape(s['date_text'])}</td><td>{html.escape(s['interval'])}</td>
 <td>{'none' if corr == 0 else f'{corr:+.1f} ft'}</td><td>{int(float(s['features'])):,}</td></tr>""")
     layers = [L for L, _ in list_layers(GPKG) if L != "surveys"]
     cards = []
@@ -209,7 +209,7 @@ def main():
         corr = float(sv["datum_correction_ft"])
         lays = ", ".join(f"<code>{L}</code>" for L in layers if L.startswith(sid))
         cards.append(f"""<section class="card" id="{sid}"><h3>{html.escape(sv['title'])}</h3>
-<p class="meta">{html.escape(sv['date'])} &middot; {html.escape(sv['surveyor'])} &middot; {html.escape(sv['interval'])}
+<p class="meta">{html.escape(sv['date_text'])} &middot; {html.escape(sv['surveyor'])} &middot; {html.escape(sv['interval'])}
 &middot; datum correction {'none' if corr == 0 else f'{corr:+.1f} ft'}<br>Placed: {html.escape(sv['position'])}; {html.escape(sv['fit'])}
 <br>Layers: {lays} &middot; <a href="../site/#{html.escape(sv['source_id'])}">the sheet in the catalogue</a></p>
 {hero(sid, sv['title'])}<div class="panels">
@@ -220,7 +220,7 @@ def main():
     cards = "".join(cards)
     topo = f"""
 <p>Contours and spot heights traced from the historic surveys of Guild's Lake and the hills behind it, from 1896 to
-about 1910, before and during the sluicing and filling that reshaped the ground. Every line carries the height printed
+about 1911, before and during the sluicing and filling that reshaped the ground. Every line carries the height printed
 on the sheet and its height on the City of Portland datum, how it was traced, and a link to the sheet it came from.</p>
 <p><a class="dl" href="../gis/historic_topography.gpkg" download>Download historic_topography.gpkg</a>
 &nbsp; <span class="note">GeoPackage, {GPKG.stat().st_size / 1e6:.1f} MB &middot; EPSG:2913 (Oregon North, feet) &middot;
@@ -317,7 +317,7 @@ describe as shaded relief in the same colours. Click any panel for the full-size
   <a class="door" href="../stories/airship/"><span class="k">Story</span><h3>Over Portland by Airship</h3>
     <p>Lincoln Beachey flies from the Aeronautic Concourse to a downtown roof and back, 26 September 1905.</p></a>
   <a class="door" href="../topography/"><span class="k">Maps &amp; data</span><h3>Historic topography and water</h3>
-    <p>The ground and the lake before the fill, from seven surveys, free to download.</p></a>
+    <p>The ground and the lake before the fill, from eight surveys, free to download.</p></a>
 </div>"""
     write("fair/index.html", page("The 1905 Exposition - Guild's Lake Archive",
                                   [("Guild's Lake Archive", ""), ("The fair", None)],
