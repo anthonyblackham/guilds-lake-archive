@@ -1,0 +1,32 @@
+{
+ "id": "westover-cut",
+ "title": "What Lewis-Wiley washed away",
+ "summary": "Blue: the ground cut away between the survey before the work and today, about 2.2 million cubic yards on the 1917 sheet.",
+ "date": "1909",
+ "terrain": "c1902_05",
+ "ground": "change",
+ "layers": {
+  "hills_1906": true,
+  "rivers": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7635950,
+   687500,
+   380
+  ],
+  "position": [
+   7638100,
+   689900,
+   1700
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Hills: City of Portland Archives M/1697 (traced 1917 from the Lewis-Wiley survey) and M/1698",
+  "Today: DOGAMI 2019 lidar"
+ ]
+}

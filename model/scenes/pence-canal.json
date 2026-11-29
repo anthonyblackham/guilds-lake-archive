@@ -1,0 +1,33 @@
+{
+ "id": "pence-canal",
+ "title": "The Pence Company's canal and High Line Flume",
+ "summary": "Water from the Washington County creeks, brought round the hills to Balch Gulch, as the company's own map shows it by 1906.",
+ "date": "1906",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "rivers": true,
+  "works": true,
+  "hills_1906": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7605000,
+   708000,
+   900
+  ],
+  "position": [
+   7652000,
+   676000,
+   26000
+  ],
+  "fov": 50,
+  "mode": "orbit"
+ },
+ "labels": "landmarks",
+ "credits": [
+  "Pence Company map, City of Portland Archives A2009-009.3473",
+  "Mountains: USGS 3DEP"
+ ]
+}

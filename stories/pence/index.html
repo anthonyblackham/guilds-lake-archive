@@ -41,7 +41,28 @@ figcaption strong { color: var(--ink) }
 figcaption a { font-size: inherit }
 .keynum { margin: 36px 0; padding: 18px 22px; border-left: 3px solid var(--badge); background: var(--panel); font: 16px/1.5 var(--sans) }
 .keynum span { display: block; font: 600 30px/1.15 var(--serif); color: var(--ink); margin-bottom: 4px }
+/* a list of times (<ol class="timeline">), newspaper cards (<div class="papers">), an embedded model view (<div class="loop">) */
+.timeline { margin: 30px 0; padding: 0; list-style: none; font: 15px/1.45 var(--sans); border-left: 3px solid var(--badge); background: var(--panel) }
+.timeline li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 12px; padding: 8px 18px }
+.timeline li + li { border-top: 1px solid var(--rule) }
+.timeline b { font: 600 15px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums }
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 26px 0 }
+.paper { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px;
+  text-decoration: none; color: var(--ink); min-width: 0 }
+.paper:hover { border-color: var(--accent) }
+.paper .src { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.09em; color: var(--badge) }
+.paper .hd { font: 600 18px/1.25 var(--serif); text-wrap: balance }
+.paper .what { font: 14px/1.45 var(--sans); color: var(--muted) }
+.paper .go { font: 600 13px var(--sans); color: var(--accent); margin-top: auto }
+.loop { margin: 34px calc(50% - min(50vw - 18px, 560px)) }
+.loop .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); background: var(--panel); overflow: hidden }
+.loop iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+.loop .wait { position: absolute; inset: 0; display: grid; place-items: center; font: italic 16px var(--serif); color: var(--muted) }
+.loop .row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 10px auto 0; max-width: 720px }
+.loop .row a { font-weight: 600 }
+@media (max-width: 560px) { .loop .frame { aspect-ratio: 4 / 5 } }
 </style>
+<style>.model a { display: inline-block; margin-top: 10px; font: 600 14px var(--sans, system-ui); color: var(--accent, #2f5f62) }</style>
 </head>
 <body>
 <div class="wrap">
@@ -50,6 +71,7 @@ figcaption a { font-size: inherit }
     <h1>Lafe Pence and the Scotch Nubbin</h1>
     <p class="sub">How a promoter set out to wash the West Hills into Guild&#x27;s Lake, 1905-1909</p>
     <p class="status">Draft. All seven chapters, for review.</p>
+    <p class="model"><a href="../../model/#pin-pence">See it in the 3D model &rarr;</a></p>
   </header>
   <main>
 <h2>1. The promoter</h2>
@@ -440,7 +462,7 @@ They pumped their water instead of waiting for winter rain, and over five years 
 behind it into the lake as Westover Terraces. When W. H. Lewis declared the work finished in 1914, he said every trace
 of construction had been cleared away, "even including the old Lafe Pence structures"
 (<a href="../../site/#news-sunday-oregonian-1914-09-13-s4-p8-westover-hill-removed-diagram">Oregonian, 13 Sep 1914</a>). That is the
-next story.</p>
+<a href="../westover/">next story</a>.</p>
 <p>The bank's receiver wrote Pence's accounts off as worthless in 1912
 (<a href="../../site/#news-oregonian-1912-01-27-p9-title-receiver-report-pence-worthless">Oregonian, 27 Jan 1912</a>). By then he was a
 patent lawyer in Washington, D.C., turning up as a contested delegate to that year's Democratic convention

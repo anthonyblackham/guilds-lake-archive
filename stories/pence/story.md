@@ -455,7 +455,7 @@ They pumped their water instead of waiting for winter rain, and over five years 
 behind it into the lake as Westover Terraces. When W. H. Lewis declared the work finished in 1914, he said every trace
 of construction had been cleared away, "even including the old Lafe Pence structures"
 ([Oregonian, 13 Sep 1914](cat:news-sunday-oregonian-1914-09-13-s4-p8-westover-hill-removed-diagram)). That is the
-next story.
+[next story](../westover/).
 
 The bank's receiver wrote Pence's accounts off as worthless in 1912
 ([Oregonian, 27 Jan 1912](cat:news-oregonian-1912-01-27-p9-title-receiver-report-pence-worthless)). By then he was a

@@ -1,0 +1,34 @@
+{
+ "id": "pence-park-flume",
+ "title": "The flume through Macleay Park, winter 1905-06",
+ "summary": "More than 6,000 feet of plank box flume on trestles along the north wall of Balch Creek canyon.",
+ "date": "1906-02",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "rivers": true,
+  "works": true,
+  "hills_1906": true,
+  "backdrop": true,
+  "grounds": true
+ },
+ "camera": {
+  "target": [
+   7632300,
+   687300,
+   450
+  ],
+  "position": [
+   7634900,
+   690200,
+   2300
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Parks Department, Contours along Forestry Extension (c1909-10), City of Portland Archives",
+  "Hills: City of Portland Archives M/1698 and M/1697; Scotch Nubbin from the USGS 1896 Portland quadrangle"
+ ]
+}

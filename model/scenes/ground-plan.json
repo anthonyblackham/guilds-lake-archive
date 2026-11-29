@@ -1,0 +1,22 @@
+{
+ "id": "ground-plan",
+ "title": "The Official Ground Plan",
+ "summary": "The fair's own 1905 map, with photographs, floor plans and camera spots.",
+ "kind": "page",
+ "url": "../fair/grounds/",
+ "date": "1905",
+ "terrain": "c1902_05",
+ "layers": {},
+ "camera": {
+  "target": [
+   7635460,
+   691500,
+   30
+  ],
+  "position": [
+   7635460,
+   691500,
+   6000
+  ]
+ }
+}

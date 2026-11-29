@@ -1,0 +1,32 @@
+{
+ "id": "pence-cut",
+ "title": "What has been cut and filled since",
+ "summary": "Blue: ground cut away since the 1896 and 1906 surveys. Orange: ground filled since 1902-03.",
+ "date": "1908",
+ "terrain": "c1902_05",
+ "layers": {
+  "hills_1906": true,
+  "rivers": true,
+  "backdrop": true
+ },
+ "ground": "change",
+ "camera": {
+  "target": [
+   7634300,
+   689000,
+   200
+  ],
+  "position": [
+   7637600,
+   684900,
+   2900
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Hills: City of Portland Archives M/1698 and M/1697; Scotch Nubbin from the USGS 1896 Portland quadrangle",
+  "Today: DOGAMI 2019 lidar"
+ ]
+}

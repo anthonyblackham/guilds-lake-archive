@@ -1,0 +1,22 @@
+{
+ "id": "then-and-now",
+ "title": "Then and now",
+ "summary": "The 1905 fair laid over today's aerial.",
+ "kind": "page",
+ "url": "../fair/",
+ "date": "1905",
+ "terrain": "today",
+ "layers": {},
+ "camera": {
+  "target": [
+   7635460,
+   691500,
+   30
+  ],
+  "position": [
+   7635460,
+   691500,
+   6000
+  ]
+ }
+}

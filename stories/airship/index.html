@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Over Portland by Airship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f4efe4; --panel: #fbf8f1; --ink: #2a241c; --muted: #6d6354; --rule: #d9cfbd; --accent: #2f5f62; --badge: #8a5a2b;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.62 var(--serif) }
+a { color: var(--accent) }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 0 80px;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)) }
+.top { font: 13px var(--sans); padding-block: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--rule) }
+.top a { text-decoration: none }
+header { padding-block: 48px 28px }
+header h1 { font: 600 clamp(32px, 6vw, 48px)/1.08 var(--serif); margin: 0 0 12px; letter-spacing: -0.015em; text-wrap: balance }
+header p.sub { font: italic 21px/1.4 var(--serif); color: var(--muted); margin: 0 }
+.status { font: 500 12px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--badge); margin-top: 18px }
+h2 { font: 600 28px/1.2 var(--serif); margin: 56px 0 4px; text-wrap: balance }
+p.when { font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 22px }
+p { margin: 0 0 1.05em }
+p a { text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 2px; font-size: 0.86em; font-family: var(--sans) }
+figure.fig { margin: 34px calc(50% - min(50vw - 18px, 560px)); }
+figure.fig.narrow { margin-left: auto; margin-right: auto; max-width: 640px }
+figure.fig.small { margin-left: auto; margin-right: auto; max-width: 360px }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--panel) }
+figcaption { font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 10px auto 0; max-width: 720px }
+figcaption strong { color: var(--ink) }
+figcaption a { font-size: inherit }
+.keynum { margin: 36px 0; padding: 18px 22px; border-left: 3px solid var(--badge); background: var(--panel); font: 16px/1.5 var(--sans) }
+.keynum span { display: block; font: 600 30px/1.15 var(--serif); color: var(--ink); margin-bottom: 4px }
+/* a list of times (<ol class="timeline">), newspaper cards (<div class="papers">), an embedded model view (<div class="loop">) */
+.timeline { margin: 30px 0; padding: 0; list-style: none; font: 15px/1.45 var(--sans); border-left: 3px solid var(--badge); background: var(--panel) }
+.timeline li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 12px; padding: 8px 18px }
+.timeline li + li { border-top: 1px solid var(--rule) }
+.timeline b { font: 600 15px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums }
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 26px 0 }
+.paper { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px;
+  text-decoration: none; color: var(--ink); min-width: 0 }
+.paper:hover { border-color: var(--accent) }
+.paper .src { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.09em; color: var(--badge) }
+.paper .hd { font: 600 18px/1.25 var(--serif); text-wrap: balance }
+.paper .what { font: 14px/1.45 var(--sans); color: var(--muted) }
+.paper .go { font: 600 13px var(--sans); color: var(--accent); margin-top: auto }
+.loop { margin: 34px calc(50% - min(50vw - 18px, 560px)) }
+.loop .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--rule); background: var(--panel); overflow: hidden }
+.loop iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+.loop .wait { position: absolute; inset: 0; display: grid; place-items: center; font: italic 16px var(--serif); color: var(--muted) }
+.loop .row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 10px auto 0; max-width: 720px }
+.loop .row a { font-weight: 600 }
+@media (max-width: 560px) { .loop .frame { aspect-ratio: 4 / 5 } }
+</style>
+<style>.model a { display: inline-block; margin-top: 10px; font: 600 14px var(--sans, system-ui); color: var(--accent, #2f5f62) }</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><span><a href="../../">Guild's Lake Archive</a> &nbsp;/&nbsp; <a href="../">Stories</a></span><a href="../../site/">Sources</a></nav>
+  <header>
+    <h1>Over Portland by Airship</h1>
+    <p class="sub">Lincoln Beachey, the boy aeronaut, and his flight from the Exposition to a downtown roof, September 1905</p>
+    <p class="status">Draft. All four chapters, for review.</p>
+    <p class="model"><a href="../../model/#pin-airship">See it in the 3D model &rarr;</a></p>
+  </header>
+  <main>
+<p>On a late September morning in 1905 an airship rose from the Aeronautic Concourse at the Lewis and Clark Exposition,
+crossed the city at about 300 feet, and came down on the roof of the Chamber of Commerce building at Third and Stark.
+After 22 minutes on the roof it went up again, wove over the business blocks past the Post Office and the
+Oregonian's clock tower, and was back at the fair inside an hour. At the controls was an 18-year-old from San Francisco.</p>
+<h2>1. The boy aeronaut</h2>
+<p class="when">To 1905</p>
+
+<figure class="fig small" id="fig-ch1-portrait"><a href="figures/ch1-portrait.jpg"><img loading="lazy" src="figures/ch1-portrait.jpg" alt=""></a><figcaption><strong>Figure 1.1.</strong> Lincoln Beachey, aeronaut, photographed for the Exposition, 1905. Multnomah County Library,
+John Wilson Special Collections, JWpic-001076. <a href="../../site/#mcl-jwpic-001076">Catalogue entry</a></figcaption></figure>
+
+<p>Lincoln Beachey (Figure 1.1) told his own story to the Oregon Sunday Journal in the middle of the fair. He was 18, born
+in San Francisco. About five years before, J. A. Morrell of the Stanley Aerial Navigation Company had taken him on as
+the boy around the place; then he went to work for Captain Thomas Baldwin, who ran a captive balloon. His first trip
+in an airship had come only five months before, at Idora Park in Oakland, in the <em>California Messenger</em>
+(<a href="../../site/#news-oregon-sunday-journal-1905-09-17-s3-beachey-how-it-feels">Journal, 17 Sep 1905</a>).</p>
+<p>He made flying sound like a trade. To rise he poured out ballast sand; if he went too high he let out gas; to climb
+or dip he walked aft or forward along the frame and tipped the whole ship. It was, he said, no more dangerous than
+riding a streetcar, and the talk of "nerve" and "pluck" was overdone.</p>
+<h2>2. At the Exposition</h2>
+<p class="when">Summer 1905</p>
+
+<figure class="fig" id="fig-ch2-city-of-portland"><a href="figures/ch2-city-of-portland.jpg"><img loading="lazy" src="figures/ch2-city-of-portland.jpg" alt=""></a><figcaption><strong>Figure 2.1.</strong> The airship <em>City of Portland</em> over the Exposition grounds, with the U.S. Government
+Building behind. Multnomah County Library, John Wilson Special Collections, JWpic-000107.
+<a href="../../site/#mcl-jwpic-000107">Catalogue entry</a></figcaption></figure>
+
+<p>The fair's airships flew from the Aeronautic Concourse, on the shore of Guild's Lake below the hills. Baldwin's
+<em>City of Portland</em> (Figure 2.1) was one; George Tomlinson's <em>Gelatine</em>, which Beachey called one of
+the best he had been up in, was another. Beachey flew both.</p>
+<p>On 15 September Baldwin told him to visit the city. He took the <em>Gelatine</em> straight for the Oregonian tower,
+wavering "not half a dozen yards" off his course, circled it, wove over the business district and turned back past
+the Post Office, landing within a few feet of where he had started. He reached the tower in "a trifle more than 15
+minutes", faster than the streetcars, and over downtown he came down until he cleared the tallest buildings by less
+than 200 feet. Thousands watched from the streets; he stopped several times to wave his cap
+(<a href="../../site/#news-oregonian-1905-09-16-p10-beachey-gelatine-oregonian-tower">Oregonian, 16 Sep 1905</a>). The paper
+put the flight across the top of the next morning's page (Figure 2.2).</p>
+<figure class="fig narrow" id="fig-ch2-oregonian-tower"><a href="figures/ch2-oregonian-tower.jpg"><img loading="lazy" src="figures/ch2-oregonian-tower.jpg" alt=""></a><figcaption><strong>Figure 2.2.</strong> "Lincoln Beachey in the Gelatine Circling the Oregonian Tower": the airship drawn
+into a photograph of the tower and the Oregonian building. Morning Oregonian, 16 Sep 1905, p. 10.
+<a href="../../site/#news-oregonian-1905-09-16-p10-beachey-gelatine-oregonian-tower">Catalogue entry</a></figcaption></figure>
+
+<h2>3. To the Chamber of Commerce roof</h2>
+<p class="when">26 September 1905</p>
+
+<p>Eleven days later he went further. The <em>City of Portland</em> was cut loose at "precisely 11:18", and the Chamber
+of Commerce was telephoned just before he left. He went "in almost a direct line", so fast that the Oregonian called it
+"terrific speed for an airship", and came in so low over the Chamber's roof that the propeller was "not more than five
+feet above the stone abutments". The several score people up there caught the frame and pulled the airship down.
+Beachey handed over messages for the heads of the city's commercial bodies, and after exactly 22 minutes he went up
+again.</p>
+<p>He made "many maneuvers about the business district", dropping messages for the Oregonian and the Evening Telegram
+on the Oregonian building, then flew home "straight up Washington street to Twenty-third street, and thence on a
+diagonal course to the Exposition grounds", into a six-mile breeze. He landed back on the two wooden trestles he had
+started from: 55 minutes in all, only 33 of them in the air
+(<a href="../../site/#news-oregonian-1905-09-27-p11-beachey-chamber-of-commerce">Oregonian, 27 Sep 1905</a>).</p>
+<p>The paper ran the flight across the top of page 11 with a bird's-eye drawing by its cartoonist, Harry Murphy:
+downtown looking north, the fair in the far corner, the course dotted across the rooftops (Figure 3.1).
+It names the landmarks and writes the times beside them.</p>
+<figure class="fig" id="fig-ch3-murphy-sketch"><a href="figures/ch3-murphy-sketch.jpg"><img loading="lazy" src="figures/ch3-murphy-sketch.jpg" alt=""></a><figcaption><strong>Figure 3.1.</strong> "Birdseye View of Portland Showing the Course of Aeronaut Beachey's Successful Flight",
+drawn by Harry Murphy (signed bottom left), looking about north over downtown with the Exposition top left. Notes on it
+give "2 1/2 miles at elevation of 300 ft", the times at the Chamber of Commerce, and a message dropped at the
+Oregonian. Morning Oregonian, 27 Sep 1905, p. 11; this copy is a clipping in the Multnomah County Library, John Wilson
+Special Collections, JWpic-000166a. <a href="../../site/#mcl-jwpic-000166a">Catalogue entry</a></figcaption></figure>
+
+<ol class="timeline" aria-label="Times written on the drawing">
+  <li><b>11:18 a.m.</b><span>Up from the Exposition</span></li>
+  <li><b>11:22 a.m.</b><span>Alighted on the Commercial Club, Chamber of Commerce building</span></li>
+  <li><b>11:44 a.m.</b><span>Away from the roof</span></li>
+  <li><b>11:48 a.m.</b><span>Message dropped at the Oregonian</span></li>
+  <li><b>12:13 p.m.</b><span>Back at the Exposition</span></li>
+</ol>
+
+<p>The drawing is a perspective view, not a map, so it can't be laid on a map as it stands. Each place it names can be
+found on the 1901 Sanborn sheets, though, the downtown street grid hasn't changed since, and the Oregonian's story
+gives the courses out and back, so the route can be drawn on today's city (Figure 3.2).</p>
+<figure class="fig" id="fig-ch3-route-today"><a href="figures/ch3-route-today.jpg"><img loading="lazy" src="figures/ch3-route-today.jpg" alt=""></a><figcaption><strong>Figure 3.2.</strong> The route on today's city. Out "in almost a direct line" (2.25 miles); downtown through
+the landmarks the drawing names, each on its 1901 Sanborn block; home "straight up Washington street to Twenty-third
+street, and thence on a diagonal". West of today's SW Washington Street the line follows W Burnside, taken as the old
+line of Washington Street to 23rd. Made for this story from the Morning Oregonian, 27 Sep 1905, Harry Murphy's
+drawing, Sanborn Map Co. (1901), the 2025 aerial photographs (City of Portland) and the 2019 lidar (DOGAMI).</figcaption></figure>
+
+<div class="papers">
+  <a class="paper" href="../../site/#news-oregonian-1905-09-27-p11-beachey-chamber-of-commerce">
+    <span class="src">Morning Oregonian &middot; 27 Sep 1905 &middot; p. 11</span>
+    <span class="hd">Aeronaut Beachey Alights From Airship on Chamber of Commerce Building</span>
+    <span class="what">The flight itself, with Murphy's drawing: the times, the 22 minutes on the roof, and the course home up Washington Street.</span>
+    <span class="go">Catalogue entry &rarr;</span>
+  </a>
+  <a class="paper" href="../../site/#news-oregonian-1905-09-16-p10-beachey-gelatine-oregonian-tower">
+    <span class="src">Morning Oregonian &middot; 16 Sep 1905 &middot; p. 10</span>
+    <span class="hd">Makes Best Flight: Aeronaut Beachey Has Ship in Perfect Control</span>
+    <span class="what">The 15 September flight round the Oregonian tower: fair to tower in a little over 15 minutes, under 200 feet over the rooftops.</span>
+    <span class="go">Catalogue entry &rarr;</span>
+  </a>
+  <a class="paper" href="../../site/#news-oregon-sunday-journal-1905-09-17-s3-beachey-how-it-feels">
+    <span class="src">Oregon Sunday Journal &middot; 17 Sep 1905 &middot; sec. 3</span>
+    <span class="hd">How It Feels to Sail the Sky</span>
+    <span class="what">Beachey, aged 18, on himself and on flying: ballast sand to rise, gas out to sink, running fore and aft to steer up and down.</span>
+    <span class="go">Catalogue entry &rarr;</span>
+  </a>
+</div>
+
+<h2>4. The flight in the model</h2>
+<p class="when">Playing on a loop</p>
+
+<p>Here the flight runs over the 3D model of 1905 Portland, built from the Sanborn maps, the fair's own plans and the
+1902 survey of the lake, on the course and times the Oregonian gives. The 22 minutes on the roof are cut short.</p>
+<div class="loop">
+  <div class="frame"><div class="wait">The model loads when it scrolls into view&hellip;</div>
+    <iframe src="../../model/loop.html" title="The airship flight in the 3D model, on a loop" loading="lazy"></iframe></div>
+  <div class="row"><span>Heights are the model's: about 300 feet in cruise, rooftop height downtown.</span>
+    <a href="../../model/#pin-airship">Explore the model &rarr;</a></div>
+</div>
+  </main>
+</div>
+</body>
+</html>

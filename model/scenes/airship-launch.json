@@ -1,0 +1,44 @@
+{
+ "id": "airship-launch",
+ "title": "Over Portland, 26 September 1905: the launch",
+ "summary": "11:18, the airship leaves the Exposition.",
+ "date": "1905-09-26",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "streets": true,
+  "route": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7635082,
+   690296,
+   60
+  ],
+  "position": [
+   7634700,
+   689600,
+   420
+  ],
+  "fov": 50,
+  "mode": "follow"
+ },
+ "labels": "landmarks",
+ "clock": [
+  "11:18"
+ ],
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6",
+  "Route: 1905 newspaper sketch (Multnomah County Library)"
+ ]
+}

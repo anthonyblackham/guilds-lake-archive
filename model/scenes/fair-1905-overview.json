@@ -1,0 +1,39 @@
+{
+ "id": "fair-1905-overview",
+ "title": "The exposition, summer 1905",
+ "summary": "The fairgrounds on the 1902-03 ground, Guild's Lake at the fair level.",
+ "date": "1905-08-01",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "grounds": true,
+  "fair_ways": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7635460,
+   691500,
+   30
+  ],
+  "position": [
+   7638900,
+   686800,
+   2600
+  ],
+  "fov": 45
+ },
+ "labels": "buildings",
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6"
+ ]
+}

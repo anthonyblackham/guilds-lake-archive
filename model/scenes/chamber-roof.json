@@ -1,0 +1,44 @@
+{
+ "id": "chamber-roof",
+ "title": "On the Chamber of Commerce roof",
+ "summary": "11:22 to 11:44: the airship moored on the Commercial Club's roof, Third and Stark.",
+ "date": "1905-09-26",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "streets": true,
+  "route": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7644728,
+   683389,
+   170
+  ],
+  "position": [
+   7644250,
+   682700,
+   520
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "landmarks",
+ "clock": [
+  "11:35"
+ ],
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6",
+  "Route: 1905 newspaper sketch (Multnomah County Library)"
+ ]
+}

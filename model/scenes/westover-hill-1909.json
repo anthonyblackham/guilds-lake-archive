@@ -1,0 +1,39 @@
+{
+ "id": "westover-hill-1909",
+ "title": "Goldsmith Hill before the cutting",
+ "summary": "The hill above Cornell Road as Lewis & Wiley bought it in 1909, from their survey before the work, with the old fairgrounds below.",
+ "date": "1909",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "grounds": true,
+  "hills_1906": true,
+  "backdrop": true
+ },
+ "detail": {
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7635950,
+   687500,
+   380
+  ],
+  "position": [
+   7638100,
+   689900,
+   1700
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "Hills: City of Portland Archives M/1697 (traced 1917 from the Lewis-Wiley survey) and M/1698",
+  "DOGAMI 2019 lidar"
+ ]
+}

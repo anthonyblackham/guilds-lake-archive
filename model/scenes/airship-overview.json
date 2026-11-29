@@ -1,0 +1,43 @@
+{
+ "id": "airship-overview",
+ "title": "The flight over the city",
+ "summary": "The whole route from the fair to the Chamber of Commerce and back.",
+ "date": "1905-09-26",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "route": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7639900,
+   686500,
+   100
+  ],
+  "position": [
+   7646500,
+   677500,
+   9000
+  ],
+  "fov": 45
+ },
+ "labels": "landmarks",
+ "clock": [
+  "11:18",
+  "12:13"
+ ],
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6",
+  "Route: 1905 newspaper sketch (Multnomah County Library)"
+ ]
+}

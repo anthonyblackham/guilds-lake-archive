@@ -1,0 +1,42 @@
+{
+ "id": "pence-hills-1905",
+ "title": "The fair and the hills behind it, 1905",
+ "summary": "The exposition on Guild's Lake, with the hills behind Willamette Heights as they stood before any cutting.",
+ "date": "1905-08-01",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "grounds": true,
+  "fair_ways": true,
+  "hills_1906": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7634300,
+   688900,
+   250
+  ],
+  "position": [
+   7638600,
+   693600,
+   1900
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6",
+  "Hills: City of Portland Archives M/1698 and M/1697; Scotch Nubbin from the USGS 1896 Portland quadrangle"
+ ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airship Flight Loop</title>
+<meta name="description" content="The 26 September 1905 airship flight, flown on a loop over the 3D model, for embedding in a story page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Chrome-less: meant to sit in an iframe on a story page. The 3D scene keeps its daytime look in either theme. */
+:root { --bg: #dfe6ea; --chip: rgba(246, 241, 229, .94); --ink: #23201b; --muted: #5c554a; --rule: rgba(35, 32, 27, .2);
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; color-scheme: light }
+html, body { height: 100%; margin: 0 }
+body { background: var(--bg); color: var(--ink); font: 13px/1.35 var(--sans); overflow: hidden }
+[hidden] { display: none !important }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+.tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.tag { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 12px var(--sans); color: var(--ink);
+  background: var(--chip); border: 1px solid var(--rule); border-radius: 2px; padding: 1px 6px }
+.chip { position: absolute; background: var(--chip); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px }
+.clock { left: 12px; top: 12px }
+.clock b { font: 500 20px var(--mono); margin-right: 8px; vertical-align: -2px }
+.clock span { color: var(--muted) }
+.ctl { right: 12px; bottom: 12px; display: flex; gap: 6px; padding: 4px }
+.ctl button { font: 500 12px var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer }
+.ctl button[aria-pressed="true"] { background: var(--ink); color: #f6f1e5 }
+.status { position: absolute; inset: 0; display: grid; place-items: center; font: italic 16px Georgia, serif; color: var(--muted); pointer-events: none }
+@media (max-width: 520px) { .clock span { display: none } }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="The airship flight over 1905 Portland, playing on a loop"></canvas>
+<div class="tags" id="tags"></div>
+<div class="chip clock" id="clock" hidden><b id="time">11:18</b><span id="leg"></span></div>
+<div class="chip ctl" id="ctl" hidden>
+  <button type="button" id="cam-follow" aria-pressed="true">Follow</button>
+  <button type="button" id="cam-gondola" aria-pressed="false">Gondola</button>
+  <button type="button" id="pause" aria-pressed="false">Pause</button>
+</div>
+<div class="status" id="status">Loading the model…</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import { Engine } from "./engine.js?v=2026-11-28p";
+import { Flight, LEG_TEXT, sToClock } from "./flight.js?v=2026-11-28p";
+const $ = id => document.getElementById(id);
+const engine = new Engine($("view"), "data/");
+engine.tagsEl = $("tags");
+window.modelEngine = engine;
+
+// The whole flight in about 90 seconds: the 22 minutes moored on the roof pass in four.
+const LOOP = [["11:18", "11:22", 22], ["11:22", "11:44", 4], ["11:44", "11:49", 22], ["11:49", "12:13", 40]];
+let flight, seg = -1, mode = "follow", paused = false, pauseAt = 0;
+
+function next() {
+  seg = (seg + 1) % LOOP.length;
+  const [a, b, s] = LOOP[seg];
+  flight.play(a, b, s, mode);
+}
+function tick() {
+  if (flight && !paused && !flight.run) next();
+  if (flight) {
+    $("time").textContent = sToClock(flight.t);
+    const leg = flight.leg();
+    $("leg").textContent = leg == null ? "On the Chamber of Commerce roof" : LEG_TEXT[leg][0];
+  }
+  requestAnimationFrame(tick);
+}
+function setMode(m) {
+  mode = m; flight.mode = m;
+  $("cam-follow").setAttribute("aria-pressed", String(m === "follow"));
+  $("cam-gondola").setAttribute("aria-pressed", String(m === "gondola"));
+}
+$("cam-follow").onclick = () => setMode("follow");
+$("cam-gondola").onclick = () => setMode("gondola");
+$("pause").onclick = () => {
+  paused = !paused; $("pause").setAttribute("aria-pressed", String(paused)); $("pause").textContent = paused ? "Play" : "Pause";
+  if (paused && flight.run) { pauseAt = performance.now(); flight.held = flight.run; flight.run = null; }
+  else if (!paused && flight.held) { flight.held.t0 += performance.now() - pauseAt; flight.run = flight.held; flight.held = null; }
+};
+
+(async () => {
+  try {
+    await engine.load();
+    const st = await (await fetch("scenes/airship-flight.json")).json();
+    await engine.apply(st, { flySeconds: 0 });
+    flight = new Flight(engine); engine.flight = flight; flight.build(); engine.buildRoute();
+    await engine.apply(st, { flySeconds: 0 });
+    $("status").hidden = true; $("clock").hidden = false; $("ctl").hidden = false;
+    tick();
+  } catch (err) { $("status").textContent = "The model could not be loaded: " + err.message; }
+})();
+</script>
+</body>
+</html>

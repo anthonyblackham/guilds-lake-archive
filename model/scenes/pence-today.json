@@ -1,0 +1,31 @@
+{
+ "id": "pence-today",
+ "title": "The Scotch Nubbin today",
+ "summary": "The house-topped knob at 374 feet, west of NW 32nd and 33rd Avenues: the knoll's summit, cut down by some 55 feet.",
+ "date": "2025",
+ "terrain": "today",
+ "layers": {
+  "rivers": true,
+  "backdrop": true
+ },
+ "ground": "aerial_2025",
+ "camera": {
+  "target": [
+   7633810,
+   688447,
+   300
+  ],
+  "position": [
+   7635200,
+   690000,
+   1300
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Aerial photos summer 2025, City of Portland (Portland Maps)",
+  "DOGAMI 2019 lidar"
+ ]
+}

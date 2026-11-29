@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene.schema.json",
+  "title": "Scene state v1",
+  "description": "One view of the model: what the engine shows and from where. Coordinates are EPSG:2913 (Oregon North, international feet) and heights NAVD88 feet, the common base's own frame, so a state reads the same in QGIS. See portland-base/ENGINE_PLAN.md.",
+  "type": "object",
+  "required": ["id", "title", "date", "terrain", "layers", "camera"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string"},
+    "summary": {"type": "string", "description": "one sentence for bookmarks and link cards"},
+    "kind": {"enum": ["3d", "page"], "default": "3d", "description": "page = a 2D scene that lives on its own page (the ground plan gallery, the slider); url says where"},
+    "url": {"type": "string"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$", "description": "structures are shown where year_from <= year(date) <= year_to"},
+    "terrain": {"type": "string", "description": "a terrain period from the data manifest (today, c1902_05) or a per-survey surface"},
+    "layers": {
+      "type": "object",
+      "additionalProperties": {"type": "boolean"},
+      "description": "city, fair, water, rivers, rails, streets, grounds, route, backdrop, change, cones, hills_1906 ...; anything left out is off"
+    },
+    "detail": {
+      "type": "object",
+      "properties": {"fair": {"enum": ["lod0", "lod1", "best"]}, "city": {"enum": ["lod0", "best"]}},
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "required": ["target", "position"],
+      "additionalProperties": false,
+      "properties": {
+        "target": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "x, y (EPSG:2913 ft), z (NAVD88 ft)"},
+        "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "fov": {"type": "number", "default": 45},
+        "mode": {"enum": ["orbit", "follow", "gondola"], "default": "orbit"}
+      }
+    },
+    "highlight": {"type": "array", "items": {"type": "string", "pattern": "^(f|c)[0-9a-z.-]+$"}, "description": "base structure ids (f<feature_id>, c<edition>-<sheet>-<n>)"},
+    "labels": {"enum": ["none", "landmarks", "buildings", "streets", "all"], "default": "landmarks"},
+    "ground": {"enum": ["elevation", "aerial_1925", "aerial_1948", "aerial_2025", "sanborn_1905", "streets", "change"], "default": "elevation", "description": "how the terrain is coloured: elevation, a draped map (the aerials stream from Portland Maps), or Cut & fill"},
+    "clock": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{1,2}:[0-9]{2}$"}, "maxItems": 2, "description": "a time or time range on a timed overlay (the airship flight)"},
+    "credits": {"type": "array", "items": {"type": "string"}}
+  }
+}

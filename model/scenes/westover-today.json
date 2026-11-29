@@ -1,0 +1,36 @@
+{
+ "id": "westover-today",
+ "title": "Westover Terraces today",
+ "summary": "The terraces and Westover Road where the hill stood, on the 2019 lidar.",
+ "date": "2025",
+ "terrain": "today",
+ "layers": {
+  "city": true,
+  "rivers": true,
+  "streets": true,
+  "grounds": true,
+  "backdrop": true
+ },
+ "detail": {
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7635950,
+   687500,
+   380
+  ],
+  "position": [
+   7638100,
+   689900,
+   1700
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "DOGAMI 2019 lidar",
+  "Streets: OpenStreetMap"
+ ]
+}

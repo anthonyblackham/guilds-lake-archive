@@ -1,0 +1,142 @@
+{
+ "about": "The model's index: one pin per story or page (model/INDEX_PLAN.md). xy in EPSG:2913; scene = the view the pin opens (scenes/<id>.json); places = more views on the pin's card (a scene, or an href to a page); story = the stories/<folder> whose page links back here.",
+ "start": "overview-1905",
+ "pins": [
+  {
+   "id": "fair",
+   "label": "Lewis and Clark Exposition",
+   "kind": "The fair",
+   "title": "The Lewis and Clark Exposition, 1905",
+   "line": "The world's fair of summer 1905, built around Guild's Lake: the palaces, the Trail and the Government Building on its peninsula.",
+   "xy": [
+    7635460,
+    691700
+   ],
+   "scene": "fair-1905-overview",
+   "href": "../fair/",
+   "go": "The fair",
+   "places": [
+    {
+     "label": "The Official Ground Plan",
+     "href": "../fair/grounds/"
+    }
+   ]
+  },
+  {
+   "id": "airship",
+   "label": "Aeronautic Concourse",
+   "kind": "Story",
+   "title": "Over Portland by Airship",
+   "line": "26 September 1905: Lincoln Beachey flies the City of Portland from here to the Chamber of Commerce roof and back. The airship flies its loop whenever the model shows 1905.",
+   "xy": [
+    7635082.3,
+    690296.4
+   ],
+   "scene": "airship-overview",
+   "href": "../stories/airship/",
+   "go": "Read the story",
+   "story": "airship",
+   "airship": true,
+   "places": [
+    {
+     "label": "The launch, 11:18",
+     "scene": "airship-launch"
+    },
+    {
+     "label": "On the Chamber of Commerce roof",
+     "scene": "chamber-roof"
+    }
+   ]
+  },
+  {
+   "id": "pence",
+   "label": "Lafe Pence and the Scotch Nubbin",
+   "kind": "Story",
+   "title": "Lafe Pence and the Scotch Nubbin",
+   "line": "How a promoter set out to wash the West Hills into Guild's Lake, 1905-1909. Here the hills stand as they were before any cutting.",
+   "xy": [
+    7633810,
+    688447
+   ],
+   "scene": "pence-hills-1905",
+   "href": "../stories/pence/",
+   "go": "Read the story",
+   "story": "pence",
+   "places": [
+    {
+     "label": "The flume through Macleay Park",
+     "scene": "pence-park-flume"
+    },
+    {
+     "label": "The canal and High Line Flume",
+     "scene": "pence-canal"
+    },
+    {
+     "label": "The fair, bought for scrap",
+     "scene": "pence-fair-scrap"
+    },
+    {
+     "label": "The Scotch Nubbin, winter 1906-07",
+     "scene": "pence-nubbin"
+    },
+    {
+     "label": "The spoil route to the lake",
+     "scene": "pence-spoil-route"
+    },
+    {
+     "label": "What has been cut and filled since",
+     "scene": "pence-cut"
+    },
+    {
+     "label": "The site today",
+     "scene": "pence-today"
+    }
+   ]
+  },
+  {
+   "id": "westover",
+   "label": "Westover Terraces",
+   "kind": "Story",
+   "title": "Westover Terraces",
+   "line": "1910-1914: Lewis-Wiley wash Goldsmith Hill down a half-mile flume into the gulches and Guild's Lake, and sell the terraces it leaves. Here the hill stands as their survey drew it before the work.",
+   "xy": [
+    7635950,
+    687650
+   ],
+   "scene": "westover-hill-1909",
+   "href": "../stories/westover/",
+   "go": "Read the story",
+   "story": "westover",
+   "places": [
+    {
+     "label": "What was washed away",
+     "scene": "westover-cut"
+    },
+    {
+     "label": "Westover Terraces today",
+     "scene": "westover-today"
+    }
+   ]
+  },
+  {
+   "id": "lake",
+   "label": "Guild's Lake before the fill",
+   "kind": "Maps & data",
+   "title": "Guild's Lake before the fill",
+   "line": "The lake and the hills as the surveys of 1852 to 1906 drew them, traced into contours and spot heights that are free to download.",
+   "xy": [
+    7634700,
+    693700
+   ],
+   "scene": "lake-1902",
+   "href": "../topography/",
+   "go": "Historic topography",
+   "places": [
+    {
+     "label": "Cut and fill since",
+     "scene": "cut-and-fill"
+    }
+   ]
+  }
+ ]
+}

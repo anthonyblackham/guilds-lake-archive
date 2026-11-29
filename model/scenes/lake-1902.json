@@ -1,0 +1,12 @@
+{
+ "id": "lake-1902",
+ "title": "Guild's Lake, 1902",
+ "summary": "The lake as Huber & Maxwell surveyed it in 1902-03, before the fair raised it and long before the fill.",
+ "date": "1902-08",
+ "terrain": "c1902_05",
+ "layers": { "city": true, "water": true, "rivers": true, "rails": true, "hills_1906": true, "backdrop": true },
+ "detail": { "city": "lod0" },
+ "camera": { "target": [7634800, 692900, 20], "position": [7639600, 687400, 3200], "fov": 45, "mode": "orbit" },
+ "labels": "none",
+ "credits": [ "Huber & Maxwell 1902 lake survey; DOGAMI 2019 lidar", "Sanborn Map Co. (1901)" ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "overview-1905",
+ "title": "Guild's Lake and the West Hills, 1905",
+ "summary": "The fair on Guild's Lake and the hills behind it, in the summer of 1905. Tap a pin to open its story.",
+ "date": "1905-08-01",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "grounds": true,
+  "fair_ways": true,
+  "hills_1906": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7634300,
+   690000,
+   200
+  ],
+  "position": [
+   7639900,
+   687100,
+   1950
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6; hills: City of Portland Archives M/1698, M/1697 and the USGS 1896 quadrangle"
+ ]
+}

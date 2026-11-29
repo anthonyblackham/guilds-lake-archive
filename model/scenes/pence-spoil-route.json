@@ -1,0 +1,35 @@
+{
+ "id": "pence-spoil-route",
+ "title": "The spoil route to the lake, winter 1906-07",
+ "summary": "Box flumes on trestles down Balch Gulch towards the lake (the traced works end where the base's flume lines do).",
+ "date": "1907-03",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "hills_1906": true,
+  "works": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7634700,
+   689150,
+   160
+  ],
+  "position": [
+   7636500,
+   686900,
+   1500
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Morning Oregonian, 7 and 11 Mar 1907",
+  "Hills: City of Portland Archives M/1698 and M/1697; Scotch Nubbin from the USGS 1896 Portland quadrangle"
+ ]
+}

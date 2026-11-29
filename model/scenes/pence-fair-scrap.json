@@ -1,0 +1,58 @@
+{
+ "id": "pence-fair-scrap",
+ "title": "The fair, bought for scrap",
+ "summary": "The buildings Pence bought from December 1905, and the Government Building he bought in May 1906.",
+ "date": "1905-12",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "fair": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "grounds": true,
+  "fair_ways": true,
+  "hills_1906": true,
+  "backdrop": true
+ },
+ "detail": {
+  "fair": "best",
+  "city": "lod0"
+ },
+ "camera": {
+  "target": [
+   7636200,
+   690900,
+   40
+  ],
+  "position": [
+   7639800,
+   686600,
+   2400
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "highlight": [
+  "f95",
+  "f128",
+  "f114",
+  "f39",
+  "f68",
+  "f123",
+  "f366",
+  "f370",
+  "f154",
+  "f150",
+  "f191",
+  "f342",
+  "f345",
+  "f348"
+ ],
+ "labels": "none",
+ "credits": [
+  "Sanborn Map Co. (1901, 1905)",
+  "DOGAMI 2019 lidar; Huber & Maxwell 1902; Olmsted plan 6",
+  "Purchases: Oregonian 18, 29 and 30 Dec 1905; 23 May 1906"
+ ]
+}

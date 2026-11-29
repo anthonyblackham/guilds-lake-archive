@@ -12,6 +12,7 @@ story.md conventions
   figures are numbered in the order they appear, per chapter (from the chN- prefix)
 """
 import html
+import json
 import re
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import markdown
 
 HERE = Path(__file__).resolve().parent.parent
 TEMPLATE = HERE / "scripts" / "story_template.html"
+PINS = {p["story"]: p["id"] for p in json.loads((HERE / "model" / "pins.json").read_text(encoding="utf-8"))["pins"] if p.get("story")}
 
 
 def build(folder):
@@ -61,6 +63,9 @@ def build(folder):
             .replace("{{title}}", html.escape(meta.get("title", folder.name)))
             .replace("{{subtitle}}", html.escape(meta.get("subtitle", "")))
             .replace("{{status}}", html.escape(meta.get("status", "")))
+            # a pin for the story in the model's index (model/pins.json): a link that opens the model at it
+            .replace("{{model}}", f'<p class="model"><a href="../../model/#pin-{PINS[folder.name]}">'
+                     'See it in the 3D model &rarr;</a></p>' if folder.name in PINS else "")
             .replace("{{body}}", body))
     (folder / "index.html").write_text(page, encoding="utf-8")
     print(f"{folder.relative_to(HERE)}/index.html: {len(numbers)} figures")

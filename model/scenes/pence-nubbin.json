@@ -1,0 +1,34 @@
+{
+ "id": "pence-nubbin",
+ "title": "The Scotch Nubbin before the cutting",
+ "summary": "The knoll on the Willamette Heights side of Balch Gulch, about 430 feet high, as the 1896 survey shows it.",
+ "date": "1907-01",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": true,
+  "water": true,
+  "rivers": true,
+  "rails": true,
+  "hills_1906": true,
+  "works": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7633810,
+   688447,
+   330
+  ],
+  "position": [
+   7635500,
+   690200,
+   1250
+  ],
+  "fov": 45,
+  "mode": "orbit"
+ },
+ "labels": "none",
+ "credits": [
+  "Hills: City of Portland Archives M/1698 and M/1697; Scotch Nubbin from the USGS 1896 Portland quadrangle"
+ ]
+}

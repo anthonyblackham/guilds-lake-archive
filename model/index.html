@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guild's Lake Model</title>
+<meta name="description" content="Explore Guild's Lake, the 1905 Lewis and Clark Exposition and the city around it in 3D, by date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* The site's own palette (index.html) for the panels; the 3D scene keeps one daytime look in every theme. */
+:root { --bg: #f4efe4; --panel: #fbf8f1; --ink: #2a241c; --muted: #6d6354; --rule: #d9cfbd; --accent: #2f5f62;
+  --badge: #8a5a2b; --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: light }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1b1915; --panel: #24211c; --ink: #ece4d4;
+  --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c;
+  --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark }
+html, body { height: 100%; margin: 0 }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); overflow: hidden }
+[hidden] { display: none !important }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+.panel { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 12px); left: max(16px, env(safe-area-inset-left, 0px));
+  width: min(340px, calc(100% - 132px)); max-height: calc(100% - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto; background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 14px 16px; display: grid; gap: 12px; box-shadow: 0 6px 24px rgba(30, 30, 20, .16) }
+.panel.min > :not(.head) { display: none }
+.head { display: flex; justify-content: space-between; align-items: start; gap: 10px }
+.k { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--badge) }
+h1 { font: 600 21px/1.15 var(--serif); margin: 2px 0 0; text-wrap: balance }
+.sum { font: italic 15px/1.45 var(--serif); color: var(--muted); margin: 0 }
+.lab { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px }
+.marks { display: grid; gap: 4px }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px }
+.seg { display: flex; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden }
+.seg button { flex: 1; border: 0; border-right: 1px solid var(--rule); border-radius: 0; padding: 6px 4px; background: var(--bg) }
+.seg button:last-child { border-right: 0 }
+.note { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4 }
+.opac { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--muted) }
+.opac input { flex: 1 }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px }
+.checks button { border: 0; background: none; padding: 3px 0; text-align: left; display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink) }
+.checks button::before { content: ""; width: 13px; height: 13px; border: 1.5px solid var(--muted); border-radius: 3px; flex: none }
+.checks button[aria-pressed="true"] { background: none; color: var(--ink) }
+.checks button[aria-pressed="true"]::before { background: var(--accent); border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--panel) }
+.foot { border-top: 1px solid var(--rule); padding-top: 8px; display: grid; gap: 4px }
+.foot .pick { border: 0; padding: 0; min-height: 0; font-size: 12.5px }
+.marks a { color: var(--ink); text-decoration: none; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px; font-size: 13.5px }
+.marks a:hover, .marks a:focus-visible { border-color: var(--accent); outline: none }
+.marks a[aria-current="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent) }
+.marks a .pg { color: var(--muted); font-size: 12px }
+.yr { display: flex; align-items: baseline; justify-content: space-between }
+.yr b { font: 600 22px var(--serif); font-variant-numeric: tabular-nums }
+input[type=range] { width: 100%; accent-color: var(--accent) }
+.snaps { display: flex; gap: 6px; flex-wrap: wrap }
+button { font: 500 12.5px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 9px; cursor: pointer }
+button:hover { border-color: var(--accent) }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+button[aria-pressed="true"] { background: var(--accent); color: var(--panel); border-color: var(--accent) }
+.layers { display: flex; gap: 6px; flex-wrap: wrap }
+.legend .bar { height: 10px; border-radius: 2px; margin-top: 8px; background: linear-gradient(90deg, rgb(8,48,107) 0%, rgb(33,113,181) 25%, rgb(107,174,214) 43.75%, rgb(222,235,247) 48.75%, rgb(250,250,248) 50%, rgb(254,237,222) 51.25%, rgb(253,174,107) 56.25%, rgb(230,85,13) 75%, rgb(127,39,4) 100%) }
+.legend .ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 3px }
+.legend p { font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.4 }
+.pick { border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13.5px; min-height: 2.6em }
+.pick b { font: 600 15px var(--serif); display: block }
+.pick span { color: var(--muted) }
+.credit { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin: 0 }
+.tags { position: fixed; inset: 0; pointer-events: none; z-index: 1 }
+.tag { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 12px var(--sans); color: #23201b;
+  background: rgba(246, 241, 229, .92); border: 1px solid rgba(35, 32, 27, .2); border-radius: 2px; padding: 1px 6px }
+.status { position: fixed; inset: 0; display: grid; place-items: center; font: italic 17px var(--serif); color: #4d473c; pointer-events: none; z-index: 3 }
+.back { font: 13px var(--sans); color: var(--accent) }
+.home { justify-self: start }
+.surveys { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--accent) }
+/* pin labels: buttons over the canvas at each pin's head */
+.pins { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden }
+.pinlab { position: absolute; left: 0; top: 0; pointer-events: auto; white-space: nowrap; font: 600 12.5px var(--sans); color: #fff;
+  background: #9c3a22; border: 1px solid #6e2715; border-radius: 3px; padding: 3px 8px; box-shadow: 0 2px 8px rgba(30, 20, 10, .3) }
+.svlab { position: absolute; left: 0; top: 0; pointer-events: auto; white-space: nowrap; font: 500 11.5px var(--sans); color: #3b2763;
+  background: rgba(246, 241, 229, .94); border: 1px dashed #5b3f8c; border-radius: 3px; padding: 1px 6px }
+.svlab:hover { background: #ede6f7 }
+.pinlab:hover, .pinlab[aria-current="true"] { background: #7a2c18; border-color: #4a190c }
+/* the card for the open pin */
+/* the compass: turns with the view; tap it to face north */
+.compass { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(16px, env(safe-area-inset-right, 0px));
+  width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1px solid rgba(35, 32, 27, .25); background: rgba(246, 241, 229, .92);
+  box-shadow: 0 3px 12px rgba(30, 30, 20, .2); cursor: pointer; display: grid; place-items: center }
+.compass:hover { border-color: #2f5f62 }
+.compass svg { width: 44px; height: 44px; display: block }
+.card { position: fixed; z-index: 2; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: min(360px, calc(100% - 32px)); max-height: calc(70% - env(safe-area-inset-bottom, 0px)); overflow-y: auto;
+  background: color-mix(in srgb, var(--panel) 96%, transparent); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px;
+  display: grid; gap: 10px; box-shadow: 0 6px 24px rgba(30, 30, 20, .2) }
+.card .head { display: block; padding-right: 60px }
+.card h2 { font: 600 20px/1.2 var(--serif); margin: 2px 0 0; text-wrap: balance }
+.card .line { font: 14px/1.45 var(--sans); color: var(--muted); margin: 0 }
+.card .view { font: italic 14px/1.4 var(--serif); margin: 0; border-left: 3px solid var(--badge); padding-left: 10px }
+.card .places { display: flex; flex-wrap: wrap; gap: 6px }
+.card .places a { font: 500 12.5px var(--sans); color: var(--accent); padding: 4px 9px; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none }
+.card .places [aria-current="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent) }
+.card .ride { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.card .ride b { font: 500 15px ui-monospace, Consolas, monospace; margin-right: 4px }
+.card .ride span { font-size: 12.5px; color: var(--muted); flex-basis: 100% }
+.card .go { font: 600 14px var(--sans); color: var(--accent) }
+.card .x { position: absolute; right: 12px; top: 12px }
+@media (max-width: 600px) { .card { left: max(16px, env(safe-area-inset-left, 0px)); width: auto; max-height: 52% } }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D model of Guild's Lake, the 1905 exposition and Portland"></canvas>
+<div class="tags" id="tags"></div>
+<div class="pins" id="pins"></div>
+<div class="pins" id="svlabs" hidden></div>
+<button type="button" class="compass" id="compass" aria-label="Compass: tap to face north" title="Tap to face north">
+  <svg viewBox="-22 -22 44 44" aria-hidden="true"><g id="rose">
+    <polygon points="0,-12 4.5,1 0,-1 -4.5,1" fill="#9c3a22"/><polygon points="0,13 4.5,1 0,3 -4.5,1" fill="#9a907f"/>
+    <text x="0" y="-16.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#9c3a22">N</text>
+  </g></svg>
+</button>
+<section class="card" id="card" aria-live="polite" hidden>
+  <div class="head"><div class="k" id="c-kind"></div><h2 id="c-title"></h2></div>
+  <button type="button" class="x" id="c-close">Close</button>
+  <p class="line" id="c-line"></p>
+  <p class="view" id="c-view" hidden></p>
+  <div class="ride" id="c-ride" hidden><b id="c-time">11:18</b>
+    <button type="button" data-cam="orbit" aria-pressed="true">Free</button><button type="button" data-cam="follow" aria-pressed="false">Follow</button><button type="button" data-cam="gondola" aria-pressed="false">Gondola</button>
+    <button type="button" id="c-route" aria-pressed="false">Show the route</button>
+    <span id="c-leg"></span></div>
+  <div class="places" id="c-places"></div>
+  <a class="go" id="c-go" href="#"></a>
+</section>
+<div class="status" id="status">Loading the model…</div>
+<section class="panel" id="panel" aria-label="Model controls">
+  <div class="head">
+    <div><div class="k">Guild's Lake Archive · Model</div><h1 id="title">Loading…</h1></div>
+    <button type="button" id="min" aria-expanded="true">Hide</button>
+  </div>
+  <p class="sum" id="summary"></p>
+  <button type="button" class="home" id="home" hidden>&larr; Back to the overview</button>
+  <div>
+    <div class="yr"><span class="lab">Date</span><b id="yrlab">1905</b></div>
+    <input type="range" id="yr" min="1890" max="2025" step="1" value="1905" aria-label="Year shown">
+    <div class="chips"><button type="button" data-y="1901">1901</button><button type="button" data-y="1905">1905</button><button type="button" data-y="2025">Today</button></div>
+  </div>
+  <div>
+    <div class="lab" id="g-lab">Ground</div>
+    <div class="seg" role="group" aria-label="Ground surface">
+      <button type="button" data-surface="c1902_05" aria-pressed="true">Historic 1896&ndash;1906</button><button type="button" data-surface="today">Today (2019 lidar)</button>
+    </div>
+    <p class="note" id="g-note"></p>
+  </div>
+  <div>
+    <div class="lab" id="d-lab">Data overlay</div>
+    <div class="seg" role="group" aria-labelledby="d-lab">
+      <button type="button" data-ground="none">None</button><button type="button" data-ground="elevation" aria-pressed="true">Elevation tint</button><button type="button" data-ground="change">Cut &amp; fill</button>
+    </div>
+    <div class="legend" id="legend" hidden>
+      <div class="bar" aria-hidden="true"></div>
+      <div class="ends"><span>removed 40 ft</span><span>no change</span><span>added 40 ft</span></div>
+      <p>Today's ground (2019 lidar) minus the historic ground: the 1902-03 surveys at the fair and the lakes, and the
+      1906 sheets on the hills when they are shown. Maps cover the fair and its hills.</p>
+    </div>
+    <a class="surveys" id="surveys" href="../topography/" hidden>About these surveys &rarr;</a>
+  </div>
+  <div>
+    <div class="lab" id="o-lab">Map overlay</div>
+    <div class="chips" role="group" aria-labelledby="o-lab">
+      <button type="button" data-over="none" aria-pressed="true">None</button><button type="button" data-over="sanborn_1905">Sanborn 1905</button><button type="button" data-over="aerial_1925">1925</button><button type="button" data-over="aerial_1948">1948</button><button type="button" data-over="aerial_2025">2025</button><button type="button" data-over="streets">Streets</button>
+    </div>
+    <label class="opac" id="opac" hidden>Opacity <input type="range" id="opacity" min="0" max="100" step="5" value="100" aria-label="Map overlay opacity"></label>
+  </div>
+  <div>
+    <div class="lab" id="s-lab">Show</div>
+    <div class="checks" id="layers" role="group" aria-labelledby="s-lab"></div>
+  </div>
+  <div class="foot">
+    <div class="pick" id="pick" aria-live="polite"><span>Tap a building to name it.</span></div>
+    <p class="credit" id="credit"></p>
+  </div>
+  <a class="back" href="../">← Guild's Lake Archive</a>
+</section>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import { Engine } from "./engine.js?v=2026-11-28p";
+import { Flight, LEG_TEXT, sToClock } from "./flight.js?v=2026-11-28p";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// each Show box covers one or more engine layers; the mountains are always on, the airship's route is on its card
+const LAYERS = [["Buildings", ["city", "fair"]], ["Water", ["water", "rivers"]], ["Railways", ["rails"]], ["Parks", ["grounds"]],
+  ["Flumes", ["works"]], ["Survey coverage", ["surveys"]], ["Story pins", ["pins"]]];
+// short names for the survey outlines' labels (the cards give the full titles)
+const SURVEY_SHORT = { usgs_1896: "USGS 1896", huber_1902: "Huber & Maxwell 1902", olmsted_p6_1903: "Olmsted plan 6, c. 1903",
+  m1698_1906: "M/1698, 1906", m1697_westover: "M/1697 Westover", job5174_1910: "Lewis-Wiley 1910", forestry_ext_c1910: "Forestry Extension, c. 1910" };
+// The model is an index of the stories (INDEX_PLAN.md): pins.json gives a pin per story or page, each opening a view
+// (scenes/<id>.json) and a card. The airship flies its loop whenever the date is 1905: the whole flight in about
+// three minutes, the 22 minutes on the roof in six seconds.
+const LOOP = [["11:18", "11:22", 40], ["11:22", "11:44", 6], ["11:44", "11:49", 40], ["11:49", "12:13", 75]];
+const engine = new Engine($("view"), "data/");
+engine.tagsEl = $("tags");
+window.modelEngine = engine;   // for the browser console while the engine is being built
+let index = null, current = null, wanted = {}, year = 1905, openPin = null, flight = null, seg = -1, pinsOn = true, surface = null;
+// the ground surface follows the date (historic before 1990, today after) unless the reader picks one; a new date resets it
+const autoSurface = () => year >= 1990 ? "today" : "c1902_05";
+const theSurface = () => surface || autoSurface();
+function hillsFor() {   // the 1906 hills piece is part of the historic ground
+  const on = theSurface() === "c1902_05";
+  wanted.hills_1906 = on; engine.visibleWanted = wanted; if (engine.state) engine.state.layers = { ...(engine.state.layers || {}), hills_1906: on };
+}
+async function setSurface(name) {
+  surface = name === autoSurface() ? null : name; engine.surface = surface; hillsFor();
+  $("status").hidden = false; $("status").textContent = "Laying out the ground…";
+  await engine.setYear(year); syncAirship(); mapButtons(); $("status").hidden = true;
+}
+document.querySelectorAll("[data-surface]").forEach(b => b.onclick = () => setSurface(b.dataset.surface));
+async function newYear(y) { surface = null; engine.surface = null; showYear(y); hillsFor(); await engine.setYear(year); syncAirship(); mapButtons(); }
+
+function setButtons() {
+  wanted.backdrop = true; engine.setLayer("backdrop", true);
+  $("layers").innerHTML = LAYERS.map(([n, ks], i) => `<button type="button" data-i="${i}" aria-pressed="${ks[0] === "pins" ? pinsOn : ks.some(k => wanted[k])}">${n}</button>`).join("");
+  $("layers").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const ks = LAYERS[+b.dataset.i][1];
+    if (ks[0] === "pins") { pinsOn = !pinsOn; b.setAttribute("aria-pressed", pinsOn); engine.pinGroup.visible = pinsOn; $("pins").hidden = !pinsOn; return; }   // the story pins stay as set across views
+    const on = !ks.some(k => wanted[k]);
+    for (const k of ks) { wanted[k] = on; engine.setLayer(k, on); }
+    b.setAttribute("aria-pressed", on); engine.visibleWanted = wanted;
+  });
+  $("c-route").setAttribute("aria-pressed", String(!!wanted.route));
+}
+$("c-route").onclick = () => { wanted.route = !wanted.route; engine.setLayer("route", wanted.route); engine.visibleWanted = wanted; $("c-route").setAttribute("aria-pressed", String(wanted.route)); syncAirship(); };
+function showYear(y) { year = y; $("yr").value = y; $("yrlab").textContent = y >= 2025 ? "Today" : y; surveysLink();
+  document.querySelectorAll("[data-y]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.y === y || (y >= 2025 && b.dataset.y === "2025")))); }
+function surveysLink() { const m = engine.groundMode || "elevation"; $("surveys").hidden = !(m === "change" || (m !== "change" && year < 1990)); }
+
+// ---------- the airship
+function syncAirship() {
+  if (!flight) return;
+  flight.group.visible = year === 1905; flight.course.visible = !!wanted.route;
+  if (year !== 1905 && flight.mode !== "orbit") setCam("orbit");
+}
+function setCam(m) {
+  if (!flight) return;
+  flight.mode = m; engine.controls.enabled = m === "orbit"; flight.snap = true;
+  document.querySelectorAll("[data-cam]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cam === m)));
+}
+document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => setCam(b.dataset.cam));
+function tick() {
+  // the airship is 64 ft long: from the overview it is drawn larger, so it can be seen flying
+  if (flight && flight.mode === "orbit") flight.ship.scale.setScalar(Math.max(1, engine.camera.position.distanceTo(flight.ship.position) / 2200));
+  else if (flight) flight.ship.scale.setScalar(1);
+  if (flight && year === 1905 && !flight.run) { seg = (seg + 1) % LOOP.length; const [a, b, s] = LOOP[seg]; flight.play(a, b, s, flight.mode); }
+  if (flight && openPin?.airship) {
+    $("c-time").textContent = sToClock(flight.t);
+    const leg = flight.leg();
+    $("c-leg").textContent = year !== 1905 ? "The airship flies when the date is 1905." : leg == null ? "On the Chamber of Commerce roof" : LEG_TEXT[leg][0];
+  }
+  requestAnimationFrame(tick);
+}
+
+// ---------- views and pins
+async function showScene(id) {
+  const st = await (await fetch(`scenes/${id}.json`)).json();
+  current = st;
+  // the opening view is framed for a wide screen: on a narrower one, step back along the same line so the pins still fit
+  const aspect = innerWidth / Math.max(1, innerHeight);
+  // (tall phone screens also get a wider lens); k keeps the frame's width: tan(half width) at 45 deg and 2:1 is 0.828
+  if (st.id === index.start && aspect < 2) {
+    const fov = aspect < 1 ? 66 : 45, k = Math.min(3, 0.828 / (Math.tan(fov * Math.PI / 360) * aspect));
+    const [tx, ty, tz] = st.camera.target, [px, py, pz] = st.camera.position;
+    st.camera = { ...st.camera, fov, position: [tx + (px - tx) * k, ty + (py - ty) * k, tz + (pz - tz) * k] };
+  }
+  $("title").textContent = st.title; $("summary").textContent = st.summary || "";
+  $("home").hidden = st.id === index.start;
+  wanted = { ...st.layers }; engine.visibleWanted = wanted;
+  showYear(parseInt(st.date, 10)); surface = null; engine.surface = null;
+  st.layers = { ...st.layers, hills_1906: autoSurface() === "c1902_05" }; wanted.hills_1906 = st.layers.hills_1906; setButtons();
+  $("status").hidden = false; $("status").textContent = "Laying out " + st.date.slice(0, 4) + "…";
+  await engine.apply(st);
+  mapButtons();
+  if (flight) { setCam(flight.mode); seg = -1; }
+  syncAirship();
+  $("status").hidden = true;
+  return st;
+}
+function card(pin, { view = null } = {}) {
+  openPin = pin;
+  if (!pin) { $("card").hidden = true; markPins(); return; }
+  $("c-kind").textContent = pin.kind; $("c-title").textContent = pin.title; $("c-line").textContent = pin.line;
+  $("c-go").textContent = pin.go + " →"; $("c-go").href = pin.href;
+  $("c-ride").hidden = !pin.airship;
+  $("c-view").hidden = !view; if (view) $("c-view").textContent = view.title + ". " + (view.summary || "");
+  $("c-places").innerHTML = (pin.places || []).map(p => p.href ? `<a href="${esc(p.href)}">${esc(p.label)} &rarr;</a>`
+    : `<a href="#pin-${esc(pin.id)}/${esc(p.scene)}" aria-current="${view?.id === p.scene}">${esc(p.label)}</a>`).join("");
+  $("card").hidden = false; markPins();
+}
+function markPins() {
+  document.querySelectorAll("[data-pin]").forEach(b => b.setAttribute("aria-current", String(b.dataset.pin === openPin?.id)));
+}
+$("c-close").onclick = () => { card(null); if (location.hash) history.replaceState(null, "", location.pathname + location.search); };
+$("home").onclick = () => { if (location.hash) location.hash = ""; else route(); };
+
+// the compass turns so its N points to north on screen; the survey labels follow their outlines
+engine.onFrame = () => {
+  $("rose").setAttribute("transform", `rotate(${-engine.heading()})`);
+  const on = !!wanted.surveys && engine.groups.surveys.visible; $("svlabs").hidden = !on;
+  if (!on) return;
+  const L = engine.surveyLabels || [], box = $("svlabs");
+  if (box.children.length !== L.length) {
+    box.innerHTML = L.map(l => `<button type="button" class="svlab" data-sv="${esc(l.id)}">${esc(SURVEY_SHORT[l.id] || l.id)}</button>`).join("");
+    box.querySelectorAll("button").forEach(b => b.onclick = () => surveyCard(b.dataset.sv));
+  }
+  L.forEach((l, i) => { const q = engine.project(l.v), el = box.children[i]; el.hidden = !q;
+    if (q) el.style.transform = `translate(${Math.round(q.x - el.offsetWidth / 2)}px, ${Math.round(q.y - el.offsetHeight - 2)}px)`; });
+};
+function surveyCard(id) {
+  const f = engine.surveys.features.find(f => f.properties.survey_id === id); if (!f) return;
+  const p = f.properties;
+  card({ id: "survey-" + id, kind: "Survey", title: p.title, line: [p.date, p.surveyor, p.interval && "contours " + p.interval].filter(Boolean).join(" · "),
+    href: "../topography/#" + id, go: "On the topography page", places: [] });
+}
+$("compass").onclick = () => { if (flight && flight.mode !== "orbit") setCam("orbit"); engine.faceNorth(); };
+
+// pin labels, placed every frame by each pin's head: above it, or beside it when that would cover an earlier label
+engine.onPins = list => {
+  const els = $("pins").children, placed = [];
+  const hits = (x, y, w, h) => placed.some(b => x < b.x + b.w + 2 && x + w + 2 > b.x && y < b.y + b.h + 2 && y + h + 2 > b.y);
+  list.forEach((q, i) => {
+    const el = els[i]; if (!el) return;
+    if (!q) { el.hidden = true; return; }
+    el.hidden = false;
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const spots = [[q.x - w / 2, q.y - h - 6], [q.x + 12, q.y - h / 2], [q.x - w - 12, q.y - h / 2], [q.x + 12, q.y + 6], [q.x - w - 12, q.y + 6]];
+    const W = innerWidth, keep = ([x, y]) => [Math.min(Math.max(x, 4), W - w - 4), y];   // labels stay on screen
+    const [x, y] = spots.map(keep).find(([x, y]) => !hits(x, y, w, h)) || keep(spots[0]);
+    placed.push({ x, y, w, h });
+    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  });
+};
+
+async function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m = h.match(/^pin-([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
+  if (m) {
+    const pin = index.pins.find(p => p.id === m[1]);
+    if (pin) { const st = await showScene(m[2] || pin.scene); card(pin, { view: m[2] ? st : null }); return; }
+  }
+  m = h.match(/^scene-([a-z0-9-]+)$/);   // older links to a single view
+  if (m) { card(null); await showScene(m[1]); return; }
+  card(null); await showScene(index.start);
+}
+
+$("yr").addEventListener("input", () => { $("yrlab").textContent = +$("yr").value >= 2025 ? "Today" : $("yr").value; });
+$("yr").addEventListener("change", async () => { $("status").hidden = false; $("status").textContent = "Laying out " + $("yr").value + "…"; await newYear(+$("yr").value); $("status").hidden = true; });
+document.querySelectorAll("[data-y]").forEach(b => b.onclick = () => newYear(+b.dataset.y));
+$("panel").classList.add("min"); $("min").textContent = "Show"; $("min").setAttribute("aria-expanded", "false");  // open on the view, the panel folded
+function credits() {
+  const maps = engine.man?.layers.ground_maps.maps, o = engine.overlay, T = engine.constructor.TILE_MAPS, b = engine.baseMap();
+  const credit = o && (T[o]?.credit ?? maps?.[o]?.credit);
+  $("credit").textContent = [...(current?.credits || []), b && T[b].credit, credit].filter(Boolean).join(" · ");
+}
+function mapButtons() {
+  const g = engine.groundMode || "elevation", o = engine.overlay || "none";
+  document.querySelectorAll("[data-ground]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ground === g)));
+  document.querySelectorAll("[data-over]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.over === o)));
+  document.querySelectorAll("[data-surface]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.surface === theSurface())));
+  $("legend").hidden = g !== "change"; $("opac").hidden = o === "none";
+  $("g-note").textContent = engine.baseMap() ? "Shaded with DOGAMI's bare-earth lidar hillshade." : "The 1896–1906 surveys, shaded by the model's sun.";
+  credits(); surveysLink();
+}
+async function ground(mode) { await engine.setGround(mode); mapButtons(); }
+document.querySelectorAll("[data-ground]").forEach(b => b.onclick = () => ground(b.dataset.ground));
+document.querySelectorAll("[data-over]").forEach(b => b.onclick = async () => { await engine.setOverlay(b.dataset.over); mapButtons(); });
+$("opacity").addEventListener("input", () => engine.setOverlayOpacity(+$("opacity").value / 100));
+$("min").onclick = () => { const m = $("panel").classList.toggle("min"); $("min").textContent = m ? "Show" : "Hide"; $("min").setAttribute("aria-expanded", String(!m)); };
+
+// taps on the view: a pin's head, then the airship, then a building
+let down = null;
+$("view").addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+$("view").addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = $("view").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const hit = pinsOn ? engine.projectPins().findIndex(q => q && Math.hypot(q.x - x, q.y + 10 - y) < 24) : -1;
+  if (hit >= 0) { location.hash = "pin-" + index.pins[hit].id; return; }
+  if (flight && flight.group.visible && flight.ship.visible) {
+    const q = engine.screenOf(flight.ship);
+    if (q && Math.hypot(q.x - x, q.y - y) < 32) { card(index.pins.find(p => p.airship)); return; }
+  }
+  const it = engine.pick(e.clientX, e.clientY);
+  if (!it) { $("pick").innerHTML = "<span>Tap a building to name it.</span>"; return; }
+  const when = it.y0 || it.y1 ? ` · ${it.y0 ?? "?"}–${it.y1 ?? ""}` : "";
+  const what = it.id.startsWith("f") ? (it.role === "fair" ? "1905 fair Sanborn" : "1905 fair Sanborn (city building)") : `Sanborn ${it.id.split("-")[0].slice(1)}, sheet ${it.id.split("-")[1]}`;
+  const link = it.id.startsWith("f") && it.role === "fair" ? ` <a href="../fair/grounds/#b-${esc(it.id.slice(1))}">Photos</a>` : "";
+  $("pick").innerHTML = `<b>${esc(it.name || (it.kind ? it.kind[0].toUpperCase() + it.kind.slice(1) : "Building"))}</b>
+    <span>${esc(it.id)} · ${esc(what)}${it.con ? " · " + esc(it.con) : ""}${it.top ? " · " + Math.round(it.top) + " ft" : ""}${esc(when)}</span>${link}`;
+});
+
+(async () => {
+  try {
+    await engine.load();
+    index = await (await fetch("pins.json")).json();
+    $("pins").innerHTML = index.pins.map(p => `<button type="button" class="pinlab" data-pin="${esc(p.id)}">${esc(p.label)}</button>`).join("");
+    $("pins").querySelectorAll("button").forEach(b => b.onclick = () => { location.hash = "pin-" + b.dataset.pin; });
+    engine.setPins(index.pins);
+    // lay out the 1905 city once, then build the airship's flight on it
+    await showScene(index.start);
+    flight = new Flight(engine); engine.flight = flight; flight.build(); engine.buildRoute(); setCam("orbit"); syncAirship();
+    addEventListener("hashchange", route);
+    if (location.hash) await route();
+    tick();
+  } catch (err) { $("status").hidden = false; $("status").textContent = "The model could not be loaded: " + err.message; console.error(err); }
+})();
+</script>
+</body>
+</html>

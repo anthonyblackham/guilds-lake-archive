@@ -1,0 +1,33 @@
+{
+ "id": "cut-and-fill",
+ "title": "Cut and fill",
+ "summary": "Where the hills went and how deep the lake was filled: the 1902-03 ground against today's.",
+ "date": "1902-08",
+ "terrain": "c1902_05",
+ "layers": {
+  "city": false,
+  "fair": false,
+  "water": false,
+  "change": true,
+  "hills_1906": true,
+  "backdrop": true
+ },
+ "camera": {
+  "target": [
+   7635300,
+   688900,
+   150
+  ],
+  "position": [
+   7639200,
+   684200,
+   3200
+  ],
+  "fov": 45
+ },
+ "labels": "none",
+ "credits": [
+  "Historic surfaces: Huber & Maxwell 1902, Olmsted plan 6, M/1697, M/1698, Lewis-Wiley job 5174",
+  "Today: DOGAMI 2019 lidar"
+ ]
+}
