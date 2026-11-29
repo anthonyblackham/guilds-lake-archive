@@ -188,8 +188,8 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
 } }
 </script>
 <script type="module">
-import { Engine } from "./engine.js?v=2026-11-28p";
-import { Flight, LEG_TEXT, sToClock } from "./flight.js?v=2026-11-28p";
+import { Engine } from "./engine.js?v=2026-11-28q";
+import { Flight, Balloon, LEG_TEXT, sToClock } from "./flight.js?v=2026-11-28q";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // each Show box covers one or more engine layers; the mountains are always on, the airship's route is on its card
@@ -206,7 +206,7 @@ const LOOP = [["11:18", "11:22", 40], ["11:22", "11:44", 6], ["11:44", "11:49", 
 const engine = new Engine($("view"), "data/");
 engine.tagsEl = $("tags");
 window.modelEngine = engine;   // for the browser console while the engine is being built
-let index = null, current = null, wanted = {}, year = 1905, openPin = null, flight = null, seg = -1, pinsOn = true, surface = null;
+let balloon = null, index = null, current = null, wanted = {}, year = 1905, openPin = null, flight = null, seg = -1, pinsOn = true, surface = null;
 // the ground surface follows the date (historic before 1990, today after) unless the reader picks one; a new date resets it
 const autoSurface = () => year >= 1990 ? "today" : "c1902_05";
 const theSurface = () => surface || autoSurface();
@@ -255,6 +255,7 @@ function tick() {
   // the airship is 64 ft long: from the overview it is drawn larger, so it can be seen flying
   if (flight && flight.mode === "orbit") flight.ship.scale.setScalar(Math.max(1, engine.camera.position.distanceTo(flight.ship.position) / 2200));
   else if (flight) flight.ship.scale.setScalar(1);
+  if (balloon) balloon.update(performance.now(), engine.camera, !flight || flight.mode === "orbit");
   if (flight && year === 1905 && !flight.run) { seg = (seg + 1) % LOOP.length; const [a, b, s] = LOOP[seg]; flight.play(a, b, s, flight.mode); }
   if (flight && openPin?.airship) {
     $("c-time").textContent = sToClock(flight.t);
@@ -391,6 +392,8 @@ $("view").addEventListener("pointerup", e => {
   if (flight && flight.group.visible && flight.ship.visible) {
     const q = engine.screenOf(flight.ship);
     if (q && Math.hypot(q.x - x, q.y - y) < 32) { card(index.pins.find(p => p.airship)); return; }
+    const qb = balloon && engine.screenOf(balloon.ride);
+    if (qb && Math.hypot(qb.x - x, qb.y - y) < 40) { card(index.pins.find(p => p.airship)); return; }
   }
   const it = engine.pick(e.clientX, e.clientY);
   if (!it) { $("pick").innerHTML = "<span>Tap a building to name it.</span>"; return; }
@@ -410,7 +413,7 @@ $("view").addEventListener("pointerup", e => {
     engine.setPins(index.pins);
     // lay out the 1905 city once, then build the airship's flight on it
     await showScene(index.start);
-    flight = new Flight(engine); engine.flight = flight; flight.build(); engine.buildRoute(); setCam("orbit"); syncAirship();
+    flight = new Flight(engine); engine.flight = flight; flight.build(); balloon = new Balloon(engine, flight.group); engine.buildRoute(); setCam("orbit"); syncAirship();
     addEventListener("hashchange", route);
     if (location.hash) await route();
     tick();

@@ -9,7 +9,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
-import { clockToS } from "./flight.js?v=2026-11-28p";
+import { clockToS } from "./flight.js?v=2026-11-28q";
 
 const COLOUR = { frame: [222, 205, 168], brick: [168, 92, 70], stone: [160, 160, 152], green: [150, 165, 130], iron: [140, 145, 150] };
 const FAIR = [240, 236, 224], CITY_OF_FAIR_MAP = [205, 196, 178], ROOF = [120, 104, 92], HIGHLIGHT = [214, 96, 48];

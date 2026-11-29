@@ -185,3 +185,61 @@ export class Flight {
     }
   }
 }
+
+// Captain Thomas S. Baldwin's captive balloon at the Aeronautic Concourse (Sunday Oregonian, 10 Sep 1905, part 2
+// p 18): 16,000 cu ft of gas (a sphere about 31 ft across) in a net, a basket for two, held by a wire cable let out
+// and wound in by a gasoline engine, "nearly 1600 feet" up. Launched from a plank platform on the open shore by the
+// airship house (UO PH037 b216 00473). Here it goes up and comes down on a loop, like the airship.
+export const BALLOON_XY = [7634960, 690330];          // EPSG:2913: beside the Air-Ships House, on the shore field
+export class Balloon {
+  constructor(engine, parent) {
+    this.e = engine; this.group = new THREE.Group(); parent.add(this.group);
+    const [X, Y] = BALLOON_XY;
+    this.x = X - engine.ox; this.z = -(Y - engine.oy); this.g = engine.ground.h(X, Y);
+    const R = 15.6;
+    const ride = new THREE.Group();                     // origin at the basket floor
+    const env = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 20), new THREE.MeshLambertMaterial({ color: 0xf3e9cf, emissive: 0x2a2418 }));
+    env.scale.y = 1.06; env.position.y = 22 + R; ride.add(env);
+    const net = new THREE.Mesh(new THREE.SphereGeometry(R * 1.01, 16, 10),
+      new THREE.MeshBasicMaterial({ color: 0x5b4a36, wireframe: true, transparent: true, opacity: 0.55 }));
+    net.scale.y = 1.06; net.position.copy(env.position); ride.add(net);
+    const cord = new THREE.LineBasicMaterial({ color: 0x4a3f33 });
+    const pts = [];
+    for (let k = 0; k < 8; k++) {                       // the net's cords gathered to the load ring, then to the basket
+      const a = k / 8 * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * R * 0.75, 22 + R * 0.35, Math.sin(a) * R * 0.75), new THREE.Vector3(0, 12, 0));
+      pts.push(new THREE.Vector3(0, 12, 0), new THREE.Vector3(Math.cos(a) * 1.8, 3.5, Math.sin(a) * 1.8));
+    }
+    ride.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), cord));
+    const basket = new THREE.Mesh(new THREE.BoxGeometry(4, 3.5, 4), new THREE.MeshLambertMaterial({ color: 0x8a6a3e }));
+    basket.position.y = 1.75; ride.add(basket);
+    this.ride = ride; this.group.add(ride);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(30, 2, 30), new THREE.MeshLambertMaterial({ color: 0xa08460 }));
+    deck.position.set(this.x, this.g + 1, this.z); this.group.add(deck);
+    this.cableGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    this.group.add(new THREE.Line(this.cableGeo, new THREE.LineBasicMaterial({ color: 0x2a241c })));
+    this.place(0);
+  }
+  // one round in CYCLE seconds: on the platform, wound out to TOP ft, a look round, wound back in
+  static CYCLE = 150; static TOP = 1500;
+  heightAt(t) {
+    const s = t % Balloon.CYCLE;
+    if (s < 20) return 0;                               // passengers in
+    if (s < 70) return Balloon.TOP * smooth((s - 20) / 50);
+    if (s < 95) return Balloon.TOP;
+    if (s < 145) return Balloon.TOP * (1 - smooth((s - 95) / 50));
+    return 0;
+  }
+  place(t) {
+    const h = this.heightAt(t), y = this.g + 2 + h;
+    this.ride.position.set(this.x + Math.sin(t * 0.3) * h * 0.01, y, this.z + Math.cos(t * 0.23) * h * 0.01);   // a little drift on the cable
+    const p = this.cableGeo.attributes.position;
+    p.setXYZ(0, this.x, this.g + 2, this.z); p.setXYZ(1, this.ride.position.x, y, this.ride.position.z); p.needsUpdate = true;
+    this.cableGeo.computeBoundingSphere();
+  }
+  update(now, cam, orbit) {
+    this.place(now / 1000);
+    // about 40 ft tall: drawn larger from far off (as the airship is), so it can be seen from the overview
+    this.ride.scale.setScalar(orbit ? Math.max(1, cam.position.distanceTo(this.ride.position) / 2200) : 1);
+  }
+}

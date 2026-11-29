@@ -1,7 +1,7 @@
 # model/
 
 The 3D model of Guild's Lake, the 1905 exposition and the city around it, used as an index of the stories: it opens
-on 1905 with a pin for each story or page, and the airship flies its loop whenever the date is 1905. Plan:
+on 1905 with a pin for each story or page, and the airship flies its loop whenever the date is 1905, with Baldwin's captive balloon going up and down on its cable beside the Air-Ships House (flight.js, Balloon). Plan:
 `INDEX_PLAN.md`. Engine design: `portland-base/ENGINE_PLAN.md` (in the research workspace, not this repo).
 
 | Path | What it is |
