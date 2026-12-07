@@ -13,7 +13,7 @@ import { clockToS } from "./flight.js?v=2026-11-28q";
 
 const COLOUR = { frame: [222, 205, 168], brick: [168, 92, 70], stone: [160, 160, 152], green: [150, 165, 130], iron: [140, 145, 150] };
 const FAIR = [240, 236, 224], CITY_OF_FAIR_MAP = [205, 196, 178], ROOF = [120, 104, 92], HIGHLIGHT = [214, 96, 48];
-const STOREY_DEFAULT = 12, FINE_RADIUS = 4500, ROUTE_ABOVE = 300;
+const STOREY_DEFAULT = 12, FINE_RADIUS = 4500, STRUCT_RADIUS = 4500, ROUTE_ABOVE = 300;
 const SANBORN_YEARS = 15;   // how long an undated-end Sanborn footprint is assumed to stand after its edition
 
 export async function inflateText(url) {
@@ -82,7 +82,10 @@ export class Engine {
   constructor(canvas, base = "data/") {
     this.base = base;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    // phones and tablets (a coarse pointer): draw at 1x pixel density and keep only the building tiles near the
+    // camera (STRUCT_RADIUS), refreshed as the view moves; desktops draw at up to 2x and load the whole city (user, 2026-12-07)
+    this.lite = matchMedia("(pointer: coarse)").matches;
+    this.renderer.setPixelRatio(this.lite ? 1 : Math.min(devicePixelRatio, 2));
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xc9d8df);
     this.scene.fog = new THREE.Fog(0xc9d8df, 25000, 900000);
@@ -117,14 +120,8 @@ export class Engine {
   async load() {
     this.man = await (await fetch(this.base + "manifest.json", { cache: "no-cache" })).json();   // always the current data (file names are content-hashed)
     [this.ox, this.oy] = this.man.origin;
-    const S = this.man.layers.structures;
-    const tiles = await Promise.all(Object.values(S.tiles).map(f => getJSON(this.base + f)));
-    this.items = [];
-    for (const t of tiles) for (const it of t.items) {
-      it.xy = it.rings.map(r => r.map(([i, j]) => [t.origin[0] + i * t.q, t.origin[1] - j * t.q]));
-      delete it.rings;
-      this.items.push(it);
-    }
+    this.structTiles = {}; this.items = [];
+    if (!this.lite) await this.structuresNear(0, 0);
     const F = this.man.layers.fair_lod1;
     const b = await inflateText(this.base + F.file);
     this.fairMesh = { pos: new Float32Array(b, 0, F.vertices * 3), idx: new Uint32Array(b, F.pos_bytes, F.triangles * 3), ranges: F.buildings };
@@ -399,6 +396,37 @@ export class Engine {
       p.fine[key] = this.gridMesh(hts, t.w, t.h, T.x0 + (tx * T.tile + 0.5) * T.cell, T.y1 - (ty * T.tile + 0.5) * T.cell, T.cell, T.scale, false);
     }));
     return want.map(([key]) => p.fine[key]);
+  }
+
+  // ---------- building tiles: all of them on a desktop; on a phone those within STRUCT_RADIUS of (X, Y), the rest dropped.
+  // True when the set changed.
+  async structuresNear(X, Y) {
+    const S = this.man.layers.structures, span = S.tile_ft;
+    const want = Object.keys(S.tiles).filter(key => {
+      if (!this.lite) return true;
+      const [tx, ty] = key.split("_").map(Number);
+      return Math.hypot(S.x0 + (tx + 0.5) * span - X, S.y1 - (ty + 0.5) * span - Y) < STRUCT_RADIUS;
+    });
+    this.structCentre = [X, Y];
+    const had = Object.keys(this.structTiles);
+    if (want.length === had.length && want.every(k => k in this.structTiles)) return false;
+    await Promise.all(want.filter(k => !(k in this.structTiles)).map(async key => {
+      const t = await getJSON(this.base + S.tiles[key]);
+      for (const it of t.items) { it.xy = it.rings.map(r => r.map(([i, j]) => [t.origin[0] + i * t.q, t.origin[1] - j * t.q])); delete it.rings; }
+      this.structTiles[key] = t.items;
+    }));
+    for (const k of had) if (!want.includes(k)) delete this.structTiles[k];
+    this.items = want.flatMap(k => this.structTiles[k]);
+    return true;
+  }
+  // phone only: once the view has settled more than a tile from the last centre, swap in the tiles around it
+  async followStructures() {
+    if (!this.lite || !this.state || this.structBusy || this.fly) return;
+    const X = this.controls.target.x + this.ox, Y = this.oy - this.controls.target.z, [cx, cy] = this.structCentre || [X, Y];
+    if (Math.hypot(X - cx, Y - cy) < this.man.layers.structures.tile_ft) return;
+    this.structBusy = true;
+    try { if (await this.structuresNear(X, Y)) this.buildStructures(year(this.state.date), this.state.detail); }
+    finally { this.structBusy = false; }
   }
 
   async showTerrain(name, X, Y) {
@@ -789,6 +817,7 @@ export class Engine {
     const yr = year(state.date);
     const [tx, ty] = state.camera.target;
     await this.showTerrain(this.surface || state.terrain || this.periodFor(yr), tx, ty);
+    if (this.lite) await this.structuresNear(tx, ty);
     this.buildStructures(yr, state.detail);
     this.buildWater(yr);
     this.buildLines(yr);
@@ -881,6 +910,7 @@ export class Engine {
     const s = { ...this.state, date: String(yr), terrain: this.surface || this.periodFor(yr) };
     const [tx, ty] = this.ox ? [this.controls.target.x + this.ox, this.oy - this.controls.target.z] : s.camera.target;
     await this.showTerrain(s.terrain, tx, ty);
+    if (this.lite) await this.structuresNear(tx, ty);
     this.state = s;
     this.buildStructures(yr, s.detail); this.buildWater(yr); this.buildLines(yr); this.buildRoute(); this.buildWorks(yr); this.buildSurveys();
     await this.paint(); this.placePins();
@@ -909,6 +939,7 @@ export class Engine {
     }
     if (this.flight) this.flight.update(dt, now);           // a timed flight drives the camera in Follow / Gondola
     if (!this.flight || this.flight.mode === "orbit") this.controls.update();
+    if (this.lite && now - (this.structCheck ?? 0) > 1000) { this.structCheck = now; this.followStructures(); }
     for (const { g } of this.pins) g.scale.setScalar(Math.max(1, this.camera.position.distanceTo(g.position) / 2500));
     this.renderer.render(this.scene, this.camera);
     this.drawTags();
