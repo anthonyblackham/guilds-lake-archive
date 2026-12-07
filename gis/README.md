@@ -74,20 +74,24 @@ Blackham)*. The scans the lines were traced from belong to their archives; see e
 
 # Historic hydrography
 
-`historic_hydrography.gpkg` holds the historic water of Guild's Lake and Balch Creek: Guild's Lake at three dates and its neighbours Kittredge and Doane lakes, the
-creek as drawn and as it runs today, and Lafe Pence's flumes and canal, each with its date and source. Same licence
+`historic_hydrography.gpkg` holds the historic water of Guild's Lake and Balch Creek: Guild's Lake at four dates and its neighbours Kittredge and Doane lakes, the
+Willamette at its 1922 water line and the Port of Portland's West Channel cuts, the creek as drawn and as it runs today, Lafe Pence's
+flumes and canal, and two floods, each with its date and source. Same licence
 and credit (CC BY 4.0), same coordinate system (EPSG:2913) and height datum (City of Portland = NAVD88 - 2.10 ft).
 
 ## Layers
 | Layer | What |
 |---|---|
-| `lakes` | Guild's Lake in **1852** (GLO meanders, M/1542, 229 ac), **Aug 1902** (Huber & Maxwell, 8 ft shore, 283 ac) and **1905** (fair time, ~13 ft, 306 ac; derived); **Kittredge Lake** (Port of Portland, Dec 1922) and **Doane Lake** (county survey G8/15, c. 1906-10) |
+| `lakes` | Guild's Lake in **1852** (GLO meanders, M/1542, 229 ac), **Aug 1902** (Huber & Maxwell, 8 ft shore, 283 ac) and **1905** (fair time, ~13 ft, 306 ac; derived) and **Sep 1922** (Port of Portland sheet 1, 9.35 ft, 83 ac); **Kittredge Lake** (Port of Portland, Dec 1922, 9.35 ft) and **Doane Lake** (county survey G8/15, c. 1906-10) |
+| `river` | the Willamette at its water line on the Port of Portland's two 1922 surveys (Sep and Dec 1922, 6.05 ft = 3.6 ft U.S.G.S.): the main channel and the West Channel behind Swan Island, plus a separate strip the tracer carried across between the sheets (flagged **extrapolated**) |
 | `streams` | Balch Creek as drawn **c. 1910** (Forestry Extension sheet) and **1896** (USGS), and **today** from the USGS National Hydrography Dataset, split into open channel and the piped section under the fill |
 | `sewers` | the Balch Gulch trunk sewer across the lake bed from the City of Portland's storm pipe records: the 1921 54 in monolithic concrete main (part still in service, part abandoned 2016) and the later pipes on its line (1972, 2016, undated), picked out along its path on the Port of Portland's 1924 reclamation map |
 | `water_works` | the Pence Company Canal and High Line Flume as **planned** (1906 map); the flumes, ditch, tunnel and intakes drawn on the Forestry Extension sheet (c. 1906-10, including a flume feeding Westover); the 1907 spoil flumes from the Oregonian photograph (**built**); and the top of Lewis-Wiley's bulkhead on Goldsmith Hill from their 1911 progress map |
+| `dredging` | the Port of Portland's West Channel as **planned** on 1922 sheet 1: twenty 300 ft cuts, two per 1,000 ft station (0+00 to 98+00), each with the cubic yards written on the sheet (5,398,434 cu yd in all; station 0+00 to 10+00 cut 2 has none written) |
+| `floods` | the water at the crest of the **June 1894** flood (traced from the tint of Lewis & Dryden's high water map, M/4197; river included, cut off by the sheet edge) and the City of Portland's **1996** Title 24 flood hazard area (the February 1996 flood composited with the FEMA 100-year floodplain) |
 
 ## Fields (all layers)
-`name`, `kind` (lake, creek, sewer, flume, spoil flume, canal, ditch, tunnel, bulkhead), `status` (existing as drawn, built, planned,
+`name`, `kind` (lake, river, creek, sewer, flume, spoil flume, canal, ditch, tunnel, bulkhead, channel cut, flood), `status` (existing as drawn, built, planned,
 abandoned, open or piped today), `date`, `date_to` and `date_qualifier` (ISO 8601, as above), `level_ft_city` (water level, where known), `method` (hand,
 derived, modern data), `source` (in words), `source_id` (catalogue id), `flag`, `note`.
 
@@ -96,7 +100,14 @@ derived, modern data), `source` (in words), `source_id` (catalogue id), `flag`, 
   level comes from the Oregon Daily Journal (8 Mar 1907: "eight feet of water during the exposition") and Olmsted's
   planned El. 12. It is only as complete as Huber's traced contours.
 - **Pence canal and flume** are what the 1906 map shows, not what was built (about 26 miles built against 35 claimed).
+- **1922 water lines** are the Port's own: 3.6 ft U.S.G.S. for the river and 6.9 ft U.S.G.S. for the creeks and lakes
+  on the survey days (city = U.S.G.S. 1922 + 2.45 ft). The lakes stood 3.3 ft above the river behind the fill.
+- **West Channel yardage** is as written per cut; the cuts were dredged after the survey. The deeper first cut inside
+  them was already dredged by 1922.
+- **1996 flood area** is a regulatory composite and reaches further than the 1996 water alone; compare it with 1894
+  with that in mind.
 - **USGS 1896 creek:** position only; the sheet's contours along it read 40-90 ft low.
 
 ## Rebuilding
-`python scripts/export_hydrography.py` regenerates the file from the project's working layers and the NHD extract.
+`python scripts/export_hydrography.py` regenerates the file from the project's working layers, the 1922 trace on true ground
+(`pop1922_trueground.gpkg`) and the West Channel yardage table, the NHD extract and the 1996 flood hazard download.

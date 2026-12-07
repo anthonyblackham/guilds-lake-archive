@@ -6,7 +6,7 @@ Reads the research project's layers read-only (lewis-clark-1905/qgis/...) and th
 (lewis-clark-1905/data/nhd/balch_creek_nhd.geojson). Every layer has the same fields:
 
   name           what it is called ("Guild's Lake", "Balch Creek", "Pence Company Canal")
-  kind           lake | creek | sewer | flume | spoil flume | canal | ditch | tunnel | bulkhead | flood
+  kind           lake | river | creek | sewer | flume | spoil flume | canal | ditch | tunnel | bulkhead | channel cut | flood
   status         existing (as drawn at that date) | built | planned | abandoned | piped (buried in a pipe today) | open (today)
   date, date_to  the date the feature shows, ISO 8601 (YYYY, YYYY-MM or YYYY-MM-DD); date_to closes a span
   date_qualifier blank (as dated) | circa | current (modern data: as it is today; date = when the data was taken)
@@ -17,8 +17,9 @@ Reads the research project's layers read-only (lewis-clark-1905/qgis/...) and th
   flag           uncertainty, if any
   note           context
 
-Layers: lakes (polygons), streams (lines), sewers (lines), water_works (flumes, canals, ditches; lines), floods
-(polygons: the water at a flood's crest, river included). Add a new
+Layers: lakes (polygons), river (polygons: the Willamette at a survey's water line), streams (lines), sewers (lines),
+water_works (flumes, canals, ditches; lines), dredging (polygons: channel cuts), floods (polygons: the water at a
+flood's crest, river included). Add a new
 trace by adding a reader below; the fields stay the same.
 """
 import re
@@ -43,6 +44,9 @@ TOPO = HERE / "gis" / "historic_topography.gpkg"
 CRS = "EPSG:2913"
 FIELDS = ["name", "kind", "status", "date", "date_to", "date_qualifier", "level_ft_city", "method", "source", "source_id", "flag", "note"]
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+POP = Q / "pop1922-trace" / "pop1922_trueground.gpkg"   # the user's 1922 trace on true ground (transform_pop1922.py)
+POP_RIVER, POP_LAKES = 6.05, 9.35   # the 1922 water lines, city datum: river 3.6 and creeks/lakes 6.9 ft U.S.G.S.
+POP1, POP2 = "map-pop-topographic-map-of-guilds-lake-sheet", "map-pop-topographic-map-of-guilds-lake-distr"
 HUBER_SHIFT = (20, -10)          # the same shift the exported Huber contours carry (plan 9 re-fit)
 
 
@@ -184,7 +188,23 @@ def main():
                  "survey-blu", method="derived", level=13.0,
                  flag="derived: the 13 ft contour of the 1902 ground; only as complete as Huber's traced lines",
                  note="the fair-time lake (the shore raised by damming and dredging)")))
+    pw = {str(a["notes"]): q for q, a in layer(POP, "water")}
+    rows.append((pw["Guilds Lake"], rec("Guild's Lake", "lake", "existing", "Sep 1922", "The Port of Portland, "
+                 "Topographic Map of Guild's Lake, sheet 1 (surveyed Sep 1922), the user's outline", POP1, level=POP_LAKES,
+                 note="what was left of the lake after Lewis-Wiley's sluicing and before the Port's dredge fill; level = "
+                      "the 6.9 ft U.S.G.S. water line of the creeks and lakes on the survey day")))
     out["lakes"] = (rows, "MultiPolygon")
+    # ---------------------------------------------------------------- river
+    out["river"] = ([
+        (pw["Willamette River"], rec("Willamette River", "river", "existing", "Sep 1922", "The Port of Portland, "
+         "Topographic Map of Guild's Lake (sheet 1, Sep 1922) and Guild's Lake District (sheet 2, Dec 1922), the user's "
+         "outline", POP1, date_to="Dec 1922", level=POP_RIVER,
+         note="the river at its water line on the survey days, 3.6 ft U.S.G.S.; the West Channel behind Swan Island "
+              "and the main channel")),
+        (pw["Water Extrapolated"], rec("Willamette River (between the sheets)", "river", "existing", "Sep 1922",
+         "extended by the user between the Port's two 1922 sheets", POP2, method="derived", date_to="Dec 1922",
+         level=POP_RIVER, flag="extrapolated: neither sheet surveys this strip",
+         note="the river carried across the unsurveyed gap so the 1922 channel is whole"))], "MultiPolygon")
     # ---------------------------------------------------------------- streams
     rows = []
     cl = sorted(layer(T / "balch_gulch_prefill_trace.gpkg", "gulch_creek_centerline"), key=lambda r: -r[0].length)
@@ -280,8 +300,29 @@ def main():
     lake_list = list(out["lakes"][0])
     for key, pgs in grouped.items():
         name, date, source, sid, note = LAKE_SRC[key]
-        lake_list.append((unary_union(pgs), rec(name, "lake", "existing", date, source, sid, note=note)))
+        lake_list.append((unary_union(pgs), rec(name, "lake", "existing", date, source, sid, note=note,
+                                                level=POP_LAKES if key == "kittredge" else None)))
     out["lakes"] = (lake_list, "MultiPolygon")
+    # ---------------------------------------------------------------- dredging
+    # the Port's West Channel as drawn on 1922 sheet 1: two 300 ft cuts per 1,000 ft station, cubic yards as written
+    # (the user's table, lewis-clark-1905/data/pop1922_channel_cut.csv); matched to the traced sections by those yards
+    import csv
+    cut = {}
+    with open(P / "data" / "pop1922_channel_cut.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            for no, k in ((1, "cut_no1_300ft_west_side_cu_yd"), (2, "cut_no2_300ft_cu_yd")):
+                cut[float(r[k])] = (r["station_from"], r["station_to"], no)
+    rows = []
+    for q, a in layer(POP, "sheet1_channel"):
+        y = float(a["elev"])
+        fr, to, no = cut[y]
+        rows.append((q, rec(f"West Channel, station {fr} to {to}, cut {no}", "channel cut", "planned", "Sep 1922",
+                     "The Port of Portland, Topographic Map of Guild's Lake, sheet 1 (Sep 1922): the West Channel's "
+                     "300 ft cuts and their yardage, traced by the user", POP1,
+                     flag="no yardage written for this cut" if y == 0 else "",
+                     note=(f"{y:,.0f} cu yd written on the sheet" + (" (cut 1 is the west side)" if no == 1 else "")
+                           + "; the channel was dredged after the survey (5.40M cu yd written for all 19 cuts)"))))
+    out["dredging"] = (rows, "MultiPolygon")
     # ---------------------------------------------------------------- floods
     # the June 1894 flood, traced from the printed water tint of Lewis & Dryden's map (2026-12-01)
     fl = layer(T / "flood1894_traced.gpkg", "flood_1894_water")
