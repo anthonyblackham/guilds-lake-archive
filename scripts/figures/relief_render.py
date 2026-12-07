@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parents[2]
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 sid = args[0]
 opt = {"--vex": 3.0, "--sun-alt": 30.0, "--sun-az": 315.0, "--width": 3000, "--samples": 96, "--mesh": 1800,
-       "--water": 0, "--water-opacity": 0.5, "--flat": 0, "--tilt": 0.0, "--cam-az": 180.0,
+       "--water": 0, "--water-opacity": 0.5, "--water-min": 0.25, "--water-max": 0.9, "--flat": 0, "--tilt": 0.0, "--cam-az": 180.0,
        "--out": str(HERE / "topography" / "renders" / f"{sid}-relief.jpg")}
 for i in range(1, len(args) - 1, 2):
     opt[args[i]] = type(opt[args[i]])(args[i + 1])
@@ -109,6 +109,57 @@ if int(opt["--water"]) and "water" in meta:
     wn.links.new(wb.outputs["BSDF"], mix.inputs[2])
     wn.links.new(mix.outputs["Shader"], out.inputs["Surface"])
     wat.data.materials.append(wm)
+
+# several waters (relief_prep WATERS): one plane per level, each shown only inside its own mask, tinted by depth
+# (water_depth.png: 0 at the shore -> 1 at water_depth_full_ft): pale and see-through in the shallows, deep blue and
+# nearly opaque in the dredged channels
+if int(opt["--water"]) and "waters" in meta:
+    dimg = bpy.data.images.load(str(src / "water_depth.png"))
+    dimg.colorspace_settings.name = "Non-Color"
+    for i, wd in enumerate(meta["waters"]):
+        bpy.ops.mesh.primitive_plane_add(size=1, calc_uvs=True)
+        wat = bpy.context.active_object
+        wat.scale = (Wp, Hp, 1)
+        bpy.ops.object.transform_apply(scale=True)
+        wat.location.z = opt["--vex"] * wd["level_rel_ft"] / U
+        wm = bpy.data.materials.new(f"water{i}")
+        wm.use_nodes = True
+        wn = wm.node_tree
+        wb = wn.nodes["Principled BSDF"]
+        wb.inputs["Roughness"].default_value = 0.5
+        for name in ("Specular IOR Level", "Specular"):      # no sky reflection: it washes the blue toward grey
+            if name in wb.inputs:
+                wb.inputs[name].default_value = 0.0
+                break
+        dep = wn.nodes.new("ShaderNodeTexImage")
+        dep.image = dimg
+        msk = wn.nodes.new("ShaderNodeTexImage")
+        msk.image = bpy.data.images.load(str(src / wd["mask"]))
+        msk.image.colorspace_settings.name = "Non-Color"
+        curve = wn.nodes.new("ShaderNodeMath")              # ease: the first feet of depth count most
+        curve.operation = "POWER"
+        curve.inputs[1].default_value = 1.0 if meta.get("water_bands") else 0.7   # bands are already evenly spaced
+        wn.links.new(dep.outputs["Color"], curve.inputs[0])
+        ramp = wn.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (0.00, 0.22, 0.60, 1)    # shallows: a saturated blue (no pastel)
+        ramp.color_ramp.elements[1].color = (0.00, 0.05, 0.30, 1)    # channel: dark blue
+        wn.links.new(curve.outputs["Value"], ramp.inputs["Fac"])
+        wn.links.new(ramp.outputs["Color"], wb.inputs["Base Color"])
+        op = wn.nodes.new("ShaderNodeMapRange")              # opacity 0.25 at the shore -> 0.9 at full depth
+        op.inputs["To Min"].default_value = float(opt["--water-min"])
+        op.inputs["To Max"].default_value = float(opt["--water-max"])
+        wn.links.new(curve.outputs["Value"], op.inputs["Value"])
+        alpha = wn.nodes.new("ShaderNodeMath")
+        alpha.operation = "MULTIPLY"
+        wn.links.new(op.outputs["Result"], alpha.inputs[0])
+        wn.links.new(msk.outputs["Color"], alpha.inputs[1])
+        clear = wn.nodes.new("ShaderNodeBsdfTransparent")
+        mix = wn.nodes.new("ShaderNodeMixShader")
+        wn.links.new(alpha.outputs["Value"], mix.inputs["Fac"])
+        wn.links.new(clear.outputs["BSDF"], mix.inputs[1])
+        wn.links.new(wb.outputs["BSDF"], mix.inputs[2])
+        wn.links.new(mix.outputs["Shader"], wn.nodes["Material Output"].inputs["Surface"])
+        wat.data.materials.append(wm)
 
 # light: a low sun from the sheet's upper left, soft-edged; a faint even sky for the shadows
 alt, az = math.radians(opt["--sun-alt"]), math.radians(opt["--sun-az"])

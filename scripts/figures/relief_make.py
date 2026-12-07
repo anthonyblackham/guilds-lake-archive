@@ -19,6 +19,7 @@ BLENDER = os.environ.get("BLENDER", r"C:\Program Files\Blender Foundation\Blende
 
 SETTINGS = {   # survey: relief_render.py options (heights x, sun, water ...), as chosen sheet by sheet
     "huber_1902": ["--vex", "5", "--sun-alt", "30", "--water", "1"],
+    "pop1922": ["--vex", "5", "--sun-alt", "30", "--water", "1", "--water-min", "0.4", "--water-max", "0.85", "--width", "3600"],
     "usgs_1896": ["--vex", "3", "--sun-alt", "30", "--width", "2600"],
     "olmsted_p6_1903": ["--vex", "3", "--sun-alt", "30", "--width", "3600"],
     "m1698_1906": ["--vex", "2", "--sun-alt", "35", "--width", "3600"],
@@ -34,6 +35,11 @@ BORDER = {     # border colour (R,G,B) where the default pale blue-white doesn't
     "forestry_ext_c1910": "72,58,40",
 }
 CAPTION = {    # read by build_pages.py
+    "pop1922": "The Port of Portland's two 1922 sheets in relief: Guild's Lake, Kittredge Lake and Swan Island the "
+               "year before the Port filled the bottomland to +32 ft, raised from the traced contours and soundings "
+               "(heights x5). The river and the lakes stand at their water lines on the survey days, tinted by depth: "
+               "the darkest blue is the dredged West Channel and the rectangle cut beside it. The strip of river "
+               "between the sheets was never surveyed; its depths are extended by the tracer.",
     "forestry_ext_c1910": "The sheet in relief: the hills either side of Balch Canyon, from the Russell & Blyth "
                           "contours copied onto the Forestry Extension sheet and its spot heights in the canyon; Macleay Park "
                           "(lower left), where the ground is little changed, from the 2019 lidar (true heights).",

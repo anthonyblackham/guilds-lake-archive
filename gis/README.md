@@ -3,7 +3,8 @@
 `historic_topography.gpkg` holds contour lines and spot heights traced from historic surveys of Guild's Lake, the
 1905 Lewis and Clark Exposition grounds, and the hills to the south and west (the Scotch Nubbin, Blythswood,
 Westover Terraces and Balch Gulch), from 1896 to 1911, before and during the sluicing and filling that reshaped
-them. They're traced from scans in the archives listed in the [catalogue](../catalog/sources.csv).
+them, and the Port of Portland's 1922 survey of the lowland (Guild's Lake, Kittredge Lake, Swan Island and the river
+bank) just before the Port filled it. They're traced from scans in the archives listed in the [catalogue](../catalog/sources.csv).
 
 Licence: **CC BY 4.0** (see [LICENSE](LICENSE)). Credit: *Guild's Lake Archive, historic topography traces (Anthony
 Blackham)*. The scans the lines were traced from belong to their archives; see each survey's `source_id` in the catalogue.
@@ -26,6 +27,8 @@ Blackham)*. The scans the lines were traced from belong to their archives; see e
 | `job5174_1910_contours`, `job5174_1910_spot_heights` | Lewis-Wiley Co., Balch Gulch north of Thurman St, May 1910 |
 | `forestry_ext_c1910_spot_heights`, `forestry_ext_c1910_contours` | Parks Dept "Contours along Forestry Extension": pencilled creek marks, stadia shots, and Russell & Blyth's contours |
 | `lw_progress_1911_spot_heights`, `lw_progress_1911_cut_areas` | Lewis-Wiley Hydraulic Co.'s Goldsmith Hill progress map (Olmsted job 3740 plan 20), spring 1911: spot heights across the working, two hydraulic giants' stations (`kind` = giant, dated 29 Jun and 2 Jul 1911), and the ground cut by 30 Apr, 31 May and 30 Jun 1911 (one polygon per date's addition) |
+| `pop1922_s1_contours`, `pop1922_s1_spot_heights` | The Port of Portland, Topographic Map of Guild's Lake, sheet 1 (Sep 1922): the lake bed, its shore and the ground around it, ~2,800 figures, soundings below zero (`kind` = sounding), shorelines and harbor lines |
+| `pop1922_s2_contours`, `pop1922_s2_spot_heights` | sheet 2, the district toward Kittredge Lake (Dec 1922): Kittredge Lake, Swan Island and the river bank, traced only where sheet 1 has no ground |
 
 ## Fields (all feature layers)
 `survey_id`, `date`, `date_to`, `date_qualifier`, `elev_printed`, `elev_city`, `kind`, `method`, `flag`, `source_id`, `note`.
@@ -57,6 +60,12 @@ Blackham)*. The scans the lines were traced from belong to their archives; see e
   flagged. The cut areas are the user's tracing of the sheet's dated edges; the dates are as written on the lines.
 - **Forestry extension:** the stadia shots carry their own benchmark and read about 15 ft high against the city
   datum; `elev_city` = printed - 15. One short Russell & Blyth 300 ft piece reads ~12 ft below today's ground (flagged).
+- **Port of Portland 1922:** printed on the U.S.G.S. datum, so `elev_city` = printed + 2.45 ft (NAVD88 = printed +
+  4.55). Figures inside the sheets' "sea level" area are depths below that zero, so their `elev_city` is negative
+  (`kind` = sounding). Sheet 1 is placed by an affine fit on 8 ground points (21 ft RMS); sheet 2 is tied to sheet 1 on
+  8 common points (4.5 ft RMS). On sheet 2 the tracer added a 34 ft crest line along the railroad embankment (the grade
+  averages 32-34 ft printed) and carried the depth contours across the river where neither sheet was surveyed; those
+  river lines are flagged `extrapolated`. Harbor lines (`kind` = harbor_line) are regulatory boundaries with no height.
 - Positions are as good as each sheet's georeference: see `fit` in `surveys` (a few feet on the large-scale sheets,
   hundreds of feet on the USGS quadrangle).
 

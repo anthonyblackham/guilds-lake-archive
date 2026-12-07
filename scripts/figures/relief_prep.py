@@ -29,7 +29,7 @@ import topo_cards as TC  # noqa: E402  the scans, their georeferences and the su
 
 Image.MAX_IMAGE_PIXELS = None
 BUILD = TC.S.HERE / "build" / "relief"
-OWN_LINES = {"huber_1902", "m1698_1906", "usgs_1896", "olmsted_p6_1903", "m1697_westover", "job5174_1910", "forestry_ext_c1910"}   # surveys whose relief is interpolated straight from their own traced lines and heights
+OWN_LINES = {"pop1922", "huber_1902", "m1698_1906", "usgs_1896", "olmsted_p6_1903", "m1697_westover", "job5174_1910", "forestry_ext_c1910"}   # surveys whose relief is interpolated straight from their own traced lines and heights
                              # (Huber's part of combined_dem predates the re-fitted plan 9 georeference)
 CROP = {   # the part of each scan that is published: (left, top, right, bottom) as fractions of the scan
     "huber_1902": (0.0225, 0.1045, 0.9945, 0.9185),        # just inside the printed border; relief_finish.py redraws it
@@ -54,7 +54,7 @@ SIDE_FEATHER = {   # ease (and shading fade) only along edges facing (x right, y
     "forestry_ext_c1910": (640.0, (1.0, 0.0), "mask"),   # east edges only            # east side eased; the Macleay Park (west) side a sharp cut
 }
 FEATHER = {"m1698_1906": 1.0, "m1697_westover": 1.0, "forestry_ext_c1910": 1.0}    # ease down to the paper (ft), per sheet; Blytheswood none: it stops at its property lines
-FADE = {"huber_1902": 350.0, "usgs_1896": 60.0, "olmsted_p6_1903": 300.0, "job5174_1910": 300.0}     # shading faded to the flat sheet over this far inside the footprint (relief_finish)
+FADE = {"pop1922": 300.0, "huber_1902": 350.0, "usgs_1896": 60.0, "olmsted_p6_1903": 300.0, "job5174_1910": 300.0}     # shading faded to the flat sheet over this far inside the footprint (relief_finish)
 FLUSH = {"m1698_1906": None,   # sheets whose high ground runs to the edge: relief measured from the edge surface
          "huber_1902": 12.0, "olmsted_p6_1903": 12.0, "job5174_1910": 12.0}
 FLUSH_REACH_FT = 700.0
@@ -62,13 +62,31 @@ WATER = {   # survey: (gpkg, layer, shift E/N like its traced lines, water level
     "huber_1902": (TC.P / "qgis" / "expo-model.gpkg", "huber_1902_lakebed_refit", (20, -10), 8.0,
                    "Guild's Lake, August 1902: the user's lake outline re-fitted to plan 9; level = the 8 ft shore the "
                    "soundings are measured from"),
-}         # how far in from a high edge the partial flush reaches    # (None = all of it; a level = only where the edge is higher than that, ft city)
+}
+POP = TC.P / "qgis" / "pop1922-trace" / "pop1922_trueground.gpkg"
+WATERS = {   # survey: (gpkg, layer, [(outline names, water level ft city, what)]): several waters, each at its own level,
+             # tinted by depth (relief_render --water 1 draws one clear plane per level)
+    "pop1922": (POP, "water", [
+        (("Willamette River", "Water Extrapolated"), 6.05,
+         "the Willamette at its water line on the survey days, 3.6 ft U.S.G.S. (8.15 NAVD88); the strip between the "
+         "sheets as the user extended it"),
+        (("Guilds Lake", "Kittredge Lake"), 9.35,
+         "Guild's and Kittredge lakes and the creeks, 6.9 ft U.S.G.S. (11.45 NAVD88), above the railroad bridge")]),
+}
+BASE = {"pop1922": 6.05}    # paper at this level (ft city): lower ground sinks into the sheet (the river at its water
+                            # line, so the channels go down and the land rises only its own height above the river)
+DEPTH_BANDS = {"pop1922": [5, 10, 20, 30]}   # survey: depth class edges (ft); the tint steps at each with a hard edge,
+                                             # classes spread evenly from the palest to the darkest (absent: continuous)
+DEPTH_FULL_FT = 40.0        # depth at which the tint is at its darkest (the West Channel runs ~43 ft below the river)
+                            # how far in from a high edge the partial flush reaches    # (None = all of it; a level = only where the edge is higher than that, ft city)
 BEVEL = {"m1698_1906": 99.0, "huber_1902": 0.6, "olmsted_p6_1903": 0.6, "m1697_westover": 99.0, "job5174_1910": 0.6, "forestry_ext_c1910": 99.0}  # steeper edge allowance for hill sheets (rise per foot); others use --bevel
 SKIP_FLAGGED = {"usgs_1896", "olmsted_p6_1903", "job5174_1910"}   # sheets whose flagged lines must not shape the relief (USGS: below 350 ft they were
                                # traced against the modern slope, not the drawing)
 MASK_BY_SURFACE = {"m1698_1906"}   # relief only where the survey's original surface (topo_cards.SURFACES) has data
 SMOOTH = {"job5174_1910": 6.0, "forestry_ext_c1910": 8.0}   # smoothing of the traced-line surface (half-res px); more where only spot heights
 NEAR = {"m1698_1906": 90.0, "forestry_ext_c1910": 650.0}   # tighter reach where traced areas sit apart (no ramps across the gap)
+FILL_HOLES = {"pop1922"}    # untraced ground wholly ringed by traced ground (a flat top inside its last contour) takes
+                            # the interpolated surface, as the merged 1922 model does, instead of dropping to the paper
 NEAR_FT = 300               # how far from a traced line or height the interpolated ground may reach
 LIDAR_PATCH = {   # polygons (fractions of the published, cropped sheet) where the 2019 lidar stands in, by the user's call:
     "forestry_ext_c1910": [(0.0, 0.176), (0.054, 0.176), (0.090, 0.362), (0.231, 0.362), (0.230, 0.578), (0.4125, 0.586),
@@ -118,6 +136,10 @@ def from_own_lines(sid, A, k, W, H):
     ok = (ij[:, 0] >= 0) & (ij[:, 0] < W) & (ij[:, 1] >= 0) & (ij[:, 1] < H)
     seen[ij[ok, 1], ij[ok, 0]] = 0
     near = cv2.distanceTransform(seen, cv2.DIST_L2, 5) * np.hypot(A[0, 0], A[1, 0]) * k <= NEAR.get(sid, NEAR_FT)
+    if sid in FILL_HOLES:                                    # gaps that don't reach the sheet's edge through untraced
+        n, lab = cv2.connectedComponents((~near).astype(np.uint8), connectivity=4)   # ground are enclosed: keep z
+        edge = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])
+        near |= ~np.isin(lab, edge) & np.isfinite(z)
     return np.where(near, z, np.nan)
 
 
@@ -374,6 +396,9 @@ def prep(sid, width, feather_ft, bevel):
             z = np.where(np.isfinite(z), z, TC.sample(name, gx, gy) - dz)
     m, _, g, d = read(TC.GPKG, layer="surveys")
     fps = dict(zip(dict(zip(m["fields"], d))["survey_id"], from_wkb(g)))
+    if sid in TC.GROUPS:                                     # one card for several surveys: their footprints together
+        from shapely import union_all
+        fps[sid] = union_all([fps[s] for s in TC.GROUPS[sid]]).convex_hull
     Ai = np.linalg.inv(np.vstack([A, [0, 0, 1]]))[:2]
     mk = np.zeros((H, W), np.uint8)
     cr = (np.asarray(fps[sid].exterior.coords) @ Ai[:, :2].T + Ai[:, 2]) / k
@@ -393,6 +418,26 @@ def prep(sid, width, feather_ft, bevel):
         z = np.where((lake > 0) & ~((mk > 0) & np.isfinite(z)), level - 3.0, z)
         z = np.where(lake > 0, np.minimum(z, level - 0.5), z)  # the outline is the shore: inside it, the bed stays under water
         mk = np.maximum(mk, (lake > 0).astype(np.uint8))
+    waters = []
+    if sid in WATERS:                                        # several waters at their own levels: the bed under each is
+        wg, wl, groups = WATERS[sid]                         # the traced ground; where nothing traced reaches inside an
+        m2, _, g2, d2 = read(wg, layer=wl)                   # outline, a bed 3 ft under its water
+        names = [str(v) for v in dict(zip(m2["fields"], d2))[m2["fields"][0]]]
+        for gnames, level, what in groups:
+            wmk = np.zeros((H, W), np.uint8)
+            for q, n in zip(from_wkb(g2), names):
+                if n not in gnames:
+                    continue
+                for pg in getattr(q, "geoms", [q]):
+                    rings = [pg.exterior] + list(pg.interiors)
+                    pts = [(np.asarray(r.coords) @ Ai[:, :2].T + Ai[:, 2]) / k for r in rings]
+                    cv2.fillPoly(wmk, [pts[0].round().astype(np.int32)], 255)
+                    for hole in pts[1:]:
+                        cv2.fillPoly(wmk, [hole.round().astype(np.int32)], 0)
+            z = np.where((wmk > 0) & ~np.isfinite(z), level - 3.0, z)
+            z = np.where(wmk > 0, np.minimum(z, level - 0.5), z)   # the outline is the shore: the bed stays under water
+            mk = np.maximum(mk, (wmk > 0).astype(np.uint8))
+            waters.append((wmk, level, what))
     if sid in LIDAR_PATCH:                                   # today's ground where the sheet's ground is unchanged
         lp = np.zeros((H, W), np.uint8)
         cv2.fillPoly(lp, [np.round(np.array(LIDAR_PATCH[sid]) * (W, H)).astype(np.int32)], 1)
@@ -430,7 +475,7 @@ def prep(sid, width, feather_ft, bevel):
             d_edge = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5) * np.hypot(A[0, 0], A[1, 0]) * k
             base_s *= np.clip(1 - d_edge / FLUSH_REACH_FT, 0, 1) ** 2
         z = np.where(inside, z - base_s, np.nan)
-    base = 0.0 if flush and FLUSH[sid] is None else float(np.percentile(z[inside], 0.5))
+    base = 0.0 if flush and FLUSH[sid] is None else BASE[sid] if sid in BASE else float(np.percentile(z[inside], 0.5))
     if sid in LIDAR_TAPER:                                   # lidar ground eased to the paper toward the sheet's edge
         tw = np.ones((H, W), np.float32)
         uu, vv = np.meshgrid(np.linspace(0, 1, W), np.linspace(0, 1, H))
@@ -439,7 +484,8 @@ def prep(sid, width, feather_ft, bevel):
             t_ = np.clip(d_ / span, 0, 1)
             tw *= t_ * t_ * (3 - 2 * t_)
         z = np.where(lid_used & inside, base + (z - base) * tw, z)
-    rel = np.where(inside, z - base if flush and FLUSH[sid] is None else np.clip(z - base, 0, None), 0).astype(np.float32)
+    sink = (flush and FLUSH[sid] is None) or sid in BASE      # relief may go below the paper
+    rel = np.where(inside, z - base if sink else np.clip(z - base, 0, None), 0).astype(np.float32)
     dist = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5) * ft_px
     t = np.clip(dist / feather_ft, 0, 1)
     rel *= t * t * (3 - 2 * t)                               # smoothstep down to the paper at the footprint edge
@@ -483,6 +529,27 @@ def prep(sid, width, feather_ft, bevel):
         wm[~inside] = 0
         cv2.imwrite(str(out / "water.png"), wm)
         meta["water"] = {"level_city_ft": level, "level_rel_ft": level - base, "what": what}
+    if waters:                                               # one mask per level; one depth map for the tint
+        depth = np.zeros((H, W), np.float32)
+        meta["waters"] = []
+        for i, (wmk, level, what) in enumerate(waters):
+            wm = cv2.dilate(wmk, np.ones((5, 5), np.uint8))
+            wm[~inside] = 0
+            cv2.imwrite(str(out / f"water_{i}.png"), wm)
+            dft = np.clip(level - z, 0, None)
+            if DEPTH_BANDS.get(sid):                         # stepped: class 0 (shallowest) .. n (deepest) -> 0 .. 1
+                edges = np.asarray(DEPTH_BANDS[sid], float)
+                frac = np.searchsorted(edges, np.nan_to_num(dft), side="right") / len(edges)
+            else:
+                frac = np.clip(dft / DEPTH_FULL_FT, 0, 1)
+            depth = np.where(wm > 0, frac, depth)
+            meta["waters"].append({"mask": f"water_{i}.png", "level_city_ft": level, "level_rel_ft": level - base,
+                                   "what": what})
+        depth = np.nan_to_num(depth)                         # no blur: crisp edges
+        cv2.imwrite(str(out / "water_depth.png"), np.round(depth * 255).astype(np.uint8))
+        meta["water_depth_full_ft"] = DEPTH_FULL_FT
+        if DEPTH_BANDS.get(sid):
+            meta["water_bands"] = DEPTH_BANDS[sid]
     if sid in FADE or sid in SIDE_FEATHER:                   # 0 at the footprint edge -> 1 FADE ft inside: relief_finish
         t2 = np.clip(dist / FADE[sid], 0, 1) if sid in FADE else np.ones_like(dist)   # blends the flat render in
         f2 = t2 * t2 * (3 - 2 * t2) * (side_w if sid in SIDE_FEATHER else 1)

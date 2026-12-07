@@ -113,10 +113,24 @@ th { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacin
 
 
 
+GROUP_CARDS = {   # one card for several surveys: (card id, members, title)
+    "pop1922": (("pop1922_s1", "pop1922_s2"),
+                "The Port of Portland: Topographic Map of Guild's Lake (sheet 1) and Guild's Lake District (sheet 2)"),
+}
+WORDS = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+
+def n_drawings(surveys):
+    """Surveys as the page counts them: a group of sheets is one."""
+    return len(surveys) - sum(len(m) - 1 for m, _ in GROUP_CARDS.values())
+
+
 HERO_GIF = {"lw_progress_1911": "The spring 1911 work month by month: each month's piece of Goldsmith Hill in place (yellow "
              "April, orange May, red June), then gone. Blue: earth still to cut; pale: already down to today's grade. Built "
              "from the sheet's spot heights and dated cut areas against the hill as surveyed before the work (M/1697)."}
-PANEL_CAPS = {"lw_progress_1911": ("The sheet (north up)", "Traced: spot heights coloured by height, the dated cut areas, the "
+PANEL_CAPS = {"pop1922": ("The two sheets as laid together (sheet 1 on top; plain paper where the river runs between them)",
+               "Traced: contours, spot heights and soundings coloured by height", "The ground they describe (the merged 1922 surface)"),
+"lw_progress_1911": ("The sheet (north up)", "Traced: spot heights coloured by height, the dated cut areas, the "
                "giants and the top of the bulkhead", "The ground cut away by mid-1911")}
 
 
@@ -191,7 +205,7 @@ def main():
   <a class="door" href="stories/"><span class="k">Stories</span><h3>Illustrated write-ups</h3>
     <p>What the sources say, told with maps and pictures: Lafe Pence and the Scotch Nubbin, Lewis-Wiley and Westover Terraces, the dredges that filled the lake, and Lincoln Beachey's airship flight over Portland.</p></a>
   <a class="door" href="topography/"><span class="k">Maps &amp; data</span><h3>Historic topography</h3>
-    <p>The ground before it was cut and filled: {len(surveys)} surveys traced into {n_features:,} contours and spot heights, free to download (CC BY 4.0).</p></a>
+    <p>The ground before it was cut and filled: {n_drawings(surveys)} surveys traced into {n_features:,} contours and spot heights, free to download (CC BY 4.0).</p></a>
   <a class="door" href="fair/"><span class="k">The fair</span><h3>The 1905 Exposition</h3>
     <p>Where the Lewis and Clark Exposition stood on today's map: Guild's Lake, the palaces and the Trail, laid over
     the city that replaced them.</p></a>
@@ -231,25 +245,44 @@ def main():
 <td>{'none' if corr == 0 else f'{corr:+.1f} ft'}</td><td>{int(float(s['features'])):,}</td></tr>""")
     layers = [L for L, _ in list_layers(GPKG) if L != "surveys"]
     cards = []
+    member_of = {s: g for g, (ms, _) in GROUP_CARDS.items() for s in ms}
+    by_id = {sv["survey_id"]: sv for sv in surveys}
     for sv in surveys:
         sid = sv["survey_id"]
+        if sid in member_of:                          # a group's card stands at its first member; the rest are in it
+            g = member_of[sid]
+            ms, gtitle = GROUP_CARDS[g]
+            if sid != ms[0]:
+                continue
+            group = [by_id[s] for s in ms]
+            sid, title = g, gtitle
+        else:
+            group, title = [sv], sv["title"]
         if not (HERE / "topography" / "cards" / f"{sid}-model.jpg").exists():
             continue
         corr = float(sv["datum_correction_ft"])
         lays = ", ".join(f"<code>{L}</code>" for L in layers if L.startswith(sid))
-        cards.append(f"""<section class="card" id="{sid}"><h3>{html.escape(sv['title'])}</h3>
-<p class="meta">{html.escape(sv['date_text'])} &middot; {html.escape(sv['surveyor'])} &middot; {html.escape(sv['interval'])}
+        if len(group) > 1:                            # each sheet: its date, placement and catalogue entry
+            sheets = "".join(f"""<br>Sheet {i}: {html.escape(m['date_text'])}; placed: {html.escape(m['position'])}; {html.escape(m['fit'])}
+&middot; <a href="../site/#{html.escape(m['source_id'])}">sheet {i} in the catalogue</a>""" for i, m in enumerate(group, 1))
+            meta = f"""{html.escape(sv['surveyor'])} &middot; {html.escape(sv['interval'])}
+&middot; datum correction {'none' if corr == 0 else f'{corr:+.2f} ft'}{sheets}<br>Layers: {lays}"""
+        else:
+            meta = f"""{html.escape(sv['date_text'])} &middot; {html.escape(sv['surveyor'])} &middot; {html.escape(sv['interval'])}
 &middot; datum correction {'none' if corr == 0 else f'{corr:+.1f} ft'}<br>Placed: {html.escape(sv['position'])}; {html.escape(sv['fit'])}
-<br>Layers: {lays} &middot; <a href="../site/#{html.escape(sv['source_id'])}">the sheet in the catalogue</a></p>
-{hero(sid, sv['title'])}<div class="panels">
-<figure><a href="cards/{sid}-original.jpg"><img loading="lazy" src="cards/{sid}-original.jpg" alt="The {html.escape(sv['title'])} as printed"></a><figcaption>{PANEL_CAPS.get(sid, ("The sheet",))[0]}</figcaption></figure>
+<br>Layers: {lays} &middot; <a href="../site/#{html.escape(sv['source_id'])}">the sheet in the catalogue</a>"""
+        cards.append(f"""<section class="card" id="{sid}"><h3>{html.escape(title)}</h3>
+<p class="meta">{meta}</p>
+{hero(sid, title)}<div class="panels">
+<figure><a href="cards/{sid}-original.jpg"><img loading="lazy" src="cards/{sid}-original.jpg" alt="The {html.escape(title)} as printed"></a><figcaption>{PANEL_CAPS.get(sid, ("The sheet",))[0]}</figcaption></figure>
 <figure><a href="cards/{sid}-contours.jpg"><img loading="lazy" src="cards/{sid}-contours.jpg" alt="Traced contours coloured by height"></a><figcaption>{PANEL_CAPS.get(sid, ("", "Traced lines, coloured by height"))[1]}</figcaption></figure>
 <figure><a href="cards/{sid}-model.jpg"><img loading="lazy" src="cards/{sid}-model.jpg" alt="Reconstructed ground, shaded relief coloured by height"></a><figcaption>{PANEL_CAPS.get(sid, ("", "", "The ground they describe"))[2]}</figcaption></figure>
 </div></section>""")
     cards = "".join(cards)
     topo = f"""
 <p>Contours and spot heights traced from the historic surveys of Guild's Lake and the hills behind it, from 1896 to
-about 1911, before and during the sluicing and filling that reshaped the ground. Every line carries the height printed
+about 1911, before and during the sluicing and filling that reshaped the ground, and the Port of Portland's 1922
+survey of the lowland just before the Port filled it. Every line carries the height printed
 on the sheet and its height on the City of Portland datum, how it was traced, and a link to the sheet it came from.</p>
 <p><a class="dl" href="../gis/historic_topography.gpkg" download>Download historic_topography.gpkg</a>
 &nbsp; <span class="note">GeoPackage, {GPKG.stat().st_size / 1e6:.1f} MB &middot; EPSG:2913 (Oregon North, feet) &middot;
@@ -263,7 +296,7 @@ source &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/
 ground from these surveys. Under Show, tick <b>Survey coverage</b> to outline each survey on the ground; tap an
 outline's label for its card.</p>
 <figure class="overview"><a href="overview.jpg"><img src="overview.jpg" alt="Every survey's traced contours, coloured by height, over today's ground, each titled on its own lines"></a>
-<figcaption>Eight surveys, 1896&ndash;1911, on today's ground: every traced line on one height scale over the 2025
+<figcaption>{WORDS.get(n_drawings(surveys), n_drawings(surveys))} surveys, 1896&ndash;1922, on today's ground: every traced line on one height scale over the 2025
 aerial photograph and the lidar bare earth. Each title sits on the part of the map that drawing supplies.</figcaption></figure>
 <h2>The surveys</h2>
 <div class="scroll"><table><thead><tr><th>Survey</th><th>Date</th><th>Interval</th><th>Datum correction</th><th>Features</th></tr></thead>

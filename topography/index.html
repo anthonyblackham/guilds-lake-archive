@@ -100,21 +100,22 @@ th { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacin
 <header><h1>Historic topography</h1><p>The ground before it was cut and filled.</p></header>
 <main>
 <p>Contours and spot heights traced from the historic surveys of Guild's Lake and the hills behind it, from 1896 to
-about 1911, before and during the sluicing and filling that reshaped the ground. Every line carries the height printed
+about 1911, before and during the sluicing and filling that reshaped the ground, and the Port of Portland's 1922
+survey of the lowland just before the Port filled it. Every line carries the height printed
 on the sheet and its height on the City of Portland datum, how it was traced, and a link to the sheet it came from.</p>
 <p><a class="dl" href="../gis/historic_topography.gpkg" download>Download historic_topography.gpkg</a>
-&nbsp; <span class="note">GeoPackage, 3.3 MB &middot; EPSG:2913 (Oregon North, feet) &middot;
-12 layers + survey index &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/blob/main/gis/README.md">README</a>
+&nbsp; <span class="note">GeoPackage, 5.2 MB &middot; EPSG:2913 (Oregon North, feet) &middot;
+16 layers + survey index &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/blob/main/gis/README.md">README</a>
 &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/blob/main/gis/LICENSE">CC BY 4.0</a></span></p>
 <p><a class="dl" href="../gis/historic_hydrography.gpkg" download>Download historic_hydrography.gpkg</a>
-&nbsp; <span class="note">GeoPackage, 0.3 MB &middot;
+&nbsp; <span class="note">GeoPackage, 2.0 MB &middot;
 Guild's Lake in 1852, 1902 and 1905, Balch Creek then and now, and the Pence flumes and canal, each with its date and
 source &middot; <a href="https://github.com/anthonyblackham/guilds-lake-archive/blob/main/gis/README.md#historic-hydrography">README</a></span></p>
 <p class="model3d"><a href="../model/#pin-lake">See the ground in the 3D model &rarr;</a> The model builds its historic
 ground from these surveys. Under Show, tick <b>Survey coverage</b> to outline each survey on the ground; tap an
 outline's label for its card.</p>
 <figure class="overview"><a href="overview.jpg"><img src="overview.jpg" alt="Every survey's traced contours, coloured by height, over today's ground, each titled on its own lines"></a>
-<figcaption>Eight surveys, 1896&ndash;1911, on today's ground: every traced line on one height scale over the 2025
+<figcaption>Nine surveys, 1896&ndash;1922, on today's ground: every traced line on one height scale over the 2025
 aerial photograph and the lidar bare earth. Each title sits on the part of the map that drawing supplies.</figcaption></figure>
 <h2>The surveys</h2>
 <div class="scroll"><table><thead><tr><th>Survey</th><th>Date</th><th>Interval</th><th>Datum correction</th><th>Features</th></tr></thead>
@@ -134,7 +135,11 @@ aerial photograph and the lidar bare earth. Each title sits on the part of the m
 <td>c. 1909-10</td><td>contours from Russell &amp; Blyth; pencilled creek marks and stadia shots</td>
 <td>none</td><td>110</td></tr><tr><td><a href="../site/#map-job03740-plan20-goldsmith-hill-progress">Goldsmith Hill Progress Map, Lewis-Wiley Hydraulic Co. (Olmsted job 3740 plan 20)</a></td>
 <td>30 April to 2 July 1911 (dated cut edges and giant stations)</td><td>spot heights; the cut by date</td>
-<td>none</td><td>78</td></tr></tbody></table></div>
+<td>none</td><td>78</td></tr><tr><td><a href="../site/#map-pop-topographic-map-of-guilds-lake-sheet">The Port of Portland: Topographic Map of Guild&#x27;s Lake, sheet 1</a></td>
+<td>surveyed September 1922</td><td>contours and spot heights (1 ft); soundings below the U.S.G.S. zero</td>
+<td>+2.5 ft</td><td>3,036</td></tr><tr><td><a href="../site/#map-pop-topographic-map-of-guilds-lake-distr">The Port of Portland: Topographic Map of Guild&#x27;s Lake District, sheet 2</a></td>
+<td>surveyed December 1922</td><td>contours and spot heights (1 ft); soundings below the U.S.G.S. zero</td>
+<td>+2.5 ft</td><td>1,645</td></tr></tbody></table></div>
 <p class="note">Each survey's title links to its sheet in the catalogue. Below, each survey three ways, all in the
 sheet's own frame and orientation: the sheet as printed, the traced lines coloured by height, and the ground they
 describe as shaded relief in the same colours. Click any panel for the full-size image.</p>
@@ -210,5 +215,15 @@ describe as shaded relief in the same colours. Click any panel for the full-size
 <figure><a href="cards/lw_progress_1911-original.jpg"><img loading="lazy" src="cards/lw_progress_1911-original.jpg" alt="The Goldsmith Hill Progress Map, Lewis-Wiley Hydraulic Co. (Olmsted job 3740 plan 20) as printed"></a><figcaption>The sheet (north up)</figcaption></figure>
 <figure><a href="cards/lw_progress_1911-contours.jpg"><img loading="lazy" src="cards/lw_progress_1911-contours.jpg" alt="Traced contours coloured by height"></a><figcaption>Traced: spot heights coloured by height, the dated cut areas, the giants and the top of the bulkhead</figcaption></figure>
 <figure><a href="cards/lw_progress_1911-model.jpg"><img loading="lazy" src="cards/lw_progress_1911-model.jpg" alt="Reconstructed ground, shaded relief coloured by height"></a><figcaption>The ground cut away by mid-1911</figcaption></figure>
+</div></section><section class="card" id="pop1922"><h3>The Port of Portland: Topographic Map of Guild&#x27;s Lake (sheet 1) and Guild&#x27;s Lake District (sheet 2)</h3>
+<p class="meta">The Port of Portland &middot; contours and spot heights (1 ft); soundings below the U.S.G.S. zero
+&middot; datum correction +2.45 ft<br>Sheet 1: surveyed September 1922; placed: affine fit on 8 ground points (scripts/transform_pop1922.py in the research project); 21 ft RMS, each point left out lands within 50 ft. Printed on the U.S.G.S. datum: city = U.S.G.S. + 2.45 ft (NAVD88 = U.S.G.S. + 4.55). Figures inside the &#x27;sea level&#x27; area are depths below zero (elev_city negative)
+&middot; <a href="../site/#map-pop-topographic-map-of-guilds-lake-sheet">sheet 1 in the catalogue</a><br>Sheet 2: surveyed December 1922; placed: tied to sheet 1 on 8 common points (affine, 4.5 ft RMS), then sheet 1&#x27;s ground fit; traced only where sheet 1 has no ground; contours joined to sheet 1&#x27;s at the seam. Datum and depths as sheet 1. A 34 ft crest line along the railroad embankment and contours across the river between the sheets were added by the tracer (flag)
+&middot; <a href="../site/#map-pop-topographic-map-of-guilds-lake-distr">sheet 2 in the catalogue</a><br>Layers: <code>pop1922_s1_contours</code>, <code>pop1922_s1_spot_heights</code>, <code>pop1922_s2_contours</code>, <code>pop1922_s2_spot_heights</code></p>
+<figure class="hero"><a href="renders/pop1922-relief.png"><img loading="lazy" src="renders/pop1922-relief.jpg" width="3600" height="2800" alt="The Port of Portland: Topographic Map of Guild&#x27;s Lake (sheet 1) and Guild&#x27;s Lake District (sheet 2), rendered in relief"></a><figcaption>The Port of Portland&#x27;s two 1922 sheets in relief: Guild&#x27;s Lake, Kittredge Lake and Swan Island the year before the Port filled the bottomland to +32 ft, raised from the traced contours and soundings (heights x5). The river and the lakes stand at their water lines on the survey days, tinted by depth: the darkest blue is the dredged West Channel and the rectangle cut beside it. The strip of river between the sheets was never surveyed; its depths are extended by the tracer.</figcaption></figure>
+<div class="panels">
+<figure><a href="cards/pop1922-original.jpg"><img loading="lazy" src="cards/pop1922-original.jpg" alt="The The Port of Portland: Topographic Map of Guild&#x27;s Lake (sheet 1) and Guild&#x27;s Lake District (sheet 2) as printed"></a><figcaption>The two sheets as laid together (sheet 1 on top; plain paper where the river runs between them)</figcaption></figure>
+<figure><a href="cards/pop1922-contours.jpg"><img loading="lazy" src="cards/pop1922-contours.jpg" alt="Traced contours coloured by height"></a><figcaption>Traced: contours, spot heights and soundings coloured by height</figcaption></figure>
+<figure><a href="cards/pop1922-model.jpg"><img loading="lazy" src="cards/pop1922-model.jpg" alt="Reconstructed ground, shaded relief coloured by height"></a><figcaption>The ground they describe (the merged 1922 surface)</figcaption></figure>
 </div></section></main>
 </div></body></html>

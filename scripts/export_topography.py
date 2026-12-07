@@ -35,6 +35,7 @@ EXPO = P / "qgis" / "expo-model.gpkg"
 TER = P / "qgis" / "terrain"
 CRS = "EPSG:2913"
 FIELDS = ["survey_id", "date", "date_to", "date_qualifier", "elev_printed", "elev_city", "kind", "method", "flag", "source_id", "note"]
+POP = P / "qgis" / "pop1922-trace"   # the user's 1922 trace, moved to true ground by transform_pop1922.py (2026-12-06)
 PROGRESS = TER / "westover_progress_1911.gpkg"   # the user's layers traced off Olmsted job 3740 plan 20 (2026-11-28)
 
 SURVEYS = [  # survey_id, title, date, surveyor, interval, datum_correction_ft, position, fit, source_id, catalogue note
@@ -70,6 +71,18 @@ SURVEYS = [  # survey_id, title, date, surveyor, interval, datum_correction_ft, 
      "residuals under 11 ft; the drawn Cornell Rd and Summit Ct fall on today's within 10-20 ft. The sheet's heights "
      "read about 9 ft below today's ground (median), inside the working and outside it; datum not confirmed, left "
      "uncorrected", "map-job03740-plan20-goldsmith-hill-progress"),
+    ("pop1922_s1", "The Port of Portland: Topographic Map of Guild's Lake, sheet 1", "surveyed September 1922",
+     "The Port of Portland", "contours and spot heights (1 ft); soundings below the U.S.G.S. zero", 2.45,
+     "affine fit on 8 ground points (scripts/transform_pop1922.py in the research project)",
+     "21 ft RMS, each point left out lands within 50 ft. Printed on the U.S.G.S. datum: city = U.S.G.S. + 2.45 ft "
+     "(NAVD88 = U.S.G.S. + 4.55). Figures inside the 'sea level' area are depths below zero (elev_city negative)",
+     "map-pop-topographic-map-of-guilds-lake-sheet"),
+    ("pop1922_s2", "The Port of Portland: Topographic Map of Guild's Lake District, sheet 2", "surveyed December 1922",
+     "The Port of Portland", "contours and spot heights (1 ft); soundings below the U.S.G.S. zero", 2.45,
+     "tied to sheet 1 on 8 common points (affine, 4.5 ft RMS), then sheet 1's ground fit",
+     "traced only where sheet 1 has no ground; contours joined to sheet 1's at the seam. Datum and depths as sheet 1. "
+     "A 34 ft crest line along the railroad embankment and contours across the river between the sheets were added "
+     "by the tracer (flag)", "map-pop-topographic-map-of-guilds-lake-distr"),
 ]
 # ISO 8601 dates for each survey (date, date_to, qualifier); the SURVEYS date column stays as words (date_text)
 SURVEY_DATES = {
@@ -77,6 +90,7 @@ SURVEY_DATES = {
     "m1698_1906": ("1906-11-30", "", ""), "m1697_westover": ("1906", "1910", "circa"),
     "job5174_1910": ("1910-05-10", "", ""), "forestry_ext_c1910": ("1909", "1910", "circa"),
     "lw_progress_1911": ("1911-04-30", "1911-07-02", ""),
+    "pop1922_s1": ("1922-09", "", ""), "pop1922_s2": ("1922-12", "", ""),
 }
 
 
@@ -230,6 +244,31 @@ def main():
                             "ground worked by this date" if d == first else "ground added since the previous date",
                             date=(d, "", ""))))
     out["lw_progress_1911_cut_areas"] = (rows, "Polygon")
+    # the Port of Portland's 1922 sheets (the user's trace on true ground: transform_pop1922.py)
+    for sid, fn, lay in (("pop1922_s1", "pop1922_trueground.gpkg", "sheet1"), ("pop1922_s2", "pop1922_trueground_sheet2.gpkg", "sheet2")):
+        rows = []
+        for q, a in layer(POP / fn, f"{lay}_contours"):
+            e, ez, k, nt = num(a["elev"]), num(a["elev_navd88"]), s(a["kind"]), s(a["note"])
+            low = nt.lower()
+            if "harbor line" in low:
+                kind, note = "harbor_line", nt + ": a regulatory line, not a height"
+            elif ez is None:                                 # roads, section lines, channel centre: no height
+                continue
+            elif k == "shoreline" or low in ("shoreline", "water line"):
+                kind, note = "shoreline", "water line on the day of the survey"
+            else:
+                kind, note = "contour", ""
+            flag = ("extrapolated by the tracer across the river between the sheets (no survey here)"
+                    if low == "extrapolated" else "")
+            rows.append((q, rec(sid, e, None if ez is None else round(ez - 2.10, 2), kind, "hand", flag, note)))
+        out[f"{sid}_contours"] = (rows, "LineString")
+        rows = []
+        for q, a in layer(POP / fn, f"{lay}_spot_heights"):
+            e, ez, u = num(a["elev"]), num(a["elev_navd88"]), num(a["elev_usgs1922"])
+            deep = u is not None and u < 0
+            rows.append((q, rec(sid, e, None if ez is None else round(ez - 2.10, 2), "sounding" if deep else "spot", "hand",
+                                "", ("depth below the U.S.G.S. zero; " if deep else "") + s(a["note"]).lower())))
+        out[f"{sid}_spot_heights"] = (rows, "Point")
 
     # the index: one footprint per survey (hull of its traced features + 100 ft)
     idx = []

@@ -44,7 +44,10 @@ OFFSET = 3.4           # M/1698, M/1697 sheets read this high (the hills surface
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 CMAP = LinearSegmentedColormap.from_list("ramp", plt.get_cmap("turbo")(np.linspace(0.08, 0.95, 256)))   # rainbow, no black ends
 
+GROUPS = {"pop1922": ("pop1922_s1", "pop1922_s2")}   # one card for several surveys (the Port's two 1922 sheets)
 SCANS = {   # survey_id: (image, georeference kind, georeference file, shift E, shift N)
+    "pop1922": (S.HERE / "build" / "pop1922" / "pop1922_stitched.jpg", "world",
+                S.HERE / "build" / "pop1922" / "pop1922_stitched.jgw", 0, 0),   # pop1922_stitch.py: both sheets, true ground
     "usgs_1896": (G / "olmsted_02640-6_usgs1896_willamette_heights_local.png", "world",
                   G / "olmsted_02640-6_usgs1896_willamette_heights_local.pgw", 308, 57),
     "huber_1902": (G / "job02399_plan09_huber-maxwell-survey-blueprint.jpg", "points",
@@ -63,11 +66,13 @@ SHORT = {   # overview titles
     "usgs_1896": "USGS 1896", "huber_1902": "Huber & Maxwell 1902", "olmsted_p6_1903": "Olmsted plan 6, 1903",
     "m1698_1906": "Blytheswood 1906", "m1697_westover": "Westover c.1906-10", "job5174_1910": "Balch's Gulch 1910",
     "forestry_ext_c1910": "Forestry Ext. c.1910", "lw_progress_1911": "Westover progress 1911",
+    "pop1922_s1": "Port of Portland 1922",                  # one title for both sheets (pop1922_s2 has none)
 }
 ANCHOR = {   # where each overview title sits (EPSG:2913 ft): on the main body of that survey's lines, placed by hand
     "huber_1902": (7635046, 692771), "olmsted_p6_1903": (7637262, 690178), "job5174_1910": (7635612, 689565),
     "usgs_1896": (7634103, 688716), "forestry_ext_c1910": (7633019, 687679), "m1698_1906": (7634716, 687396),
     "m1697_westover": (7636178, 686972), "lw_progress_1911": (7635560, 688130),
+    "pop1922_s1": (7637400, 696300),
 }
 TURN = {"m1697_westover"}   # sheets photographed on their side: panels turned 90 degrees clockwise so north is up
 CARD_CROP = {"forestry_ext_c1910": (0.063, 0.134, 0.927, 0.900)}   # never show beyond (fractions of the scan)
@@ -81,6 +86,7 @@ SURFACES = {   # survey_id: [(dem, shift to the city datum), ...] first with dat
     "m1697_westover": [("m1697_dem", OFFSET)],
     "job5174_1910": [("job5174_1910_dem", 0.0)],
     "forestry_ext_c1910": [("gulch_prefill_dem", 0.0)],
+    "pop1922": [("../pop1922-trace/model/merged_navd88", 2.10)],   # the merged 1922 surface (NAVD88 -> city)
 }
 
 
@@ -244,7 +250,7 @@ def card(sid, footprint):
                 ax.plot(uv[:, 0], uv[:, 1], color=col, lw=lw, solid_capstyle="round")
     ax.set_xlim(0, PW)
     ax.set_ylim(PH, 0)
-    cax = fig.add_axes([0.60, 0.045, 0.36, 18 / PH])
+    cax = fig.add_axes([0.60, max(0.045, 44 / PH), 0.36, 18 / PH])   # room for the label under it on short panels
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=CMAP), cax=cax, orientation="horizontal")
     cb.ax.tick_params(labelsize=10, colors="white")
     cb.outline.set_edgecolor("white")
@@ -293,18 +299,26 @@ def overview(W=1800):
     cell = fw / W
     gx, gy = np.meshgrid(np.linspace(frame[0], frame[1], W), np.linspace(frame[3], frame[2], H))
     # today's ground: the 2025 aerial in grey, multiplied onto the lidar hillshade, darkened so the colours carry
-    ph = cv2.imread(str(T / "basemap_aerial_2025.jpg"), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
-    w = [float(v) for v in (T / "basemap_aerial_2025.jgw").read_text().split()]
-    ph = cv2.remap(ph, ((gx - w[4]) / w[0]).astype(np.float32), ((gy - w[5]) / w[3]).astype(np.float32), cv2.INTER_AREA)
-    hs = LightSource(azdeg=315, altdeg=40).hillshade(sample("balch_hills_dem", gx, gy, False), vert_exag=1.5,
-                                                     dx=cell, dy=cell)
+    wide = S.HERE / "build" / "overview" / "aerial_2025_wide.jpg"   # overview_aerial.py: reaches the 1922 lowland
+    aer = wide if wide.exists() else T / "basemap_aerial_2025.jpg"
+    ph = cv2.imread(str(aer), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
+    w = [float(v) for v in aer.with_suffix(".jgw").read_text().split()]
+    ph = cv2.remap(ph, ((gx - w[4]) / w[0]).astype(np.float32), ((gy - w[5]) / w[3]).astype(np.float32), cv2.INTER_AREA,
+                   borderValue=float(np.median(ph)))
+    dem = np.full(gx.shape, np.nan, np.float32)              # today's ground: the 3 ft hills and lowland lidar, then the
+    for name in ("balch_hills_dem", "lidar_pop1922_dem", "city_dem"):   # 12 ft city grid (no edges drawn as cliffs)
+        dem = np.where(np.isfinite(dem), dem, sample(name, gx, gy).astype(np.float32))
+    dem = np.where(np.isfinite(dem), dem, np.nanmedian(dem))
+    hs = LightSource(azdeg=315, altdeg=40).hillshade(dem, vert_exag=1.5, dx=cell, dy=cell)
     base = 0.12 + 0.62 * np.clip(0.55 * ph * (0.35 + 0.85 * hs) + 0.45 * (0.15 + 0.8 * hs), 0, 1)
     norm = height_norm([x for fs in feats.values() for x in fs])
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.axis("off")
     ax.imshow(np.repeat(base[..., None], 3, axis=2), extent=frame)
-    order = sorted(feats, key=lambda k: str(dates[k]))
+    order = sorted(feats, key=lambda k: (k.startswith("pop1922"), str(dates[k])))
+    order = [k for k in order if k.startswith("pop1922")] + [k for k in order if not k.startswith("pop1922")]
+                                                             # the 1922 lowland underneath: its lines would hide Huber's lake
     for sid in order:
         for q, e in feats[sid]:
             col = CMAP(norm(e)) if np.isfinite(e) else (0.6, 0.6, 0.6, 1)
@@ -318,7 +332,7 @@ def overview(W=1800):
                     x, y = part.xy
                     ax.plot(x, y, color=col, lw=0.45)
     halo = [pe.withStroke(linewidth=3.5, foreground="black")]
-    for sid in order:
+    for sid in [s for s in order if s in ANCHOR]:
         ax.text(*ANCHOR[sid], SHORT[sid], color="white", fontsize=13, fontweight="bold", ha="center", va="center",
                 path_effects=halo)
     ax.set_xlim(frame[0], frame[1])
@@ -338,9 +352,15 @@ def main():
     m, _, g, d = read(GPKG, layer="surveys")
     ids = dict(zip(m["fields"], d))["survey_id"]
     want = set(sys.argv[1:])
-    for q, sid in zip(from_wkb(g), ids):
-        if not want or sid in want:
+    fps = dict(zip(ids, from_wkb(g)))
+    grouped = {s for members in GROUPS.values() for s in members}
+    for sid, q in fps.items():
+        if sid not in grouped and (not want or sid in want):
             card(sid, q)
+    from shapely import union_all
+    for gid, members in GROUPS.items():                      # one card for the group, on their footprints together
+        if not want or gid in want:
+            card(gid, union_all([fps[s] for s in members]).convex_hull)
 
 
 if __name__ == "__main__":
