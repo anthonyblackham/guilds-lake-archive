@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cutting the hills, filling the lake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f4efe4; --panel: #fbf8f1; --ink: #2a241c; --muted: #6d6354; --rule: #d9cfbd; --accent: #2f5f62; --badge: #8a5a2b;
+  --cut: #2b6cb0; --fill: #d9661f;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a;
+  --cut: #6aa7e6; --fill: #f0915a; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.62 var(--serif) }
+a { color: var(--accent) }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 0 80px;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)) }
+.top { font: 13px var(--sans); padding-block: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--rule) }
+.top a { text-decoration: none }
+header { padding-block: 40px 20px; max-width: 760px }
+header h1 { font: 600 clamp(30px, 5vw, 44px)/1.1 var(--serif); margin: 0 0 12px; letter-spacing: -0.015em; text-wrap: balance }
+header p { margin: 0 0 10px }
+.fig { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px }
+.view { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; background: #cfd6d8; touch-action: none }
+.view canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block }
+.tag { position: absolute; transform: translate(-50%, -100%); font: 600 13px var(--sans); color: #1d1a15; background: rgba(255,255,255,.82);
+  padding: 1px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none }
+.totals { position: absolute; left: 10px; top: 10px; font: 13px/1.35 var(--sans); background: rgba(251,248,241,.9); color: #2a241c;
+  border-radius: 4px; padding: 8px 10px; min-width: 230px; pointer-events: none; z-index: 2 }
+.totals .row { display: flex; justify-content: space-between; gap: 12px }
+.totals b { font-variant-numeric: tabular-nums }
+.bar { height: 6px; border-radius: 3px; background: #e2dccf; margin: 2px 0 6px; overflow: hidden }
+.bar i { display: block; height: 100%; width: 0 }
+.ctl { display: flex; align-items: center; gap: 14px; font: 14px var(--sans); flex-wrap: wrap; margin-top: 12px }
+.ctl button { font: 600 14px var(--sans); background: var(--accent); color: var(--panel); border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer; min-width: 72px }
+.track { flex: 1; min-width: 240px; position: relative }
+.track input[type=range] { width: 100%; accent-color: var(--accent); margin: 0 }
+.bands { position: relative; height: calc(var(--rows, 3) * 14px); margin: 3px 0 4px }
+.bands button { position: absolute; top: 0; height: 11px; min-width: 6px; border: 0; border-radius: 3px; padding: 0; cursor: pointer }
+.bands button span { position: absolute; left: calc(100% + 4px); font: 600 10.5px/11px var(--sans); color: var(--ink); white-space: nowrap }
+.decades { position: relative; height: 16px; font: 11px var(--sans); color: var(--muted) }
+.decades span { position: absolute; transform: translateX(-50%) }
+.yr { font: 600 30px/1 var(--sans); min-width: 120px; text-align: right; font-variant-numeric: tabular-nums }
+.yr small { font-size: 14px; font-weight: 500; color: var(--muted); margin-right: 4px }
+.event { font: 15px/1.45 var(--sans); color: var(--muted); min-height: 2.9em; margin: 10px 0 0 }
+.event b { color: var(--ink) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px var(--sans); color: var(--muted); margin-top: 8px }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 5px }
+.legend i.ln { height: 0; width: 20px; border-top: 2px solid #2a241c; vertical-align: 4px; border-radius: 0 }
+h2 { font: 600 24px/1.2 var(--serif); margin: 40px 0 6px }
+.cards { display: grid; gap: 14px; margin-top: 12px }
+.card { background: var(--panel); border: 1px solid var(--rule); border-left: 5px solid var(--badge); border-radius: 6px; padding: 14px 16px; cursor: pointer }
+.card.on { box-shadow: 0 0 0 2px var(--accent) }
+.card h3 { font: 600 20px/1.25 var(--serif); margin: 0 0 2px }
+.card .when { font: 600 13px var(--sans); color: var(--badge); margin-bottom: 8px }
+.card table { border-collapse: collapse; font: 14px/1.4 var(--sans); width: 100% }
+.card td { padding: 4px 8px 4px 0; vertical-align: top; border-top: 1px solid var(--rule) }
+.card td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+.card td.k { white-space: nowrap }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0 }
+.card .src { font: 13px/1.5 var(--sans); color: var(--muted); margin-top: 8px }
+.note { font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 16px; max-width: 760px }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><span><a href="../../">Guild's Lake Archive</a> &nbsp;/&nbsp; <a href="../">Stories</a></span><a href="../../site/">Sources</a></nav>
+  <header>
+    <h1>Cutting the hills, filling the lake</h1>
+    <p>Each piece of ground taken off the hills above Guild's Lake, and where it went, in the years it moved. Drag the
+       slider or press play; drag the view to turn it.</p>
+  </header>
+  <div class="fig">
+    <div class="view" id="view">
+      <div class="totals" id="totals"></div>
+    </div>
+    <div class="ctl">
+      <button id="play" type="button">Play</button>
+      <div class="track">
+        <input id="t" type="range" min="1890" max="1985" step="0.0833333" value="1906.5" aria-label="Date">
+        <div class="bands" id="bands"></div>
+        <div class="decades" id="decades"></div>
+      </div>
+      <span class="yr" id="yr"></span>
+    </div>
+    <div class="event" id="event"></div>
+    <div class="legend">
+      <span><i style="background:var(--cut)"></i>ground cut or dredged away so far</span>
+      <span><i style="background:var(--fill)"></i>ground filled so far</span>
+      <span>brighter while it is moving</span>
+      <span><i class="ln"></i>flumes and lines of the stage</span>
+      <span>heights 1.5&times; true</span>
+    </div>
+  </div>
+  <h2>The stages</h2>
+  <div class="cards" id="cards"></div>
+  <p class="note">Ground before the work: the 1902-05 surveys of the lake and fair grounds, the hills put back from the
+    surveys made before each was cut, and today's lidar (DOGAMI 2019) everywhere else. Within each piece the ground moves
+    evenly from the first month to the last; where a stage was done in parts, the parts follow the dates the sources give.
+    Draft: the ship channel's dredging is measured against the 1885 chart (an estimate); the island's own raising (1926-27) is provisional, and Mocks Bottom's old ground is an estimate.</p>
+</div>
+<script src="data.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const D = window.DEV, EX = 1.5, [NX, NY] = D.size, C = D.cell;
+const STAGE_COL = { ship_channel: "#4f6fa8", pence: "#8a5a2b", westover_sluicing: "#5b6f2e", port_terminal: "#3b6e8f", owners_fill: "#6b4f8f", early_fills: "#9a948a", swan_island: "#2e7d6b", mocks_bottom: "#8f5a6b" };
+const dec = s => { const b = atob(s), a = new Int16Array(b.length / 2), v = new DataView(new ArrayBuffer(b.length));
+  for (let i = 0; i < b.length; i++) v.setUint8(i, b.charCodeAt(i)); for (let i = 0; i < a.length; i++) a[i] = v.getInt16(2 * i, true); return a; };
+const base = Float32Array.from(dec(D.base), v => v / 10);
+const H = Float32Array.from(base), cut = new Float32Array(NX * NY), fill = new Float32Array(NX * NY), live = new Uint8Array(NX * NY);
+const pieces = D.pieces.map(p => ({ ...p, d: Float32Array.from(dec(p.d), v => v / 10), f: 0 }));
+
+// ---- scene
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfd6d8);
+const camera = new THREE.PerspectiveCamera(40, 16 / 10, 50, 200000);
+const L = (x, y, z = 0) => new THREE.Vector3(x - D.view[0], z * EX, D.view[3] - y);   // EPSG:2913 ft -> scene
+camera.position.copy(L(7638300, 685600, 2900));
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(L(7634800, 690700, 60));
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.47;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8170, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-1, 1.3, -0.6); scene.add(sun);
+
+const geo = new THREE.BufferGeometry();
+const pos = new Float32Array(NX * NY * 3), col = new Float32Array(NX * NY * 3);
+for (let r = 0; r < NY; r++) for (let c = 0; c < NX; c++) { const i = r * NX + c; pos[3 * i] = c * C; pos[3 * i + 2] = r * C; }
+const idx = new Uint32Array((NX - 1) * (NY - 1) * 6); let k = 0;
+for (let r = 0; r < NY - 1; r++) for (let c = 0; c < NX - 1; c++) { const a = r * NX + c, b = a + 1, d = a + NX, e = d + 1; idx.set([a, d, b, b, d, e], k); k += 6; }
+geo.setIndex(new THREE.BufferAttribute(idx, 1));
+geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+
+// water
+const waters = D.water.map(w => {
+  const g = new THREE.Group();
+  for (const poly of w.rings) {
+    const sh = new THREE.Shape(poly[0].map(([c, r]) => new THREE.Vector2(c * C, -r * C)));
+    for (const hole of poly.slice(1)) sh.holes.push(new THREE.Path(hole.map(([c, r]) => new THREE.Vector2(c * C, -r * C))));
+    const sg = new THREE.ShapeGeometry(sh); sg.rotateX(-Math.PI / 2);
+    g.add(new THREE.Mesh(sg, new THREE.MeshLambertMaterial({ color: 0x6f8d99, transparent: true, opacity: 0.72 })));
+  }
+  g.position.y = w.level * EX; scene.add(g); return { ...w, g };
+});
+// lines draped on the ground of the moment
+const lines = D.lines.map(l => {
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(l.pts.length * 3), 3));
+  const o = new THREE.Line(g, new THREE.LineBasicMaterial({ color: l.colour || (l.name.startsWith("US") ? 0x222222 : 0x3b2a1a) })); scene.add(o); return { ...l, o };
+});
+const hAt = (c, r) => { c = Math.max(0, Math.min(NX - 1.001, c)); r = Math.max(0, Math.min(NY - 1.001, r));
+  const c0 = c | 0, r0 = r | 0, fx = c - c0, fy = r - r0, i = r0 * NX + c0;
+  return (H[i] * (1 - fx) + H[i + 1] * fx) * (1 - fy) + (H[i + NX] * (1 - fx) + H[i + NX + 1] * fx) * fy; };
+const tags = D.labels.map(l => { const e = document.createElement("div"); e.className = "tag"; e.textContent = l.name; view.appendChild(e); return { ...l, e }; });
+
+// ---- colour: muted ground by height, then blue for cut and orange for fill
+const ramp = [[-20, [0.62, 0.66, 0.62]], [15, [0.80, 0.78, 0.66]], [60, [0.74, 0.74, 0.58]], [250, [0.62, 0.62, 0.50]], [600, [0.55, 0.52, 0.44]], [1100, [0.70, 0.67, 0.62]]];
+const CUT = [0.17, 0.42, 0.69], FILL = [0.85, 0.40, 0.12];
+function ground(h, out) {
+  let j = 1; while (j < ramp.length - 1 && h > ramp[j][0]) j++;
+  const [h0, a] = ramp[j - 1], [h1, b] = ramp[j], t = Math.max(0, Math.min(1, (h - h0) / (h1 - h0)));
+  for (let q = 0; q < 3; q++) out[q] = a[q] + (b[q] - a[q]) * t;
+}
+const tmp = [0, 0, 0];
+function paint() {
+  for (let i = 0; i < NX * NY; i++) {
+    pos[3 * i + 1] = H[i] * EX;
+    ground(H[i], tmp);
+    const cu = cut[i], fi = fill[i], on = live[i];
+    if (cu > 0.3 || fi > 0.3) {
+      const tint = cu >= fi ? CUT : FILL, a = Math.min(1, (Math.max(cu, fi)) / (cu >= fi ? 25 : 8)) * (on ? 0.95 : 0.6) + (on ? 0.05 : 0.2);
+      for (let q = 0; q < 3; q++) tmp[q] = tmp[q] * (1 - a) + tint[q] * a * (on ? 1.08 : 1);
+    }
+    col[3 * i] = tmp[0]; col[3 * i + 1] = tmp[1]; col[3 * i + 2] = tmp[2];
+  }
+  geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals();
+}
+
+// ---- time
+const EPS = 1e-4, frac = (p, t) => Math.max(0, Math.min(1, (t - p.span[0]) / (p.span[1] - p.span[0])));
+const fmt = v => (Math.round(v / 1e4) * 1e4).toLocaleString("en-US");
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const totalsEl = document.getElementById("totals"), evEl = document.getElementById("event"), yrEl = document.getElementById("yr");
+const TOT_CUT = Math.max(...["hill", "river"].map(w => pieces.filter(p => p.where === w).reduce((s, p) => s + p.cu_yd, 0)));
+const TOT_FILL = pieces.filter(p => p.kind === "fill").reduce((s, p) => s + p.cu_yd, 0);
+const TOT = Math.max(TOT_CUT, TOT_FILL);
+function setTime(t) {
+  for (const p of pieces) {
+    const f = frac(p, t), df = f - p.f; if (!df && !(p.liveWas !== (t >= p.span[0] - EPS && t < p.span[1] - EPS))) continue;
+    const [c0, r0, w, h] = p.box, on = t >= p.span[0] - EPS && t < p.span[1] - EPS;
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
+      const v = p.d[r * w + c]; if (!v) continue; const i = (r0 + r) * NX + c0 + c;
+      H[i] += v * df; if (v < 0) cut[i] -= v * df; else fill[i] += v * df;
+    }
+    p.f = f; p.liveWas = on;
+  }
+  live.fill(0);
+  for (const p of pieces) if (t >= p.span[0] - EPS && t < p.span[1] - EPS) { const [c0, r0, w, h] = p.box;
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) if (p.d[r * w + c]) live[(r0 + r) * NX + c0 + c] = 1; }
+  paint();
+  for (const w of waters) w.g.visible = t >= w.from && t <= w.to + 0.0001 && !(w.skip && t >= w.skip[0] && t <= w.skip[1]);
+  for (const l of lines) { l.o.visible = t >= l.from && t <= l.to + 0.999; const a = l.o.geometry.attributes.position;
+    l.pts.forEach(([c, r], j) => a.setXYZ(j, c * C, (hAt(c, r) + 6) * EX, r * C)); a.needsUpdate = true; }
+  const cutNow = pieces.filter(p => p.where === "hill").reduce((s, p) => s + p.cu_yd * p.f, 0);
+  const riverNow = pieces.filter(p => p.where === "river").reduce((s, p) => s + p.cu_yd * p.f, 0);
+  const fillNow = pieces.filter(p => p.kind === "fill").reduce((s, p) => s + p.cu_yd * p.f, 0);
+  totalsEl.innerHTML = `<div class="row"><span>Taken off the hills</span><b>${fmt(cutNow)} cu yd</b></div>
+    <div class="bar"><i style="width:${100 * cutNow / TOT}%;background:var(--cut)"></i></div>
+    <div class="row"><span>Dredged from the river</span><b>${fmt(riverNow)} cu yd</b></div>
+    <div class="bar"><i style="width:${100 * riverNow / TOT}%;background:#1f4e79"></i></div>
+    <div class="row"><span>Placed as fill</span><b>${fmt(fillNow)} cu yd</b></div>
+    <div class="bar"><i style="width:${100 * fillNow / TOT}%;background:var(--fill)"></i></div>`;
+  const mo = Math.round((t - 1900) * 12), y = 1900 + Math.floor(mo / 12), m = ((mo % 12) + 12) % 12;
+  yrEl.innerHTML = `<small>${MONTHS[m]}</small>${y}`;
+  const quiet = new Set(D.stages.filter(s => s.quiet).map(s => s.id));
+  let act = pieces.filter(p => t >= p.span[0] - EPS && t < p.span[1] - EPS);
+  if (act.some(p => !quiet.has(p.stage))) act = act.filter(p => !quiet.has(p.stage));
+  const st = [...D.stages].sort((a, b) => a.quiet - b.quiet).find(s => { const ps = pieces.filter(p => p.stage === s.id);
+    return t >= Math.min(...ps.map(p => p.span[0])) && t < Math.max(...ps.map(p => p.span[1])); });
+  evEl.innerHTML = act.length ? `<b>${st ? st.title : ""}.</b> ` + act.map(p => p.label + ` (${fmt(p.cu_yd)} cu yd)`).join(". ") + "."
+    : st ? `<b>${st.title}.</b> Between the parts of the work.` : "No cut or fill drawn for these years yet.";
+  document.querySelectorAll(".card").forEach(e => e.classList.toggle("on", !!st && e.dataset.id === st.id));
+}
+
+// ---- slider furniture
+const inp = document.getElementById("t"), [T0, T1] = D.range, pct = t => 100 * (t - T0) / (T1 - T0);
+const bands = document.getElementById("bands"); bands.style.setProperty("--rows", D.stages.length);
+for (const s of D.stages) {
+  const ps = pieces.filter(p => p.stage === s.id), a = Math.min(...ps.map(p => p.span[0])), b = Math.max(...ps.map(p => p.span[1]));
+  const e = document.createElement("button"); e.type = "button"; e.title = s.title; e.innerHTML = `<span>${s.short || s.id}</span>`; e.style.top = D.stages.indexOf(s) * 14 + "px";
+  e.style.left = pct(a) + "%"; e.style.width = Math.max(pct(b) - pct(a), 1.2) + "%"; e.style.background = STAGE_COL[s.id] || "#777";
+  if (pct(b) > 62) e.firstChild.style.cssText = "left:auto;right:calc(100% + 4px)";
+  e.onclick = () => playStage(s.id); bands.appendChild(e);
+}
+document.getElementById("decades").innerHTML = Array.from({ length: 10 }, (_, j) => 1890 + 10 * j).filter(y => y >= T0 && y <= T1)
+  .map(y => `<span style="left:${pct(y)}%">${y}</span>`).join("");
+
+// cards
+document.getElementById("cards").innerHTML = D.stages.map(s => `<div class="card" data-id="${s.id}">
+  <h3>${s.title}</h3><div class="when">${s.years[0]}–${String(s.years[1]).slice(2)}${s.provisional ? " · some dates provisional" : ""}${s.estimate ? " · old ground estimated" : ""}</div>
+  <table>${s.pieces.map(p => `<tr><td class="k"><span class="dot" style="background:var(--${p.kind})"></span>${p.where === "river" ? "dredge" : p.kind}</td>
+    <td class="k">${span(p.span)}</td><td>${p.label}</td><td class="n">${fmt(p.cu_yd)} cu yd</td><td class="n">${p.acres} ac</td></tr>`).join("")}</table>
+  <div class="src">${[s.cut_from && "Cut: " + s.cut_from + ".", s.fill_from && "Fill: " + s.fill_from + ".", s.split].filter(Boolean).join(" ")}
+  ${s.story ? ` <a href="${s.story}" onclick="event.stopPropagation()">Read the story</a>` : ""}</div></div>`).join("");
+function span([a, b]) { const f = s => { const [y, m] = s.split("-"); return MONTHS[+m - 1] + " " + y; }; return f(a) + " – " + f(b); }
+document.querySelectorAll(".card").forEach(e => e.onclick = () => playStage(e.dataset.id));
+
+// play: slow through months when ground is moving, quick between
+let timer = null; const btn = document.getElementById("play");
+const busy = t => pieces.some(p => t >= p.span[0] - 0.25 && t < p.span[1] + 0.1);
+function stop() { clearInterval(timer); timer = null; btn.textContent = "Play"; }
+function run(until = T1) {
+  btn.textContent = "Pause";
+  timer = setInterval(() => { let t = +inp.value; if (t >= until - 1e-6) return stop();
+    t = Math.min(until, t + (busy(t) ? 1 / 12 : 0.5)); inp.value = t; setTime(t); }, 140);
+}
+function fly(s) { if (!s.camera) return; const [tx, ty, tz] = s.camera.target, [px, py, pz] = s.camera.position;
+  const t0 = controls.target.clone(), p0 = camera.position.clone(), t1 = L(tx, ty, tz), p1 = L(px, py, pz), start = performance.now();
+  (function step(now) { const k = Math.min(1, (now - start) / 1200), e = k * k * (3 - 2 * k);
+    controls.target.lerpVectors(t0, t1, e); camera.position.lerpVectors(p0, p1, e); if (k < 1) requestAnimationFrame(step); })(start); }
+function playStage(id) { stop(); fly(D.stages.find(s => s.id === id)); const ps = pieces.filter(p => p.stage === id), a = Math.min(...ps.map(p => p.span[0]));
+  inp.value = a - 1 / 12; setTime(+inp.value); run(Math.max(...ps.map(p => p.span[1])) + 1 / 12); }
+btn.onclick = () => { if (timer) return stop(); if (+inp.value >= T1) { inp.value = T0; } run(); };
+inp.addEventListener("input", () => { stop(); setTime(+inp.value); });
+
+// ---- render
+const v3 = new THREE.Vector3();
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+(function loop() {
+  requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera);
+  const w = view.clientWidth, h = view.clientHeight;
+  for (const tg of tags) { const [c, r] = tg.at; v3.set(c * C, (hAt(c, r) + 40) * EX, r * C).project(camera);
+    const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05; tg.e.style.display = vis ? "" : "none";
+    if (vis) { tg.e.style.left = ((v3.x + 1) / 2 * w) + "px"; tg.e.style.top = ((1 - v3.y) / 2 * h) + "px"; } }
+})();
+setTime(+inp.value);
+</script>
+</body>
+</html>
