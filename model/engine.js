@@ -510,9 +510,10 @@ export class Engine {
     this.groups.water.clear(); this.groups.rivers.clear();
     for (const f of this.water.features) {
       const p = f.properties, gp = this.ground?.name;
-      // water that belongs to a ground period (the 1922 lakes and river) shows with that ground, and its river
-      // replaces today's; everything else as before
-      if (p.kind === "river" && (p.period || "") !== (gp === "c1922" ? "c1922" : "")) continue;
+      // water that belongs to a ground period (the 1922 lakes and river, the 1902-05 river) shows with that ground,
+      // and its river replaces today's; everything else as before
+      const own = this.water.features.some(q => q.properties.kind === "river" && q.properties.period === gp);
+      if (p.kind === "river" && (p.period || "") !== (own ? gp : "")) continue;
       if (p.period && p.kind !== "river") {
         if (p.period === gp && p.level_navd88 != null) this.flatPolys(this.groups.water, this.polysOf(f), p.level_navd88, 0x6f8d99);
         continue;
