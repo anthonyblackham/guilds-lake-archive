@@ -6,7 +6,7 @@ Reads the research project's layers read-only (lewis-clark-1905/qgis/...) and th
 (lewis-clark-1905/data/nhd/balch_creek_nhd.geojson). Every layer has the same fields:
 
   name           what it is called ("Guild's Lake", "Balch Creek", "Pence Company Canal")
-  kind           lake | creek | sewer | flume | spoil flume | canal | ditch | tunnel | bulkhead
+  kind           lake | creek | sewer | flume | spoil flume | canal | ditch | tunnel | bulkhead | flood
   status         existing (as drawn at that date) | built | planned | abandoned | piped (buried in a pipe today) | open (today)
   date, date_to  the date the feature shows, ISO 8601 (YYYY, YYYY-MM or YYYY-MM-DD); date_to closes a span
   date_qualifier blank (as dated) | circa | current (modern data: as it is today; date = when the data was taken)
@@ -17,7 +17,8 @@ Reads the research project's layers read-only (lewis-clark-1905/qgis/...) and th
   flag           uncertainty, if any
   note           context
 
-Layers: lakes (polygons), streams (lines), sewers (lines), water_works (flumes, canals, ditches; lines). Add a new
+Layers: lakes (polygons), streams (lines), sewers (lines), water_works (flumes, canals, ditches; lines), floods
+(polygons: the water at a flood's crest, river included). Add a new
 trace by adding a reader below; the fields stay the same.
 """
 import re
@@ -46,7 +47,7 @@ HUBER_SHIFT = (20, -10)          # the same shift the exported Huber contours ca
 
 
 def layer(path, name):
-    m, _, g, d = read(path, layer=name)
+    m, _, g, d = read(str(path), layer=name)
     f = dict(zip(m["fields"], d))
     return [(q, {k: v[i] for k, v in f.items()}) for i, q in enumerate(from_wkb(g)) if q is not None]
 
@@ -281,6 +282,30 @@ def main():
         name, date, source, sid, note = LAKE_SRC[key]
         lake_list.append((unary_union(pgs), rec(name, "lake", "existing", date, source, sid, note=note)))
     out["lakes"] = (lake_list, "MultiPolygon")
+    # ---------------------------------------------------------------- floods
+    # the June 1894 flood, traced from the printed water tint of Lewis & Dryden's map (2026-12-01)
+    fl = layer(T / "flood1894_traced.gpkg", "flood_1894_water")
+    out["floods"] = ([(fl[0][0], rec("Flood of June 1894", "flood", "existing", "1894-06-07",
+                     "Lewis & Dryden, High Water Map of Portland, Ore., June 7th 1894 (City of Portland Archives M/4197), "
+                     "placed on four street corners (within 15 ft) and traced from its water tint",
+                     "pdx-archives-m4197-lewis-dryden-high-water-map-1894", method="derived",
+                     flag="traced by machine from the printed tint; the edge is the mapmaker's; the river is included",
+                     note="the water at the crest, '33 feet above low water mark' as printed; the edge of the sheet "
+                          "cuts it off north and south"))], "MultiPolygon")
+    # the city's 1996 flood hazard area (PortlandMaps open data, downloaded by the user into the 1922 tracing folder)
+    from pyproj import Transformer
+    from shapely.ops import transform as reproject
+    to2913 = Transformer.from_crs("EPSG:3857", CRS, always_xy=True).transform
+    z96 = Q / "pop1922-trace" / "bathymetry" / "Title_24_Composite_1996_Flood_Hazard_Area.zip"
+    f96 = unary_union([reproject(to2913, q) for q, _ in
+                       layer(f"/vsizip/{z96.as_posix()}/Title_24_Composite_1996_Flood_Hazard_Area.shp", None)])
+    out["floods"][0].append((f96, rec("Flood of February 1996 (Title 24 composite)", "flood", "existing", "Feb 1996",
+                             "City of Portland, Title 24 Composite 1996 Flood Hazard Area (PortlandMaps open data, "
+                             "downloaded 2026-11-30)", method="modern data",
+                             flag="a regulatory composite: the 1996 inundation together with the FEMA 100-year "
+                                  "floodplain, so it reaches further than the 1996 water alone",
+                             note="the flood hazard area Portland adopted after the February 1996 flood (crest 9 Feb "
+                                  "1996); for comparing with 1894")))
     # ---------------------------------------------------------------- write
     if OUT.exists():
         OUT.unlink()
