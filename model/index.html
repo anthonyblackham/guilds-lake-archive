@@ -146,7 +146,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
   <div>
     <div class="lab" id="g-lab">Ground</div>
     <div class="seg" role="group" aria-label="Ground surface">
-      <button type="button" data-surface="c1902_05" aria-pressed="true">Historic 1896&ndash;1906</button><button type="button" data-surface="today">Today (2019 lidar)</button>
+      <button type="button" data-surface="c1902_05" aria-pressed="true">Historic 1896&ndash;1906</button><button type="button" data-surface="c1922">1922 (Port survey)</button><button type="button" data-surface="today">Today (2019 lidar)</button>
     </div>
     <p class="note" id="g-note"></p>
   </div>
@@ -188,8 +188,8 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
 } }
 </script>
 <script type="module">
-import { Engine } from "./engine.js?v=2026-11-28q";
-import { Flight, Balloon, LEG_TEXT, sToClock } from "./flight.js?v=2026-11-28q";
+import { Engine } from "./engine.js?v=2026-12-06a";
+import { Flight, Balloon, LEG_TEXT, sToClock } from "./flight.js?v=2026-12-06a";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // each Show box covers one or more engine layers; the mountains are always on, the airship's route is on its card
@@ -198,7 +198,7 @@ const LAYERS = [["Buildings", ["city", "fair"]], ["Water", ["water", "rivers"]],
 // short names for the survey outlines' labels (the cards give the full titles)
 const SURVEY_SHORT = { usgs_1896: "USGS 1896", huber_1902: "Huber & Maxwell 1902", olmsted_p6_1903: "Olmsted plan 6, c. 1903",
   m1698_1906: "M/1698, 1906", m1697_westover: "M/1697 Westover", job5174_1910: "Lewis-Wiley 1910", forestry_ext_c1910: "Forestry Extension, c. 1910",
-  lw_progress_1911: "Lewis-Wiley progress, 1911" };
+  lw_progress_1911: "Lewis-Wiley progress, 1911", pop1922: "Port of Portland, 1922" };
 // The model is an index of the stories (INDEX_PLAN.md): pins.json gives a pin per story or page, each opening a view
 // (scenes/<id>.json) and a card. The airship flies its loop whenever the date is 1905: the whole flight in about
 // three minutes, the 22 minutes on the roof in six seconds.
@@ -207,8 +207,9 @@ const engine = new Engine($("view"), "data/");
 engine.tagsEl = $("tags");
 window.modelEngine = engine;   // for the browser console while the engine is being built
 let balloon = null, index = null, current = null, wanted = {}, year = 1905, openPin = null, flight = null, seg = -1, pinsOn = true, surface = null;
-// the ground surface follows the date (historic before 1990, today after) unless the reader picks one; a new date resets it
-const autoSurface = () => year >= 1990 ? "today" : "c1902_05";
+// the ground surface follows the date (1896-1906 surveys to 1911, the Port's 1922 survey for 1912-25, today after)
+// unless the reader picks one; a new date resets it
+const autoSurface = () => engine.man ? engine.periodFor(year) : (year >= 1926 ? "today" : year >= 1912 ? "c1922" : "c1902_05");
 const theSurface = () => surface || autoSurface();
 function hillsFor() {   // the 1906 hills piece is part of the historic ground
   const on = theSurface() === "c1902_05";
@@ -372,7 +373,7 @@ function mapButtons() {
   document.querySelectorAll("[data-over]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.over === o)));
   document.querySelectorAll("[data-surface]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.surface === theSurface())));
   $("legend").hidden = g !== "change"; $("opac").hidden = o === "none";
-  $("g-note").textContent = engine.baseMap() ? "Shaded with DOGAMI's bare-earth lidar hillshade." : "The 1896–1906 surveys, shaded by the model's sun.";
+  $("g-note").textContent = engine.baseMap() ? "Shaded with DOGAMI's bare-earth lidar hillshade." : (theSurface() === "c1922" ? "The Port of Portland's 1922 survey over today's lidar, shaded by the model's sun." : theSurface() === "today" ? "DOGAMI's 2019 bare-earth lidar, shaded by the model's sun." : "The 1896–1906 surveys, shaded by the model's sun.");
   credits(); surveysLink();
 }
 async function ground(mode) { await engine.setGround(mode); mapButtons(); }

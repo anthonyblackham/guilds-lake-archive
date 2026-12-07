@@ -139,6 +139,13 @@ export class Engine {
   // ---------- coordinates
   m(X, Y, Z = 0) { return new THREE.Vector3(X - this.ox, Z, -(Y - this.oy)); }
 
+  // the ground period a year shows (manifest period_years: the 1902-05 ground to 1911, the Port's 1922 survey for
+  // 1912-25, today's lidar after; user, 2026-12-06)
+  periodFor(yr) {
+    const P = this.man.period_years || { c1902_05: [null, 1989], today: [1990, null] };
+    for (const [name, [a, b]] of Object.entries(P)) if ((a == null || yr >= a) && (b == null || yr <= b)) return name;
+    return "today";
+  }
   // ---------- terrain: the 36 ft overview everywhere, 12 ft tiles near the camera target
   async period(name) {
     if (this.terrainCache[name]) return this.terrainCache[name];
@@ -502,7 +509,14 @@ export class Engine {
   buildWater(yr) {
     this.groups.water.clear(); this.groups.rivers.clear();
     for (const f of this.water.features) {
-      const p = f.properties;
+      const p = f.properties, gp = this.ground?.name;
+      // water that belongs to a ground period (the 1922 lakes and river) shows with that ground, and its river
+      // replaces today's; everything else as before
+      if (p.kind === "river" && (p.period || "") !== (gp === "c1922" ? "c1922" : "")) continue;
+      if (p.period && p.kind !== "river") {
+        if (p.period === gp && p.level_navd88 != null) this.flatPolys(this.groups.water, this.polysOf(f), p.level_navd88, 0x6f8d99);
+        continue;
+      }
       if (p.kind === "river") {   // flat at 4 ft over the city terrain; beyond it, at 2 ft on the earth's curve like the backdrop
         this.flatPolys(this.groups.rivers, this.polysOf(f), 4, 0x6f8d99, -1);
         const T = this.man.layers["terrain.today"];
@@ -525,7 +539,7 @@ export class Engine {
         if ((fair && yr === 1905) || (pre && yr < 1905)) this.flatPolys(this.groups.water, this.polysOf(f), p.level_navd88 ?? this.shoreLevel(f), 0x6f8d99);
         continue;
       }
-      const shown = p.in_1905 === 1 ? yr >= 1900 && yr <= 1925
+      const shown = p.in_1905 === 1 ? yr >= 1900 && yr <= 1925 && gp !== "c1922"
         : (p.preferred === 1 && p.year_from != null && p.year_from <= yr && (p.year_to == null || p.year_to >= yr) && yr < 1990);
       if (shown && p.level_navd88 != null) this.flatPolys(this.groups.water, this.polysOf(f), p.level_navd88, 0x6f8d99);
     }
@@ -773,7 +787,7 @@ export class Engine {
     this.state = state;
     const yr = year(state.date);
     const [tx, ty] = state.camera.target;
-    await this.showTerrain(this.surface || state.terrain || (yr >= 1990 ? "today" : "c1902_05"), tx, ty);
+    await this.showTerrain(this.surface || state.terrain || this.periodFor(yr), tx, ty);
     this.buildStructures(yr, state.detail);
     this.buildWater(yr);
     this.buildLines(yr);
@@ -863,7 +877,7 @@ export class Engine {
   setLayer(k, v) { if (this.groups[k]) this.groups[k].visible = v; if (k === "grounds") this.groups.fair_ways.visible = v; }
 
   async setYear(yr) {
-    const s = { ...this.state, date: String(yr), terrain: this.surface || (yr >= 1990 ? "today" : "c1902_05") };
+    const s = { ...this.state, date: String(yr), terrain: this.surface || this.periodFor(yr) };
     const [tx, ty] = this.ox ? [this.controls.target.x + this.ox, this.oy - this.controls.target.z] : s.camera.target;
     await this.showTerrain(s.terrain, tx, ty);
     this.state = s;

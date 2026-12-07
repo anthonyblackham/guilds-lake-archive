@@ -13,7 +13,7 @@
     "kind": {"enum": ["3d", "page"], "default": "3d", "description": "page = a 2D scene that lives on its own page (the ground plan gallery, the slider); url says where"},
     "url": {"type": "string"},
     "date": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$", "description": "structures are shown where year_from <= year(date) <= year_to"},
-    "terrain": {"type": "string", "description": "a terrain period from the data manifest (today, c1902_05) or a per-survey surface"},
+    "terrain": {"type": "string", "description": "a terrain period from the data manifest (today, c1902_05, c1922) or a per-survey surface; left out, the date picks it (manifest period_years)"},
     "layers": {
       "type": "object",
       "additionalProperties": {"type": "boolean"},

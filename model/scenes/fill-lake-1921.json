@@ -1,9 +1,9 @@
 {
  "id": "fill-lake-1921",
  "title": "Guild's Lake before the dredges",
- "summary": "The lake bed in 1921, before the Port's dredge fill: the sluicers' ground along the south shore, Kittredge Lake to the north-west.",
+ "summary": "The lake bed in the early 1920s, before the Port's dredge fill, from the Port of Portland's 1922 survey: what was left of Guild's Lake after the sluicing, Kittredge Lake to the north-west, and Swan Island still an island.",
  "date": "1921",
- "terrain": "c1902_05",
+ "terrain": "c1922",
  "layers": {
   "water": true,
   "rivers": true,
@@ -27,7 +27,7 @@
  },
  "labels": "none",
  "credits": [
-  "Huber & Maxwell 1902; Olmsted plan 6",
+  "Port of Portland, Topographic Map of Guild's Lake, 1922",
   "DOGAMI 2019 lidar"
  ]
 }
