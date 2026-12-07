@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platting the hills above Guild's Lake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f4efe4; --panel: #fbf8f1; --ink: #2a241c; --muted: #6d6354; --rule: #d9cfbd; --accent: #2f5f62; --badge: #8a5a2b;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1915; --panel: #24211c; --ink: #ece4d4; --muted: #a89c88; --rule: #3a352c; --accent: #7fb3b0; --badge: #d9a26a; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.62 var(--serif) }
+a { color: var(--accent) }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 0 80px;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)) }
+.top { font: 13px var(--sans); padding-block: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--rule) }
+.top a { text-decoration: none }
+header { padding-block: 40px 20px; max-width: 760px }
+header h1 { font: 600 clamp(30px, 5vw, 44px)/1.1 var(--serif); margin: 0 0 12px; letter-spacing: -0.015em; text-wrap: balance }
+header p { margin: 0 0 10px }
+.fig { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px }
+.ctl { display: flex; align-items: center; gap: 14px; font: 14px var(--sans); flex-wrap: wrap }
+.ctl button { font: 600 14px var(--sans); background: var(--accent); color: var(--panel); border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer; min-width: 72px }
+.ctl input[type=range] { flex: 1; min-width: 200px; accent-color: var(--accent) }
+.yr { font: 600 30px/1 var(--sans); min-width: 70px; text-align: right; font-variant-numeric: tabular-nums }
+.event { font: 15px/1.45 var(--sans); color: var(--muted); min-height: 2.9em; margin: 10px 0 8px }
+.event b { color: var(--ink) }
+.map { position: relative; width: 100%; aspect-ratio: var(--ar); border-radius: 4px; overflow: hidden; background: #888 }
+.map img, .map svg { position: absolute; inset: 0; width: 100%; height: 100% }
+svg .sheet { stroke: rgba(20,20,20,.75); stroke-width: 1.4; transition: fill-opacity .35s, stroke-width .35s }
+svg .sheet.new { stroke: #fff; stroke-width: 4 }
+svg .lbl { font: 600 40px var(--sans); fill: #111; paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 8px; text-anchor: middle; pointer-events: none }
+svg .lbl tspan.y { font-weight: 400; font-size: 34px }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 13px var(--sans); color: var(--muted); margin-top: 10px }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; border: 1px solid rgba(0,0,0,.3) }
+.legend i.line { height: 0; border: 0; border-top: 2px dashed #1f6fb4; width: 20px; vertical-align: 4px }
+.legend i.nub { height: 0; border: 0; border-top: 2px dotted #08306b; width: 20px; vertical-align: 4px }
+.note { font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 16px; max-width: 760px }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><span><a href="../../">Guild's Lake Archive</a> &nbsp;/&nbsp; <a href="../">Stories</a></span><a href="../../site/">Sources</a></nav>
+  <header>
+    <h1>Platting the hills above Guild's Lake</h1>
+    <p>The subdivisions around Westover Terraces, the Scotch Nubbin and the lake-bed site Westover's hill was washed into,
+       each filling in in the year its plat was filed. Drag the slider or press play.</p>
+  </header>
+  <div class="fig">
+    <div class="ctl">
+      <button id="play" type="button">Play</button>
+      <input id="year" type="range" min="1880" max="1930" step="1" value="1880" list="ticks" aria-label="Year">
+      <datalist id="ticks"></datalist>
+      <span class="yr" id="yrout">1880</span>
+    </div>
+    <div class="event" id="event"></div>
+    <div class="map" id="map"><img src="hillshade.jpg" alt="Today's ground under the subdivisions, from lidar"><svg id="svg"></svg></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <p class="note">Plat outlines and dates: Multnomah County subdivision plats. A subdivision filed in several sheets fills in
+     sheet by sheet. Plats never built on (the 1883 City of Portland plat over
+     the lake) are left off. Ground: DOGAMI 2019 lidar. Guild's Lake shore: Huber &amp; Maxwell, 1902.</p>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.SUBDIV, NS = "http://www.w3.org/2000/svg";
+const PERIODS = [[0, 1869, "before 1870"], [1870, 1879, "1870s"], [1880, 1889, "1880s"], [1890, 1899, "1890s"], [1900, 1904, "1900–04"],
+  [1905, 1909, "1905–09"], [1910, 1914, "1910–14"], [1915, 1920, "1915–20"], [1921, 1929, "1920s"]];
+const COLS = ["#440154", "#472c7a", "#3b518b", "#2c718e", "#21908d", "#27ad81", "#5cc863", "#aadc32", "#fde725"];
+const colour = y => COLS[PERIODS.findIndex(([a, b]) => y >= a && y <= b)] || "#999";
+// what was happening to the ground, from the archive's own timeline
+const EVENTS = [[1905, 1905, "<b>1905</b> The Lewis and Clark Exposition on Guild's Lake."],
+  [1906, 1907, "<b>1906–07</b> Lafe Pence sluices the Scotch Nubbin into the lake behind the Government Building."],
+  [1909, 1914, "<b>1909–14</b> Lewis-Wiley washes the hill under Westover Terraces into the lake bed."],
+  [1920, 1930, "<b>1920s</b> The Port of Portland pumps river silt over the rest of the lake."]];
+const [W, H] = D.size, svg = document.getElementById("svg");
+document.getElementById("map").style.setProperty("--ar", `${W} / ${H}`);
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("preserveAspectRatio", "none");
+const el = (tag, at, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+const path = rings => rings.map(r => "M" + r.map(p => p.join(",")).join("L") + "Z").join("");
+el("path", { d: path(D.lake1902), fill: "none", stroke: "#1f6fb4", "stroke-width": 3, "stroke-dasharray": "12 8" });
+const sheets = D.sheets.filter(s => s.year).map(s => ({ ...s, e: el("path", { d: path(s.rings), class: "sheet", fill: colour(s.year), "fill-opacity": 0 }) }));
+const nub = el("path", { d: path(D.nubbin), fill: "none", stroke: "#08306b", "stroke-width": 4, "stroke-dasharray": "4 5", opacity: 0 });
+const labels = D.labels.map(l => { const t = el("text", { x: l.at[0], y: l.at[1], class: "lbl", opacity: 0 });
+  el("tspan", { x: l.at[0], dy: 0 }, t).textContent = l.name; const y = el("tspan", { x: l.at[0], dy: 38, class: "y" }, t); y.textContent = l.year;
+  return { ...l, e: t }; });
+const yrs = [...new Set(sheets.map(s => s.year))].sort();
+document.getElementById("ticks").innerHTML = yrs.map(y => `<option value="${y}">`).join("");
+const used = new Set(sheets.map(s => colour(s.year)));
+document.getElementById("legend").innerHTML = PERIODS.map(([, , lab], k) => used.has(COLS[k]) ? `<span><i style="background:${COLS[k]}"></i>${lab}</span>` : "").join("")
+  + `<span><i style="background:#fff;border-color:#333"></i>white edge: platted in the last two years</span>`
+  + `<span><i class="nub"></i>Scotch Nubbin cut</span><span><i class="line"></i>Guild's Lake, 1902</span>`;
+const inp = document.getElementById("year"), out = document.getElementById("yrout"), ev = document.getElementById("event");
+function show(Y) {
+  out.textContent = Y;
+  for (const s of sheets) { const on = s.year <= Y; s.e.setAttribute("fill-opacity", on ? 0.6 : 0); s.e.style.visibility = on ? "visible" : "hidden";
+    s.e.classList.toggle("new", on && Y - s.year < 2); }
+  for (const l of labels) l.e.setAttribute("opacity", l.year <= Y ? 1 : 0);
+  nub.setAttribute("opacity", Y >= 1906 ? 1 : 0);
+  const now = sheets.filter(s => s.year === Y).map(s => s.name), names = [...new Set(now)];
+  const e = EVENTS.find(([a, b]) => Y >= a && Y <= b);
+  ev.innerHTML = (names.length ? `<b>Platted in ${Y}:</b> ${names.join(", ")}. ` : "") + (e ? e[2] : "");
+}
+inp.addEventListener("input", () => { stop(); show(+inp.value); });
+let timer = null;
+const btn = document.getElementById("play");
+function stop() { clearInterval(timer); timer = null; btn.textContent = "Play"; }
+btn.addEventListener("click", () => {
+  if (timer) return stop();
+  if (+inp.value >= +inp.max) inp.value = inp.min;
+  btn.textContent = "Pause";
+  timer = setInterval(() => { if (+inp.value >= +inp.max) return stop(); inp.value = +inp.value + 1; show(+inp.value); }, 450);
+});
+show(+inp.value);
+</script>
+</body>
+</html>
