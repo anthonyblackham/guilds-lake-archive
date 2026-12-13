@@ -5218,6 +5218,24 @@
    "date": "1906",
    "credit": "City of Portland Archives M/1698 (Nov 1906) and M/1697 (Westover Terraces, 1917 tracing of c1906-10 surveys); Scotch Nubbin from the USGS 1896 Portland quadrangle; traced for this project",
    "note": "NAVD88 = sheet value - 3.4 + 2.1"
+  },
+  "fair_detail": {
+   "kind": "models",
+   "models": [
+    {
+     "id": "f142",
+     "name": "Forestry Building",
+     "file": "detail-f142-e3a249a6.txt",
+     "at": [
+      -274.964,
+      -2093.319,
+      119.2
+     ],
+     "rot_ccw_deg": 33.496,
+     "source": "camera-matched model from the catalogue plan, Drawing No. 5 and photos (forestry-model/README.md)"
+    }
+   ],
+   "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
   }
  },
  "credits": [

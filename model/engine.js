@@ -9,6 +9,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clockToS } from "./flight.js?v=2026-11-28q";
 
 const COLOUR = { frame: [222, 205, 168], brick: [168, 92, 70], stone: [160, 160, 152], green: [150, 165, 130], iron: [140, 145, 150] };
@@ -126,11 +127,31 @@ export class Engine {
     const b = await inflateText(this.base + F.file);
     this.fairMesh = { pos: new Float32Array(b, 0, F.vertices * 3), idx: new Uint32Array(b, F.pos_bytes, F.triangles * 3), ranges: F.buildings };
     this.fairMeshIds = new Set(F.buildings.map(r => r[0]));
+    await this.loadDetail();
     const L = this.man.layers;
     [this.water, this.waterLines, this.transport, this.grounds, this.fairWays, this.route, this.surveys] = await Promise.all(
       ["water", "water_lines", "transport", "grounds", "fair_ways", "route", "surveys"].map(k => L[k] ? getJSON(this.base + L[k].file) : null));
     this.terrainCache = {};
     await this.buildBackdrop();
+  }
+
+  // ---------- detailed fair building models (manifest fair_detail): a GLB in metres placed at origin + at (ft, NAVD88),
+  // turned counter-clockwise; each mesh is baked into the engine frame so picking treats it like the other structures
+  async loadDetail() {
+    this.detail = [];
+    for (const d of this.man.layers.fair_detail?.models || []) {
+      const gltf = await new GLTFLoader().parseAsync(await inflateText(this.base + d.file), "");
+      const root = gltf.scene;
+      root.scale.setScalar(1 / 0.3048);
+      root.rotation.y = THREE.MathUtils.degToRad(d.rot_ccw_deg);
+      root.position.set(d.at[0], d.at[2], -d.at[1]);
+      root.updateMatrixWorld(true);
+      const meshes = [];
+      root.traverse(o => { if (o.isMesh && o.material.name !== "ground") meshes.push(o); });   // its own pad: the terrain is here
+      for (const o of meshes) { o.matrixAutoUpdate = false; o.matrix.copy(o.matrixWorld); }
+      this.detail.push({ id: d.id, name: d.name, meshes });
+    }
+    this.detailIds = new Set(this.detail.map(d => d.id));
   }
 
   // ---------- coordinates
@@ -453,7 +474,7 @@ export class Engine {
       if (end != null && end < yr) continue;
       const fairRow = it.id.startsWith("f");
       if (fairRow && yr !== 1905) continue;                    // the exposition stood one summer
-      if (fairRow && useFairMesh && this.fairMeshIds.has(it.id)) continue;
+      if (fairRow && useFairMesh && (this.fairMeshIds.has(it.id) || this.detailIds?.has(it.id))) continue;
       const A = fairRow && it.role === "fair" ? acc.fair : acc.city;
       const ring = it.xy[0];
       const gz = ring.map(([x, y]) => h(x, y));
@@ -479,7 +500,12 @@ export class Engine {
       for (let i = 0; i < n; i++) { pos[3 * i] = F.pos[3 * i]; pos[3 * i + 1] = F.pos[3 * i + 2]; pos[3 * i + 2] = -F.pos[3 * i + 1]; }
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      g.setIndex(new THREE.BufferAttribute(F.idx, 1));
+      let idx = F.idx;
+      if (this.detailIds?.size) {   // a building with a detailed model: collapse its triangles (picking ranges stay valid)
+        idx = F.idx.slice();
+        for (const [id, s0, c0] of F.ranges) if (this.detailIds.has(id)) idx.fill(idx[s0 * 3], s0 * 3, (s0 + c0) * 3);
+      }
+      g.setIndex(new THREE.BufferAttribute(idx, 1));
       g.computeVertexNormals();
       const col = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) col.set(FAIR.map(v => v / 255), 3 * i);
@@ -490,6 +516,10 @@ export class Engine {
       const byId = Object.fromEntries(this.items.filter(i => i.id.startsWith("f")).map(i => [i.id, i]));
       mesh.userData.picks = F.ranges.map(([id, s, c]) => ({ start: s, count: c, info: byId[id] || { id } }));
       this.groups.fair.add(mesh);
+      for (const d of this.detail || []) {
+        const info = byId[d.id] || { id: d.id, name: d.name, role: "fair" };
+        for (const o of d.meshes) { o.userData.picks = [{ start: 0, count: Infinity, info }]; this.groups.fair.add(o); }
+      }
     }
   }
 
