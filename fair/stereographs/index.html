@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fair in stereo - Guild's Lake Archive</title>
+<meta name="claude:search" content="A gallery of stereograph cards from the 1905 Lewis and Clark Exposition in Portland, each set wiggling between its left and right views so the scene reads in 3D. Pick a card from the grid to see it large, change the wiggle speed, or switch to a red-cyan anaglyph or cross-eye and parallel pairs. Warm archive-paper colours with a serif face, like a museum's online collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4efe4;--panel:#fbf8f1;--ink:#2a241c;--muted:#6d6354;--rule:#d9cfbd;--accent:#2f5f62;--badge:#8a5a2b;--on:#fff;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1915;--panel:#24211c;--ink:#ece4d4;--muted:#a89c88;--rule:#3a352c;--accent:#7fb3b0;--badge:#d9a26a;--on:#14211f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1915;--panel:#24211c;--ink:#ece4d4;--muted:#a89c88;--rule:#3a352c;--accent:#7fb3b0;--badge:#d9a26a;--on:#14211f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:0 60px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.top{font:13px var(--sans);padding-block:18px;display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.top a{text-decoration:none}.top .here{color:var(--muted)}
+.top:empty{display:none}
+header{padding-block:36px 8px}
+h1{font:600 clamp(32px,6vw,50px)/1.08 var(--serif);margin:0 0 12px;letter-spacing:-0.015em;text-wrap:balance}
+header p{font:italic 20px/1.45 var(--serif);color:var(--muted);margin:0;max-width:62ch}
+#stage{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;margin:24px 0 36px;align-items:start}
+@media(max-width:900px){#stage{grid-template-columns:minmax(0,1fr)}}
+#view{position:relative;background:#16140f;border-radius:8px;overflow:hidden;display:flex;justify-content:center;align-items:center;min-height:200px}
+#view img,#view canvas{display:block;max-width:100%;max-height:72vh;height:auto}
+#view .pair{display:flex;gap:2%;width:100%;justify-content:center}
+#view .pair img{width:49%;max-height:none}
+#wig{position:relative}
+#wig img+img{position:absolute;inset:0;visibility:hidden}
+#wig.b img+img{visibility:visible}
+#busy{position:absolute;inset:auto 0 0 0;padding:6px 10px;font:14px var(--sans);color:#e8e0d0;background:#000a}
+#side h2{font:600 23px/1.2 var(--serif);margin:0 0 8px}
+#meta{color:var(--muted);font:14.5px/1.5 var(--sans);margin:0 0 16px}
+#meta div{margin:2px 0}
+.k{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--badge)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px}
+button{font:15px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:block;font:14.5px var(--sans);color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0 10px}
+.hint{font:13px/1.5 var(--sans);color:var(--muted)}
+#bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;border-top:1px solid var(--rule);padding-top:24px}
+#bar h2{font:600 24px/1.2 var(--serif);margin:0 auto 0 0}
+#q{font:16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 12px;width:min(300px,100%)}
+#pubs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+#pubs button{min-height:36px;font-size:13.5px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{background:var(--panel);border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid var(--rule);text-align:left;padding:0;display:block;color:inherit;min-height:0;font:inherit}
+.card .t{position:relative;aspect-ratio:var(--ar);background:#16140f}
+.card .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .t img+img{animation:wg var(--sp,320ms) steps(1) infinite}
+@keyframes wg{0%{opacity:0}50%{opacity:1}}
+.card[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.card span{display:block;padding:9px 11px 11px;font:15px/1.35 var(--serif)}
+.card small{display:block;color:var(--muted);font:12.5px/1.4 var(--sans);margin-top:4px}
+footer{color:var(--muted);font:14px/1.55 var(--sans);margin-top:40px;border-top:1px solid var(--rule);padding-top:16px;max-width:75ch}
+@media(prefers-reduced-motion:reduce){.card .t img+img{animation:none}}
+.still .card .t img+img{animation:none}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top"><a href="../../">Guild&#x27;s Lake Archive</a> <a href="../">The fair</a> <span class="here">Stereographs</span></nav>
+<header>
+<h1>The fair in stereo</h1>
+<p id="lede">Stereograph cards of the 1905 Exposition, set flickering between the two eyes' views so the depth the photographers caught shows without a viewer.</p>
+</header>
+<main>
+<section id="stage" aria-label="Selected card">
+  <div id="view"><div id="busy">Loading cards…</div></div>
+  <div id="side">
+    <span class="k">Stereograph</span>
+    <h2 id="ttl"></h2>
+    <div id="meta"></div>
+    <div class="seg" role="group" aria-label="View">
+      <button data-m="wiggle" aria-pressed="true">Wiggle</button>
+      <button data-m="anaglyph" aria-pressed="false">Red-cyan</button>
+      <button data-m="cross" aria-pressed="false">Cross-eye</button>
+      <button data-m="parallel" aria-pressed="false">Parallel</button>
+    </div>
+    <label for="sp">Wiggle speed <span id="spv"></span></label>
+    <input id="sp" type="range" min="80" max="600" step="10" value="160">
+    <div class="nav">
+      <button id="prev" aria-label="Previous card">← Prev</button>
+      <button id="play" aria-pressed="false">Pause</button>
+      <button id="next" aria-label="Next card">Next →</button>
+    </div>
+    <p class="hint">Arrow keys step through the cards; space pauses. Red-cyan needs 3D glasses, red over the left eye.</p>
+  </div>
+</section>
+<section aria-label="All cards">
+  <div id="bar"><h2 id="count">All cards</h2><input id="q" type="search" placeholder="Search titles" aria-label="Search titles"><button id="still" aria-pressed="false">Still thumbnails</button></div>
+  <div id="pubs" role="group" aria-label="Publisher"></div>
+  <div id="grid"></div>
+</section>
+</main>
+<footer>
+<p>Cards: Library of Congress Prints and Photographs Division, LOT 11035, no known restrictions on publication. Each card links to its LoC record and full-resolution scan. Three cards survive at LoC as one view only and are shown as stills. To line the views up, features were matched between the two halves of each card and the right view turned, scaled and shifted onto the left, with the middle distance set at zero parallax.</p>
+</footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cards=[],shown=[],cur=0,mode='wiggle',speed=160,paused=false,pub='',timer=null;
+const view=$('#view');
+
+function meta(c){
+  const bits=[c.date&&`<div>${esc(c.date)}</div>`,c.publisher&&`<div>${esc(c.publisher)}</div>`,c.no&&`<div>Card no. ${esc(c.no)}</div>`,
+    `<div><a href="${esc(c.url)}">Library of Congress record ${esc(c.id)}</a></div>`];
+  return bits.filter(Boolean).join('');
+}
+function img(src,alt){const i=new Image();i.src=src;i.alt=alt||'';i.decoding='async';return i}
+function loaded(i){return i.complete&&i.naturalWidth?Promise.resolve():new Promise((ok,no)=>{i.onload=ok;i.onerror=no})}
+
+function stop(){clearInterval(timer);timer=null}
+function show(){
+  const c=shown[cur]; if(!c) return;
+  stop();
+  $('#ttl').textContent=c.title;
+  $('#meta').innerHTML=meta(c);
+  document.querySelectorAll('.card').forEach(e=>e.setAttribute('aria-current',e.dataset.id===c.id));
+  const L=`img/${c.id}_l.jpg`,R=`img/${c.id}_r.jpg`,alt=c.title;
+  view.replaceChildren();
+  if(c.mono){
+    view.append(img(L,alt));
+    const n=document.createElement('div');n.id='busy';n.textContent='One view only: the Library of Congress scanned a single half of this card.';view.append(n);
+  }else if(mode==='wiggle'){
+    const w=document.createElement('div');w.id='wig';
+    w.append(img(L,alt),img(R,''));view.append(w);
+    if(!paused) timer=setInterval(()=>w.classList.toggle('b'),speed);
+  }else if(mode==='anaglyph'){
+    const a=img(L),b=img(R),cv=document.createElement('canvas');
+    cv.setAttribute('role','img');cv.setAttribute('aria-label',alt+' (red-cyan anaglyph)');
+    cv.width=c.w;cv.height=c.h;view.append(cv);
+    Promise.all([loaded(a),loaded(b)]).then(()=>{
+      const g=cv.getContext('2d',{willReadFrequently:true});
+      g.drawImage(a,0,0,c.w,c.h);const A=g.getImageData(0,0,c.w,c.h);
+      g.drawImage(b,0,0,c.w,c.h);const B=g.getImageData(0,0,c.w,c.h);
+      const p=A.data,q=B.data;
+      for(let k=0;k<p.length;k+=4){const l=.3*p[k]+.59*p[k+1]+.11*p[k+2],r=.3*q[k]+.59*q[k+1]+.11*q[k+2];q[k]=l;q[k+1]=r;q[k+2]=r}
+      g.putImageData(B,0,0);
+    }).catch(()=>{});
+  }else{
+    const p=document.createElement('div');p.className='pair';
+    const [x,y]=mode==='cross'?[R,L]:[L,R];
+    p.append(img(x,alt),img(y,''));view.append(p);
+  }
+  const n=shown[(cur+1)%shown.length];if(n){img(`img/${n.id}_l.jpg`);img(`img/${n.id}_r.jpg`)}
+  try{history.replaceState(null,'','#c'+c.id)}catch(e){}
+}
+function step(d){if(!shown.length)return;cur=(cur+d+shown.length)%shown.length;show();
+  const e=document.querySelector(`.card[data-id="${shown[cur].id}"]`);e&&e.scrollIntoView({block:'nearest'})}
+
+function grid(){
+  const q=$('#q').value.trim().toLowerCase();
+  const keep=cards.filter(c=>(!pub||(pub==='?'?!c.publisher:c.publisher===pub))&&(!q||c.title.toLowerCase().includes(q)));
+  const id=shown[cur]?.id;shown=keep;cur=Math.max(0,keep.findIndex(c=>c.id===id));
+  $('#count').textContent=`${keep.length} of ${cards.length} cards`;
+  $('#grid').innerHTML=keep.map(c=>`<button class="card" data-id="${esc(c.id)}" style="--ar:${c.w}/${c.h}">
+    <div class="t"><img loading="lazy" src="img/${esc(c.id)}_tl.jpg" alt="">${c.mono?'':`<img loading="lazy" src="img/${esc(c.id)}_tr.jpg" alt="">`}</div>
+    <span>${esc(c.title)}<small>${esc([c.date,c.publisher,c.mono&&'One view only'].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  show();
+}
+function pubs(){
+  const n={};cards.forEach(c=>{const p=c.publisher||'Publisher unknown';n[p]=(n[p]||0)+1});
+  const list=Object.entries(n).sort((a,b)=>b[1]-a[1]);
+  $('#pubs').innerHTML=[`<button data-p="" aria-pressed="true">All</button>`,...list.map(([p,k])=>`<button data-p="${esc(p==='Publisher unknown'?'?':p)}" aria-pressed="false">${esc(p)} (${k})</button>`)].join('');
+}
+
+$('#pubs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  pub=b.dataset.p;
+  document.querySelectorAll('#pubs button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;
+  cur=shown.findIndex(c=>c.id===b.dataset.id);show();$('#stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));show()}));
+$('#sp').addEventListener('input',e=>{speed=+e.target.value;$('#spv').textContent=`(${speed} ms)`;
+  document.documentElement.style.setProperty('--sp',speed*2+'ms');if(mode==='wiggle'&&!paused)show()});
+$('#play').addEventListener('click',()=>{paused=!paused;$('#play').textContent=paused?'Play':'Pause';$('#play').setAttribute('aria-pressed',paused);show()});
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+$('#q').addEventListener('input',grid);
+$('#still').addEventListener('click',()=>{const on=document.body.classList.toggle('still');$('#still').setAttribute('aria-pressed',on)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;
+  if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key===' '&&!e.target.matches('button')){e.preventDefault();$('#play').click()}});
+
+$('#spv').textContent=`(${speed} ms)`;document.documentElement.style.setProperty('--sp',speed*2+'ms');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){paused=true;$('#play').textContent='Play';$('#play').setAttribute('aria-pressed','true')}
+fetch('cards.json').then(r=>r.json()).then(d=>{
+  cards=d;shown=d;pubs();
+  const h=location.hash.slice(2);const i=d.findIndex(c=>c.id===h);cur=i<0?0:i;grid();
+}).catch(()=>{view.innerHTML='<div id="busy">The card list did not load.</div>'});
+}
+</script>
+</body>
+</html>

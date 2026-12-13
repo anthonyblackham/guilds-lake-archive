@@ -206,6 +206,7 @@ function open(id) {
       ${row("Call no.", d.archive_id, "mono")}${row("Place", d.place)}${row("Notes", d.notes_ref, "mono")}${row("ID", d.id, "mono")}</dl>
     ${d.url_original ? `<a class="go" href="${esc(d.url_original)}" target="_blank" rel="noopener">View at ${esc(d.holder)} &rarr;</a>` : `<span class="credit">No online copy linked yet.</span>`}
     ${d.url_mirror ? `<a href="${esc(d.url_mirror)}" target="_blank" rel="noopener">Mirror copy</a>` : ""}
+    ${d.stereo ? `<a href="${esc(d.stereo)}">See it in 3D on the stereograph page</a>` : ""}
     ${d.credit ? `<span class="credit">Credit: ${esc(d.credit)}</span>` : ""}</div></div>`;
   if (!$("dlg").open) $("dlg").showModal();
   if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);

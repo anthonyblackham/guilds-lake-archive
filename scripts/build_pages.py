@@ -369,6 +369,8 @@ describe as shaded relief in the same colours. Click any panel for the full-size
   <a class="door" href="grounds/"><span class="k">Map &amp; photographs</span><h3>The Official Ground Plan</h3>
     <p>The fair's own 1905 map with a pin for every building: its photographs, floor plans and heights, galleries by
     theme, and the spots where the cameras stood.</p></a>
+  <a class="door" href="stereographs/"><span class="k">Photographs</span><h3>The fair in stereo</h3>
+    <p>Ninety stereograph cards from the Library of Congress, set wiggling so the 1905 scenes stand out in depth.</p></a>
   <a class="door" href="../model/#pin-fair"><span class="k">3D model</span><h3>The fair in 3D</h3>
     <p>The grounds, the lake and the hills in three dimensions, with the airship flying its loop over the Aeronautic
     Concourse.</p></a>

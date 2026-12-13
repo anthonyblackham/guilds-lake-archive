@@ -65,6 +65,11 @@ def sort_key(d):
     return f"{y.group(1)}-{MON[mo.group(1)]:02d}-{int(day.group(1)) if day and mo else 0:02d}" if mo else f"{y.group(1)}-00-00"
 
 
+# cards on the stereograph page (fair/stereographs/, built by the research project's tools/stereo/build_gallery.py)
+_sj = HERE / "fair" / "stereographs" / "cards.json"
+STEREO = {c["id"] for c in json.loads(_sj.read_text(encoding="utf-8"))} if _sj.exists() else set()
+
+
 def main():
     with open(HERE / "catalog" / "sources.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -82,6 +87,9 @@ def main():
             it["sk"] = k
         if it.get("thumb"):
             it["thumb"] = "../" + it["thumb"]
+        lccn = r["archive_id"].split("_")[0]  # two-scan cards carry _1 (the card) and _2 (LoC's copy negative)
+        if r["id"].startswith("loc-stereo-") and lccn in STEREO:
+            it["stereo"] = "../fair/stereographs/#c" + lccn
         items.append(it)
     data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (HERE / "scripts" / "site_template.html").read_text(encoding="utf-8").replace("/*CATALOG*/[]", data)
