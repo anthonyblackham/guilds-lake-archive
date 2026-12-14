@@ -5323,6 +5323,18 @@
      ],
      "rot_ccw_deg": 123.198,
      "source": "camera-matched model from the Sanborn, the catalogue floor plan, photos and a coloured panorama (oriental-model/README.md)"
+    },
+    {
+     "id": "f154",
+     "name": "California Building",
+     "file": "detail-f154-30906e96.txt",
+     "at": [
+      -416.759,
+      -1836.13,
+      111.7
+     ],
+     "rot_ccw_deg": 270.0,
+     "source": "camera-matched model from the Sanborn and photos (california-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
