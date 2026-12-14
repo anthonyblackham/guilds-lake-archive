@@ -5269,6 +5269,18 @@
      ],
      "rot_ccw_deg": 123.87,
      "source": "camera-matched model from the Sanborn, photos and a coloured view (agricultural-model/README.md)"
+    },
+    {
+     "id": "f111",
+     "name": "Foreign Palace",
+     "file": "detail-f111-f1416b2c.txt",
+     "at": [
+      106.017,
+      -1697.124,
+      96.6
+     ],
+     "rot_ccw_deg": -56.221,
+     "source": "camera-matched model from the Sanborn, the catalogue floor plan and photos (foreign-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
