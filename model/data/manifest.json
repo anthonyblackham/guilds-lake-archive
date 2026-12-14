@@ -5351,6 +5351,18 @@
       "f144",
       "f145"
      ]
+    },
+    {
+     "id": "f114",
+     "name": "Oregon Building",
+     "file": "detail-f114-df6afa2a.txt",
+     "at": [
+      179.829,
+      -2116.194,
+      107.4
+     ],
+     "rot_ccw_deg": 121.85,
+     "source": "camera-matched model from the Sanborn and photos (oregon-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
