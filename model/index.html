@@ -69,6 +69,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
 .tags { position: fixed; inset: 0; pointer-events: none; z-index: 1 }
 .tag { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 12px var(--sans); color: #23201b;
   background: rgba(246, 241, 229, .92); border: 1px solid rgba(35, 32, 27, .2); border-radius: 2px; padding: 1px 6px }
+.tag.hovertag { border-color: #ff6b3d; z-index: 2 }
 .status { position: fixed; inset: 0; display: grid; place-items: center; font: italic 17px var(--serif); color: #4d473c; pointer-events: none; z-index: 3 }
 .back { font: 13px var(--sans); color: var(--accent) }
 .home { justify-self: start }
@@ -188,7 +189,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
 } }
 </script>
 <script type="module">
-import { Engine } from "./engine.js?v=2026-12-14a";
+import { Engine } from "./engine.js?v=2026-12-14b";
 import { Flight, Balloon, LEG_TEXT, sToClock } from "./flight.js?v=2026-12-07b";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -310,6 +311,7 @@ $("home").onclick = () => { if (location.hash) location.hash = ""; else route();
 
 // the compass turns so its N points to north on screen; the survey labels follow their outlines
 engine.onFrame = () => {
+  hoverFrame();
   $("rose").setAttribute("transform", `rotate(${-engine.heading()})`);
   const on = !!wanted.surveys && engine.groups.surveys.visible; $("svlabs").hidden = !on;
   if (!on) return;
@@ -382,9 +384,25 @@ document.querySelectorAll("[data-over]").forEach(b => b.onclick = async () => { 
 $("opacity").addEventListener("input", () => engine.setOverlayOpacity(+$("opacity").value / 100));
 $("min").onclick = () => { const m = $("panel").classList.toggle("min"); $("min").textContent = m ? "Show" : "Hide"; $("min").setAttribute("aria-expanded", String(!m)); };
 
+// hovering a building lights it and names it beside the pointer (once a frame at most; a tap does the same on touch)
+const bName = it => it.name || (it.kind ? it.kind[0].toUpperCase() + it.kind.slice(1) : "Building");
+const hoverTag = document.createElement("div"); hoverTag.className = "tag hovertag"; hoverTag.hidden = true; $("tags").append(hoverTag);
+let ptr = null, ptrMoved = false, dragging = false;
+function showHover(x, y) {
+  const it = engine.hover(x, y);
+  hoverTag.hidden = !it;
+  if (it) { const r = $("view").getBoundingClientRect(); hoverTag.textContent = bName(it); hoverTag.style.transform = `translate(${x - r.left + 14}px, ${y - r.top + 14}px)`; }
+}
+$("view").addEventListener("pointermove", e => { if (e.pointerType === "mouse") { ptr = [e.clientX, e.clientY]; ptrMoved = true; } });
+$("view").addEventListener("pointerleave", () => { ptr = null; showHover(); });
+addEventListener("pointerup", () => { dragging = false; });
+function hoverFrame() {
+  if (!engine.hot && !hoverTag.hidden) hoverTag.hidden = true;   // the scene was rebuilt under it (a new date)
+  if (!ptrMoved || dragging) return; ptrMoved = false; ptr ? showHover(...ptr) : showHover(); }
+
 // taps on the view: a pin's head, then the airship, then a building
 let down = null;
-$("view").addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+$("view").addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; dragging = true; showHover(); });
 $("view").addEventListener("pointerup", e => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
   const r = $("view").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -397,11 +415,12 @@ $("view").addEventListener("pointerup", e => {
     if (qb && Math.hypot(qb.x - x, qb.y - y) < 40) { card(index.pins.find(p => p.airship)); return; }
   }
   const it = engine.pick(e.clientX, e.clientY);
+  showHover(e.clientX, e.clientY);
   if (!it) { $("pick").innerHTML = "<span>Tap a building to name it.</span>"; return; }
   const when = it.y0 || it.y1 ? ` · ${it.y0 ?? "?"}–${it.y1 ?? ""}` : "";
   const what = it.id.startsWith("f") ? (it.role === "fair" ? "1905 fair Sanborn" : "1905 fair Sanborn (city building)") : `Sanborn ${it.id.split("-")[0].slice(1)}, sheet ${it.id.split("-")[1]}`;
   const link = it.id.startsWith("f") && it.role === "fair" ? ` <a href="../fair/grounds/#b-${esc(it.id.slice(1))}">Photos</a>` : "";
-  $("pick").innerHTML = `<b>${esc(it.name || (it.kind ? it.kind[0].toUpperCase() + it.kind.slice(1) : "Building"))}</b>
+  $("pick").innerHTML = `<b>${esc(bName(it))}</b>
     <span>${esc(it.id)} · ${esc(what)}${it.con ? " · " + esc(it.con) : ""}${it.top ? " · " + Math.round(it.top) + " ft" : ""}${esc(when)}</span>${link}`;
 });
 

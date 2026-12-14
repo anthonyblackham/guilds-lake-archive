@@ -460,6 +460,7 @@ export class Engine {
 
   // ---------- structures for a year: footprints extruded on the terrain; the fair's detailed mesh where asked
   buildStructures(yr, detail) {
+    this.setHot?.(null);
     for (const k of ["city", "fair"]) { this.groups[k].clear(); }
     this.picks = [];
     const useFairMesh = (detail?.fair ?? "best") !== "lod0" && yr === 1905;
@@ -947,17 +948,48 @@ export class Engine {
     for (const k of ["city", "fair", "water", "rivers", "rails", "streets", "route", "grounds", "fair_ways", "backdrop", "hills_1906", "works", "surveys"]) this.groups[k].visible = this.visibleWanted?.[k] ?? this.groups[k].visible;
   }
 
-  pick(clientX, clientY) {
+  hitAt(clientX, clientY) {      // the building under a screen point: { mesh, pick } or null
     const r = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2((clientX - r.left) / r.width * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
-    const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, this.camera);
+    const ray = this.ray ??= new THREE.Raycaster(); ray.setFromCamera(ndc, this.camera);
     const meshes = [...this.groups.city.children, ...this.groups.fair.children].filter(m => m.visible && m.parent.visible);
     const hit = ray.intersectObjects(meshes, false)[0];
     if (!hit) return null;
     const picks = hit.object.userData.picks || [];
     let lo = 0, hi = picks.length - 1;
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (picks[mid].start <= hit.faceIndex) lo = mid; else hi = mid - 1; }
-    return picks[lo]?.info || null;
+    return picks[lo] ? { mesh: hit.object, pick: picks[lo] } : null;
+  }
+
+  pick(clientX, clientY) { return this.hitAt(clientX, clientY)?.pick.info || null; }
+
+  // hovering: light the building under the pointer (a block's triangles, or a detailed model's materials); returns its info
+  hover(clientX, clientY) {
+    const h = clientX == null ? null : this.hitAt(clientX, clientY);
+    this.setHot(h);
+    return h?.pick.info || null;
+  }
+
+  setHot(h) {
+    const id = h ? h.pick.info.id + (h.pick.count === Infinity ? "" : "@" + h.pick.start) : null;
+    if (id && this.hot?.id === id && this.hot.mesh.parent) return;
+    this.hot?.undo(); this.hot = null;
+    if (!h) return;
+    const HOT = new THREE.Color(0xff6b3d);
+    if (h.pick.count === Infinity) {           // a detailed model: warm every material it uses
+      const d = (this.detail || []).find(d => d.id === h.pick.info.id), mats = new Set();
+      for (const o of d?.meshes || [h.mesh]) [].concat(o.material).forEach(m => m.emissive && mats.add(m));
+      const was = [...mats].map(m => [m, m.emissive.clone()]);
+      for (const m of mats) m.emissive.copy(HOT).multiplyScalar(.35);
+      this.hot = { id, mesh: h.mesh, undo: () => { for (const [m, e] of was) m.emissive.copy(e); } };
+      return;
+    }
+    const g = h.mesh.geometry, c = g.attributes.color, ix = g.index?.array, vs = new Set();
+    for (let k = 3 * h.pick.start; k < 3 * (h.pick.start + h.pick.count); k++) vs.add(ix ? ix[k] : k);
+    const saved = [...vs].map(v => [v, c.getX(v), c.getY(v), c.getZ(v)]), t = new THREE.Color();
+    for (const [v, r, gg, b] of saved) { t.setRGB(r, gg, b).lerp(HOT, .6); c.setXYZ(v, t.r, t.g, t.b); }
+    c.needsUpdate = true;
+    this.hot = { id, mesh: h.mesh, undo: () => { for (const [v, r, gg, b] of saved) c.setXYZ(v, r, gg, b); c.needsUpdate = true; } };
   }
 
   frame(now) {
