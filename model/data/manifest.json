@@ -5245,6 +5245,18 @@
      ],
      "rot_ccw_deg": 9.003,
      "source": "camera-matched model from the catalogue floor plan and photos (mining-model/README.md)"
+    },
+    {
+     "id": "f61",
+     "name": "Manufacturers, Liberal Arts and Varied Industries Building",
+     "file": "detail-f61-5b111c3f.txt",
+     "at": [
+      742.466,
+      -1283.786,
+      84.9
+     ],
+     "rot_ccw_deg": -56.53,
+     "source": "camera-matched model from the catalogue floor plan, the Sanborn and photos (manufactures-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
