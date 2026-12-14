@@ -5299,6 +5299,18 @@
       "f343",
       "f349"
      ]
+    },
+    {
+     "id": "f21",
+     "name": "Machinery, Electricity and Transportation Building",
+     "file": "detail-f21-0b68572e.txt",
+     "at": [
+      1406.45,
+      -1240.75,
+      67.8
+     ],
+     "rot_ccw_deg": -90.0,
+     "source": "camera-matched model from the Sanborn, the catalogue floor plan and photos (machinery-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
