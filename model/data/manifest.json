@@ -5281,6 +5281,24 @@
      ],
      "rot_ccw_deg": -56.221,
      "source": "camera-matched model from the Sanborn, the catalogue floor plan and photos (foreign-model/README.md)"
+    },
+    {
+     "id": "f345",
+     "name": "U. S. Government Building",
+     "file": "detail-f345-645a84fe.txt",
+     "at": [
+      -1455.214,
+      1478.057,
+      29.1
+     ],
+     "rot_ccw_deg": 28.028,
+     "source": "camera-matched model from the Sanborn, photos and a coloured panorama (government-model/README.md)",
+     "also": [
+      "f342",
+      "f348",
+      "f343",
+      "f349"
+     ]
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"

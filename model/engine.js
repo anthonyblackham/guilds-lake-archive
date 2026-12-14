@@ -149,9 +149,9 @@ export class Engine {
       const meshes = [];
       root.traverse(o => { if (o.isMesh && o.material.name !== "ground") meshes.push(o); });   // its own pad: the terrain is here
       for (const o of meshes) { o.matrixAutoUpdate = false; o.matrix.copy(o.matrixWorld); }
-      this.detail.push({ id: d.id, name: d.name, meshes });
+      this.detail.push({ id: d.id, name: d.name, meshes, also: d.also || [] });
     }
-    this.detailIds = new Set(this.detail.map(d => d.id));
+    this.detailIds = new Set(this.detail.flatMap(d => [d.id, ...d.also]));   // also: other blocks one model stands for
   }
 
   // ---------- coordinates
