@@ -5363,6 +5363,26 @@
      ],
      "rot_ccw_deg": 121.85,
      "source": "camera-matched model from the Sanborn and photos (oregon-model/README.md)"
+    },
+    {
+     "id": "f369",
+     "name": "Main Entrance",
+     "file": "detail-f369-fb92ba94.txt",
+     "at": [
+      576.8,
+      -2076.2,
+      95.2
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from the Sanborn, photos and a coloured panorama (entrance-model/README.md)",
+     "also": [
+      "f370",
+      "f84",
+      "f101",
+      "f68",
+      "f367",
+      "f371"
+     ]
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
