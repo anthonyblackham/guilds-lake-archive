@@ -5386,6 +5386,18 @@
       "f73",
       "f380"
      ]
+    },
+    {
+     "id": "f150",
+     "name": "Washington Building",
+     "file": "detail-f150-163293c9.txt",
+     "at": [
+      -318.4,
+      -1622.05,
+      107.6
+     ],
+     "rot_ccw_deg": 180.28,
+     "source": "camera-matched model from the Sanborn and photos (washington-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
