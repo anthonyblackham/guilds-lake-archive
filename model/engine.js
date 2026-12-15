@@ -147,7 +147,7 @@ export class Engine {
       root.position.set(d.at[0], d.at[2], -d.at[1]);
       root.updateMatrixWorld(true);
       const meshes = [];
-      root.traverse(o => { if (o.isMesh && o.material.name !== "ground") meshes.push(o); });   // its own pad: the terrain is here
+      root.traverse(o => { if (o.isMesh && !o.material.name.startsWith("ground")) meshes.push(o); });   // its own pad (and ground_* review-only parts): the terrain is here
       for (const o of meshes) { o.matrixAutoUpdate = false; o.matrix.copy(o.matrixWorld); }
       this.detail.push({ id: d.id, name: d.name, meshes, also: d.also || [] });
     }

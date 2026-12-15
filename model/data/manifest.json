@@ -2169,7 +2169,7 @@
      "h": 129
     },
     "7_9": {
-     "file": "terrain-7-9-ba6470ed.txt",
+     "file": "terrain-7-9-a46f86d3.txt",
      "w": 129,
      "h": 129
     },
@@ -2244,7 +2244,7 @@
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-41c412c7.txt",
+     "file": "terrain-7-10-f14156d9.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,7 +2885,7 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-bea21be7.txt",
+    "file": "terrain-c1902_05-overview-df93a36f.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
@@ -4427,7 +4427,7 @@
    "relative_to": "origin",
    "vertices": 44661,
    "triangles": 14887,
-   "file": "fair-lod1-ac784502.txt",
+   "file": "fair-lod1-ef6450f7.txt",
    "pos_bytes": 535932,
    "buildings": [
     [
@@ -5284,6 +5284,33 @@
      ],
      "rot_ccw_deg": 33.72,
      "source": "camera-matched model from the user's trace and photos; the 1905 ground is graded and cut for it (sunken-gardens-model/README.md)"
+    },
+    {
+     "id": "lakefront",
+     "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
+     "file": "detail-lakefront-122c9fcd.txt",
+     "at": [
+      -195.984,
+      -911.656,
+      23.1
+     ],
+     "rot_ccw_deg": 33.72,
+     "source": "camera-matched model from the user's trace of the Esplanade, the Sanborn's levels, the ground plan and photos; the hillside is graded to the stair and its walks (lakefront-model/README.md)",
+     "also": [
+      "f140"
+     ]
+    },
+    {
+     "id": "walkways",
+     "name": "Walkways",
+     "file": "detail-walkways-048b3f43.txt",
+     "at": [
+      150.72,
+      -1305.35,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground (walks-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
