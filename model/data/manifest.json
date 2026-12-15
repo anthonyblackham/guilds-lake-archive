@@ -2244,7 +2244,7 @@
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-c54f049d.txt",
+     "file": "terrain-7-10-41c412c7.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,7 +2885,7 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-ce22d07d.txt",
+    "file": "terrain-c1902_05-overview-bea21be7.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
@@ -4427,7 +4427,7 @@
    "relative_to": "origin",
    "vertices": 44661,
    "triangles": 14887,
-   "file": "fair-lod1-4fd5b7ab.txt",
+   "file": "fair-lod1-ac784502.txt",
    "pos_bytes": 535932,
    "buildings": [
     [
@@ -5093,132 +5093,6 @@
    ],
    "note": "x east, y north, z up (ft, relative to origin); the triangle ranges follow the mesh order (base id, first triangle, count)"
   },
-  "water": {
-   "kind": "features",
-   "file": "water-9f98655f.json"
-  },
-  "water_lines": {
-   "kind": "features",
-   "file": "water-lines-b1ec4417.json"
-  },
-  "transport": {
-   "kind": "features",
-   "file": "transport-2c530a29.json"
-  },
-  "fair_ways": {
-   "kind": "features",
-   "file": "fair-ways-09b887b2.json"
-  },
-  "grounds": {
-   "kind": "features",
-   "file": "grounds-47f74e80.json"
-  },
-  "surveys": {
-   "kind": "features",
-   "file": "surveys-2845bc68.json"
-  },
-  "route": {
-   "kind": "route",
-   "file": "route-c7600a7d.json",
-   "date": "1905-09-26",
-   "clock": [
-    "11:18",
-    "12:13"
-   ]
-  },
-  "backdrop": {
-   "kind": "grid",
-   "dtype": "int16",
-   "scale": 1.0,
-   "x0_centre": 7320450.0,
-   "y0_centre": 1242150.0,
-   "cell": 1500.0,
-   "w": 563,
-   "h": 686,
-   "file": "backdrop-e068409d.txt",
-   "peaks": [
-    {
-     "name": "Mt. Hood",
-     "ft": 11249,
-     "xy": [
-      7894802,
-      624574
-     ]
-    },
-    {
-     "name": "Mt. St. Helens",
-     "ft": 9677.0,
-     "xy": [
-      7772974,
-      924930
-     ]
-    },
-    {
-     "name": "Mt. Adams",
-     "ft": 12276,
-     "xy": [
-      7951183,
-      926054
-     ]
-    },
-    {
-     "name": "Mt. Jefferson",
-     "ft": 10497,
-     "xy": [
-      7860337,
-      370133
-     ]
-    },
-    {
-     "name": "Mt. Rainier",
-     "ft": 14411,
-     "xy": [
-      7886667,
-      1164039
-     ]
-    }
-   ],
-   "note": "cell centres; bend for the earth's curve in the engine"
-  },
-  "ground_maps": {
-   "kind": "images",
-   "extent": [
-    7629784.698892927,
-    686071.2661618835,
-    7640065.698892927,
-    698779.2661618835
-   ],
-   "maps": {
-    "osm": {
-     "file": "map-osm-cd68e611.jpg",
-     "credit": "© OpenStreetMap contributors"
-    },
-    "aerial_2025": {
-     "file": "map-aerial_2025-272a69d9.jpg",
-     "credit": "Aerial photos summer 2025, City of Portland (Portland Maps)"
-    },
-    "sanborn_1905": {
-     "file": "map-sanborn_1905-2ed4a219.jpg",
-     "credit": "Sanborn Map Co., Portland, June 1905 (Library of Congress), georeferenced for this project"
-    }
-   },
-   "note": "north-up images over the extent (EPSG:2913); drape on the terrain"
-  },
-  "hills_1906": {
-   "kind": "grid",
-   "dtype": "int16",
-   "scale": 0.1,
-   "nodata": -32768,
-   "x0": 7631255.0,
-   "y1": 689514.0,
-   "cell": 12.0,
-   "w": 466,
-   "h": 290,
-   "file": "hills-1906-94b4db0a.txt",
-   "date": "1906",
-   "credit": "City of Portland Archives M/1698 (Nov 1906) and M/1697 (Westover Terraces, 1917 tracing of c1906-10 surveys); Scotch Nubbin from the USGS 1896 Portland quadrangle; traced for this project",
-   "note": "NAVD88 = sheet value - 3.4 + 2.1"
-  },
   "fair_detail": {
    "kind": "models",
    "models": [
@@ -5398,9 +5272,147 @@
      ],
      "rot_ccw_deg": 180.28,
      "source": "camera-matched model from the Sanborn and photos (washington-model/README.md)"
+    },
+    {
+     "id": "sunken-gardens",
+     "name": "Sunken Gardens",
+     "file": "detail-sunken-gardens-0b243048.txt",
+     "at": [
+      259.06,
+      -1593.45,
+      87.6
+     ],
+     "rot_ccw_deg": 33.72,
+     "source": "camera-matched model from the user's trace and photos; the 1905 ground is graded and cut for it (sunken-gardens-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
+  },
+  "water": {
+   "kind": "features",
+   "file": "water-9f98655f.json"
+  },
+  "water_lines": {
+   "kind": "features",
+   "file": "water-lines-b1ec4417.json"
+  },
+  "transport": {
+   "kind": "features",
+   "file": "transport-2c530a29.json"
+  },
+  "fair_ways": {
+   "kind": "features",
+   "file": "fair-ways-09b887b2.json"
+  },
+  "grounds": {
+   "kind": "features",
+   "file": "grounds-47f74e80.json"
+  },
+  "surveys": {
+   "kind": "features",
+   "file": "surveys-2845bc68.json"
+  },
+  "route": {
+   "kind": "route",
+   "file": "route-c7600a7d.json",
+   "date": "1905-09-26",
+   "clock": [
+    "11:18",
+    "12:13"
+   ]
+  },
+  "backdrop": {
+   "kind": "grid",
+   "dtype": "int16",
+   "scale": 1.0,
+   "x0_centre": 7320450.0,
+   "y0_centre": 1242150.0,
+   "cell": 1500.0,
+   "w": 563,
+   "h": 686,
+   "file": "backdrop-e068409d.txt",
+   "peaks": [
+    {
+     "name": "Mt. Hood",
+     "ft": 11249,
+     "xy": [
+      7894802,
+      624574
+     ]
+    },
+    {
+     "name": "Mt. St. Helens",
+     "ft": 9677.0,
+     "xy": [
+      7772974,
+      924930
+     ]
+    },
+    {
+     "name": "Mt. Adams",
+     "ft": 12276,
+     "xy": [
+      7951183,
+      926054
+     ]
+    },
+    {
+     "name": "Mt. Jefferson",
+     "ft": 10497,
+     "xy": [
+      7860337,
+      370133
+     ]
+    },
+    {
+     "name": "Mt. Rainier",
+     "ft": 14411,
+     "xy": [
+      7886667,
+      1164039
+     ]
+    }
+   ],
+   "note": "cell centres; bend for the earth's curve in the engine"
+  },
+  "ground_maps": {
+   "kind": "images",
+   "extent": [
+    7629784.698892927,
+    686071.2661618835,
+    7640065.698892927,
+    698779.2661618835
+   ],
+   "maps": {
+    "osm": {
+     "file": "map-osm-cd68e611.jpg",
+     "credit": "© OpenStreetMap contributors"
+    },
+    "aerial_2025": {
+     "file": "map-aerial_2025-272a69d9.jpg",
+     "credit": "Aerial photos summer 2025, City of Portland (Portland Maps)"
+    },
+    "sanborn_1905": {
+     "file": "map-sanborn_1905-2ed4a219.jpg",
+     "credit": "Sanborn Map Co., Portland, June 1905 (Library of Congress), georeferenced for this project"
+    }
+   },
+   "note": "north-up images over the extent (EPSG:2913); drape on the terrain"
+  },
+  "hills_1906": {
+   "kind": "grid",
+   "dtype": "int16",
+   "scale": 0.1,
+   "nodata": -32768,
+   "x0": 7631255.0,
+   "y1": 689514.0,
+   "cell": 12.0,
+   "w": 466,
+   "h": 290,
+   "file": "hills-1906-94b4db0a.txt",
+   "date": "1906",
+   "credit": "City of Portland Archives M/1698 (Nov 1906) and M/1697 (Westover Terraces, 1917 tracing of c1906-10 surveys); Scotch Nubbin from the USGS 1896 Portland quadrangle; traced for this project",
+   "note": "NAVD88 = sheet value - 3.4 + 2.1"
   }
  },
  "credits": [
