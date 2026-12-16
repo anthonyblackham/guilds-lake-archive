@@ -2244,7 +2244,7 @@
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-f14156d9.txt",
+     "file": "terrain-7-10-a1169585.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,7 +2885,7 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-df93a36f.txt",
+    "file": "terrain-c1902_05-overview-9f402b70.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
@@ -4427,7 +4427,7 @@
    "relative_to": "origin",
    "vertices": 44661,
    "triangles": 14887,
-   "file": "fair-lod1-ef6450f7.txt",
+   "file": "fair-lod1-7d03e14d.txt",
    "pos_bytes": 535932,
    "buildings": [
     [
@@ -5272,6 +5272,18 @@
      ],
      "rot_ccw_deg": 180.28,
      "source": "camera-matched model from the Sanborn and photos (washington-model/README.md)"
+    },
+    {
+     "id": "f103",
+     "name": "Coos County Building",
+     "file": "detail-f103-90dc0905.txt",
+     "at": [
+      267.2,
+      -2192.7,
+      109.1
+     ],
+     "rot_ccw_deg": 178.5,
+     "source": "camera-matched model from the Sanborn and photos; on a level pad with gravel walks from its side stairs (coos-model/README.md)"
     },
     {
      "id": "sunken-gardens",
