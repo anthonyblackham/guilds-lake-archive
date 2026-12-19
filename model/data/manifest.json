@@ -5334,6 +5334,18 @@
      "source": "camera-matched model from the Sanborn and photos (both from the north-east); west side and stage end assumed (auditorium-model/README.md)"
     },
     {
+     "id": "f120",
+     "name": "Massachusetts Building",
+     "file": "detail-f120-79ea46eb.txt",
+     "at": [
+      -2.18,
+      -2163.72,
+      113.1
+     ],
+     "rot_ccw_deg": 31.9,
+     "source": "camera-matched model from the Sanborn and photos of the front; terrace built up, sides and back assumed (massachusetts-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
