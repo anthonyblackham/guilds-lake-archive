@@ -5375,6 +5375,30 @@
      ]
     },
     {
+     "id": "f221",
+     "name": "Roast Beef Sandwiches (the Trail)",
+     "file": "detail-f221-dd04044b.txt",
+     "at": [
+      -999.5,
+      -970.0,
+      18.9
+     ],
+     "rot_ccw_deg": -79.46,
+     "source": "camera-matched model from the Sanborn and photos of the front; sides, back and inside depths assumed (roast-beef-model/README.md)"
+    },
+    {
+     "id": "f48",
+     "name": "Roast Beef Sandwiches (by the Missouri Building)",
+     "file": "detail-f48-b73f5825.txt",
+     "at": [
+      900.45,
+      -1562.95,
+      84.1
+     ],
+     "rot_ccw_deg": 33.2,
+     "source": "model of the Trail stand copied onto the Sanborn footprint; its roof rail shows in a photo of the Missouri Building (roast-beef-model/f48/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
