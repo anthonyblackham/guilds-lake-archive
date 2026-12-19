@@ -5399,6 +5399,18 @@
      "source": "model with the Trail stand's deck and sign with verandas, columns, rail and awnings from a corner of it in MCL JWpic-000114 (roast-beef-model/f48/README.md)"
     },
     {
+     "id": "f46",
+     "name": "Colorado Building",
+     "file": "detail-f46-22cd4895.txt",
+     "at": [
+      984.9,
+      -1501.5,
+      82.7
+     ],
+     "rot_ccw_deg": 88.52,
+     "source": "camera-matched model from the Sanborn and a photo of the front; north, south and back faces assumed (colorado-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
