@@ -5358,6 +5358,23 @@
      "source": "camera-matched model from the Sanborn and photos of the front; pad built up, sides and back assumed; likely survives at 1209 NW 26th Ave (masonic-model/README.md)"
     },
     {
+     "id": "f146",
+     "name": "Fine Arts Building",
+     "file": "detail-f146-39e0e165.txt",
+     "at": [
+      -267.2,
+      -2280.4,
+      120.2
+     ],
+     "rot_ccw_deg": -0.2,
+     "source": "camera-matched model from the Sanborn, a photo of the entrance front and the LoC bird's-eye view; on a slope, east side assumed (fine-arts-model/README.md)",
+     "also": [
+      "f381",
+      "f148",
+      "f372"
+     ]
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
