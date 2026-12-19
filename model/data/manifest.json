@@ -5322,6 +5322,18 @@
      "source": "camera-matched model from the Sanborn and photos (from the north and the west); annex heights guessed (missouri-model/README.md)"
     },
     {
+     "id": "f39",
+     "name": "Auditorium (Festival Hall)",
+     "file": "detail-f39-321dd3c7.txt",
+     "at": [
+      1060.31,
+      -1399.92,
+      79.0
+     ],
+     "rot_ccw_deg": -3.0,
+     "source": "camera-matched model from the Sanborn and photos (both from the north-east); west side and stage end assumed (auditorium-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
