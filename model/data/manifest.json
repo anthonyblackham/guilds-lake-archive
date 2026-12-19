@@ -5286,6 +5286,18 @@
      "source": "camera-matched model from the Sanborn and photos; on a level pad with gravel walks from its side stairs (coos-model/README.md)"
     },
     {
+     "id": "f328",
+     "name": "American Inn",
+     "file": "detail-f328-eb66f2d6.txt",
+     "at": [
+      -2153.124,
+      -922.741,
+      23.1
+     ],
+     "rot_ccw_deg": 11.5,
+     "source": "camera-matched model from the user's trace of the Sanborn and photos (two of the lake front, one from the hillside) (american-inn-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
