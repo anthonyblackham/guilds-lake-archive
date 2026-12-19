@@ -36,6 +36,7 @@ header p { margin: 0; color: var(--chalk-dim); font-size: .82rem; }
   cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 .pin.has { background: var(--pin); color: #fff; }
 .pin.sel { outline: 3px solid var(--chalk); outline-offset: 2px; z-index: 3; }
+#sheet.nopins .pin:not(.sel) { display: none; }
 .pin.ing { box-shadow: 0 0 0 3px var(--tag); }
 .pin:focus-visible { outline: 3px solid var(--tag); }
 .zoom { position: absolute; z-index: 4; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 6px; }
@@ -123,6 +124,7 @@ figcaption b { color: var(--chalk); font-weight: 600; font-variant-numeric: tabu
       <div id="sheet"><img id="plan" alt="Official Ground Plan of the Lewis and Clark Centennial Exposition, 1905 (Union Printing Co.)"><svg id="cones" aria-hidden="true"></svg></div>
     </div>
     <div class="zoom">
+      <button type="button" id="pins" aria-pressed="true" title="Show or hide the building marks">Place marks</button>
       <button type="button" id="cam" aria-pressed="false" title="Show where photographs were taken">Camera spots</button>
       <button type="button" id="zin" aria-label="Zoom in">+</button>
       <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
@@ -236,6 +238,7 @@ function drawCones() {
   }
 }
 $("#cam").onclick = () => { showCones = !showCones; $("#cam").setAttribute("aria-pressed", showCones); drawCones(); };
+$("#pins").onclick = () => { const on = sheet.classList.toggle("nopins"); $("#pins").setAttribute("aria-pressed", !on); };
 
 /* ---- routing: #b-<key> a building, #g-<key> a gallery, else the index ---- */
 function route() {
