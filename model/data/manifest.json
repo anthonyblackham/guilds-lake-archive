@@ -5298,6 +5298,18 @@
      "source": "camera-matched model from the user's trace of the Sanborn and photos (two of the lake front, one from the hillside) (american-inn-model/README.md)"
     },
     {
+     "id": "f56",
+     "name": "National Cash Register",
+     "file": "detail-f56-d00d4208.txt",
+     "at": [
+      746.0,
+      -1666.9,
+      85.1
+     ],
+     "rot_ccw_deg": 31.8,
+     "source": "camera-matched model from the Sanborn and photos (from the north-east and the west); dome checked against today's lidar (ncr-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
