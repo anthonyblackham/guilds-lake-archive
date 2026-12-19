@@ -5346,6 +5346,18 @@
      "source": "camera-matched model from the Sanborn and photos of the front; terrace built up, sides and back assumed (massachusetts-model/README.md)"
     },
     {
+     "id": "f129",
+     "name": "Masonic Building",
+     "file": "detail-f129-b6c41463.txt",
+     "at": [
+      -85.64,
+      -2194.84,
+      116.8
+     ],
+     "rot_ccw_deg": 31.9,
+     "source": "camera-matched model from the Sanborn and photos of the front; pad built up, sides and back assumed; likely survives at 1209 NW 26th Ave (masonic-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
