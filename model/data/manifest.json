@@ -5310,6 +5310,18 @@
      "source": "camera-matched model from the Sanborn and photos (from the north-east and the west); dome checked against today's lidar (ncr-model/README.md)"
     },
     {
+     "id": "f365",
+     "name": "Missouri Building",
+     "file": "detail-f365-f0599794.txt",
+     "at": [
+      788.52,
+      -1612.89,
+      83.8
+     ],
+     "rot_ccw_deg": 33.2,
+     "source": "camera-matched model from the Sanborn and photos (from the north and the west); annex heights guessed (missouri-model/README.md)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
