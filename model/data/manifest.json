@@ -5389,14 +5389,14 @@
     {
      "id": "f48",
      "name": "Roast Beef Sandwiches (by the Missouri Building)",
-     "file": "detail-f48-b73f5825.txt",
+     "file": "detail-f48-bdeb2c2c.txt",
      "at": [
       900.45,
       -1562.95,
       84.1
      ],
      "rot_ccw_deg": 33.2,
-     "source": "model of the Trail stand copied onto the Sanborn footprint; its roof rail shows in a photo of the Missouri Building (roast-beef-model/f48/README.md)"
+     "source": "model with the Trail stand's deck and sign with verandas, columns, rail and awnings from a corner of it in MCL JWpic-000114 (roast-beef-model/f48/README.md)"
     },
     {
      "id": "sunken-gardens",
