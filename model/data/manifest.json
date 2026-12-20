@@ -5460,6 +5460,22 @@
      ],
      "rot_ccw_deg": 0.0,
      "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground (walks-model/README.md)"
+    },
+    {
+     "id": "f66",
+     "name": "Ambulance, Armory and Police Station",
+     "file": "detail-f66-b8b1afbf.txt",
+     "at": [
+      660.15,
+      -1842.68,
+      87.1
+     ],
+     "rot_ccw_deg": 90.07,
+     "source": "camera-matched model from one building with three uses, the Sanborn and a photo of the west front; east side and north end assumed (police-row-model/README.md)",
+     "also": [
+      "f64",
+      "f366"
+     ]
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
