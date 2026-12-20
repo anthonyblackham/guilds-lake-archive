@@ -5411,6 +5411,18 @@
      "source": "camera-matched model from the Sanborn and a photo of the front; north, south and back faces assumed (colorado-model/README.md)"
     },
     {
+     "id": "f28",
+     "name": "U.S. Geological Concentrating Pavilion (placeholder)",
+     "file": "detail-f28-8fad9514.txt",
+     "at": [
+      1169.873,
+      -1072.647,
+      70.8
+     ],
+     "rot_ccw_deg": 7.48,
+     "source": "PLACEHOLDER from the Sanborn alone until a photograph is found: open sides and ore bins; roof, heights and machinery assumed (geological-model/build_geological.py)"
+    },
+    {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
      "file": "detail-sunken-gardens-0b243048.txt",
