@@ -2169,7 +2169,7 @@
      "h": 129
     },
     "7_9": {
-     "file": "terrain-7-9-07e153c5.txt",
+     "file": "terrain-7-9-69713f9f.txt",
      "w": 129,
      "h": 129
     },
@@ -2244,7 +2244,7 @@
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-fa1ae9b4.txt",
+     "file": "terrain-7-10-2770247e.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,7 +2885,7 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-f94695b3.txt",
+    "file": "terrain-c1902_05-overview-260addae.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
@@ -2897,7 +2897,7 @@
       "file": "dip-5-7-5ad9eba2.txt"
      },
      "6_7": {
-      "file": "dip-6-7-b903075d.txt"
+      "file": "dip-6-7-461ee90d.txt"
      },
      "7_7": {
       "file": "dip-7-7-d3eb6533.txt"
@@ -2906,41 +2906,41 @@
       "file": "dip-5-8-1f3e59eb.txt"
      },
      "6_8": {
-      "file": "dip-6-8-3228f2c7.txt"
+      "file": "dip-6-8-d53aac59.txt"
      },
      "7_8": {
       "file": "dip-7-8-fb48f445.txt"
      },
      "5_9": {
-      "file": "dip-5-9-2d6c00ef.txt"
+      "file": "dip-5-9-b62e11a7.txt"
      },
      "6_9": {
-      "file": "dip-6-9-a3c664d7.txt"
+      "file": "dip-6-9-51e74a94.txt"
      },
      "7_9": {
-      "file": "dip-7-9-45994594.txt"
+      "file": "dip-7-9-60f41e0b.txt"
      },
      "5_10": {
-      "file": "dip-5-10-dbe940f5.txt"
+      "file": "dip-5-10-9baeed07.txt"
      },
      "6_10": {
-      "file": "dip-6-10-02196794.txt"
+      "file": "dip-6-10-0b1db60d.txt"
      },
      "7_10": {
-      "file": "dip-7-10-b8938ad9.txt"
+      "file": "dip-7-10-9f35fb1b.txt"
      },
      "8_10": {
-      "file": "dip-8-10-d15bbac9.txt"
+      "file": "dip-8-10-18316a1e.txt"
      },
      "6_11": {
-      "file": "dip-6-11-9cc6c910.txt"
+      "file": "dip-6-11-1f1cfe2d.txt"
      },
      "7_11": {
-      "file": "dip-7-11-851bec65.txt"
+      "file": "dip-7-11-4c677f54.txt"
      }
     },
     "overview": {
-     "file": "dip-overview-8b3b8c72.txt"
+     "file": "dip-overview-2b2b951c.txt"
     },
     "note": "int16 like the tiles: how far each vertex is drawn below its height, so the coarse ground cannot show through the fair's grass and paths; the heights themselves are unchanged"
    }
@@ -4481,7 +4481,7 @@
    "relative_to": "origin",
    "vertices": 44661,
    "triangles": 14342,
-   "file": "fair-lod1-bde8b75b.txt",
+   "file": "fair-lod1-3233cf82.txt",
    "pos_bytes": 535932,
    "buildings": [
     [
@@ -5477,45 +5477,6 @@
      "source": "PLACEHOLDER from the Sanborn alone until a photograph is found: open sides and ore bins; roof, heights and machinery assumed (geological-model/build_geological.py)"
     },
     {
-     "id": "sunken-gardens",
-     "name": "Sunken Gardens",
-     "file": "detail-sunken-gardens-0b243048.txt",
-     "at": [
-      259.06,
-      -1593.45,
-      87.6
-     ],
-     "rot_ccw_deg": 33.72,
-     "source": "camera-matched model from the user's trace and photos; the 1905 ground is graded and cut for it (sunken-gardens-model/README.md)"
-    },
-    {
-     "id": "lakefront",
-     "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
-     "file": "detail-lakefront-d32e5b1e.txt",
-     "at": [
-      -195.984,
-      -911.656,
-      23.1
-     ],
-     "rot_ccw_deg": 33.72,
-     "source": "camera-matched model from the user's trace of the Esplanade, the Sanborn's levels, the ground plan and photos; the hillside is graded to the stair and its walks (lakefront-model/README.md)",
-     "also": [
-      "f140"
-     ]
-    },
-    {
-     "id": "walkways",
-     "name": "Walkways",
-     "file": "detail-walkways-e878e60f.txt",
-     "at": [
-      -490.69,
-      -1604.81,
-      2.1
-     ],
-     "rot_ccw_deg": 0.0,
-     "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground, with the grass and paths of the whole fenced grounds from the ground plan (walks-model/README.md)"
-    },
-    {
      "id": "f66",
      "name": "Ambulance, Armory and Police Station",
      "file": "detail-f66-b8b1afbf.txt",
@@ -5532,18 +5493,6 @@
      ]
     },
     {
-     "id": "fence",
-     "name": "Boundary fence",
-     "file": "detail-fence-f33cbc47.txt",
-     "at": [
-      -561.74,
-      -614.69,
-      2.1
-     ],
-     "rot_ccw_deg": 0.0,
-     "source": "the perimeter typed from the Sanborn and photos: 10 ft board fence on the town side and through the lake on the east, wire round the north and west; heights assumed (fence-model/README.md)"
-    },
-    {
      "id": "f109",
      "name": "Hungarian Restaurant (Csárda)",
      "file": "detail-f109-a544b19a.txt",
@@ -5554,6 +5503,141 @@
      ],
      "rot_ccw_deg": -137.298,
      "source": "camera-matched model from the Sanborn and two photos solved together (OHS bb000403, MCL JWpic-000103); colours, the hall's lake side and the tables assumed (hungarian-model/README.md)"
+    },
+    {
+     "id": "f91",
+     "name": "Utah Building",
+     "file": "detail-f91-99ea349d.txt",
+     "at": [
+      330.699,
+      -662.65,
+      52.1
+     ],
+     "rot_ccw_deg": 112.92,
+     "source": "camera-matched model from the Sanborn and three photos solved together; north side, back, rear rooms and Concentrating Mill assumed (utah-model/README.md)"
+    },
+    {
+     "id": "f105",
+     "name": "Utah Literature booth",
+     "file": "detail-f105-438523f0.txt",
+     "at": [
+      220.614,
+      -584.122,
+      23.1
+     ],
+     "rot_ccw_deg": 136.02,
+     "source": "camera-matched model from the Sanborn and a photo (UO PH037 00671); lake side and mast top assumed (utah-booth-model/README.md)"
+    },
+    {
+     "id": "f92",
+     "name": "Idaho Building",
+     "file": "detail-f92-94b94eea.txt",
+     "at": [
+      393.31,
+      -800.75,
+      58.8
+     ],
+     "rot_ccw_deg": 113.81,
+     "source": "camera-matched model from the Sanborn and three photos solved together; north end, back and rear room assumed (idaho-model/README.md)"
+    },
+    {
+     "id": "f93",
+     "name": "Lincoln Homestead (Illinois) and Maine Building",
+     "file": "detail-f93-4ce8ff4c.txt",
+     "at": [
+      446.05,
+      -880.33,
+      71.9
+     ],
+     "rot_ccw_deg": 98.09,
+     "source": "camera-matched model from the Sanborn and five photos solved together; Maine, which the Sanborn leaves out, is placed from the photos; both backs, Maine's south side and the colours assumed (homestead-model/README.md)"
+    },
+    {
+     "id": "f94",
+     "name": "Illinois Rest Pavilion",
+     "file": "detail-f94-eb5d7024.txt",
+     "at": [
+      446.05,
+      -880.33,
+      71.9
+     ],
+     "rot_ccw_deg": 98.09,
+     "source": "camera-matched model from the Sanborn and four photos solved together; back, the room's outer walls and the colours assumed (illinois-pavilion-model/README.md)"
+    },
+    {
+     "id": "f98",
+     "name": "New York Building",
+     "file": "detail-f98-6713d439.txt",
+     "at": [
+      359.06,
+      -1014.46,
+      76.6
+     ],
+     "rot_ccw_deg": 122.01,
+     "source": "camera-matched model from the Sanborn and photos solved together; the wing's south and east sides and part of the back assumed (newyork-model/README.md)"
+    },
+    {
+     "id": "f80",
+     "name": "Y.W.C.A. Building",
+     "file": "detail-f80-319e0e99.txt",
+     "at": [
+      492.5,
+      -1114.4,
+      85.1
+     ],
+     "rot_ccw_deg": 98.2,
+     "source": "camera-matched model from the Sanborn and three photos solved together; back, north end, kitchen, yard and the colours assumed (ywca-model/README.md)"
+    },
+    {
+     "id": "sunken-gardens",
+     "name": "Sunken Gardens",
+     "file": "detail-sunken-gardens-0b243048.txt",
+     "at": [
+      259.06,
+      -1593.45,
+      87.6
+     ],
+     "rot_ccw_deg": 33.72,
+     "source": "camera-matched model from the user's trace and photos; the 1905 ground is graded and cut for it (sunken-gardens-model/README.md)"
+    },
+    {
+     "id": "lakefront",
+     "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
+     "file": "detail-lakefront-c30f3942.txt",
+     "at": [
+      -195.984,
+      -911.656,
+      23.1
+     ],
+     "rot_ccw_deg": 33.72,
+     "source": "camera-matched model from the user's trace of the Esplanade, the Sanborn's levels, the ground plan and photos; the hillside is graded to the stair and its walks (lakefront-model/README.md)",
+     "also": [
+      "f140"
+     ]
+    },
+    {
+     "id": "walkways",
+     "name": "Walkways",
+     "file": "detail-walkways-f7bc5929.txt",
+     "at": [
+      -456.56,
+      -1558.99,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground, with the grass and paths of the whole fenced grounds from the ground plan (walks-model/README.md)"
+    },
+    {
+     "id": "fence",
+     "name": "Boundary fence",
+     "file": "detail-fence-f33cbc47.txt",
+     "at": [
+      -561.74,
+      -614.69,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "the perimeter typed from the Sanborn and photos: 10 ft board fence on the town side and through the lake on the east, wire round the north and west; heights assumed (fence-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
