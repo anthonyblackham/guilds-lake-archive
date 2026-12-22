@@ -121,6 +121,11 @@ export class Flight {
     for (const x of [-16, -6, 6, 16]) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 8, 4), frameMat); s.position.set(x, -11, 0); ship.add(s); }
     this.prop = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7, 0.8), frameMat); this.prop.position.set(22, -15, 0); ship.add(this.prop);
     this.ship = ship; this.group.add(ship);
+    // the City of Portland modelled from photos takes the plain ship's place once loaded (its origin is the car's keel)
+    this.e.craft("city_of_portland").then(c => {
+      if (!c) return;
+      ship.clear(); c.group.position.set(-1.5, -15.8, 0); ship.add(c.group); this.prop = c.screw || this.prop;
+    }).catch(err => console.warn("airship model", err));
     this.setTime(0, true);
   }
 
@@ -190,12 +195,14 @@ export class Flight {
 // p 18): 16,000 cu ft of gas (a sphere about 31 ft across) in a net, a basket for two, held by a wire cable let out
 // and wound in by a gasoline engine, "nearly 1600 feet" up. Launched from a plank platform on the open shore by the
 // airship house (UO PH037 b216 00473). Here it goes up and comes down on a loop, like the airship.
-export const BALLOON_XY = [7634960, 690330];          // EPSG:2913: beside the Air-Ships House, on the shore field
+export const BALLOON_XY = [7634932.65, 690237.46];    // EPSG:2913: solved from two photos (LoC 2002722167, MCL JWpic-000168)
 export class Balloon {
   constructor(engine, parent) {
     this.e = engine; this.group = new THREE.Group(); parent.add(this.group);
     const [X, Y] = BALLOON_XY;
     this.x = X - engine.ox; this.z = -(Y - engine.oy); this.g = engine.ground.h(X, Y);
+    const at = engine.man.layers.fair_craft?.balloon_at;   // the platform's top, where the concourse model has its platform
+    if (at) this.g = at[2] - 2;
     const R = 15.6;
     const ride = new THREE.Group();                     // origin at the basket floor
     const env = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 20), new THREE.MeshLambertMaterial({ color: 0xf3e9cf, emissive: 0x2a2418 }));
@@ -215,7 +222,9 @@ export class Balloon {
     basket.position.y = 1.75; ride.add(basket);
     this.ride = ride; this.group.add(ride);
     const deck = new THREE.Mesh(new THREE.BoxGeometry(30, 2, 30), new THREE.MeshLambertMaterial({ color: 0xa08460 }));
-    deck.position.set(this.x, this.g + 1, this.z); this.group.add(deck);
+    deck.position.set(this.x, this.g + 1, this.z); if (!at) this.group.add(deck);
+    engine.craft("captive_balloon").then(c => { if (c) { ride.clear(); c.group.position.y = 1.6; ride.add(c.group); } })
+      .catch(err => console.warn("balloon model", err));
     this.cableGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
     this.group.add(new THREE.Line(this.cableGeo, new THREE.LineBasicMaterial({ color: 0x2a241c })));
     this.place(0);
@@ -241,5 +250,31 @@ export class Balloon {
     this.place(now / 1000);
     // about 40 ft tall: drawn larger from far off (as the airship is), so it can be seen from the overview
     this.ride.scale.setScalar(orbit ? Math.max(1, cam.position.distanceTo(this.ride.position) / 2200) : 1);
+  }
+}
+
+// George Tomlinson's Gelatine, the fair's other airship, on a round over the grounds. The circuit is made up: the fair's
+// airships flew over the grounds, but no round is recorded. It passes low by the concourse exactly where the stereograph
+// "Baldwin's latest airship returning from a flight" (LoC 2002722167) caught her, on the same heading.
+// Feet from the engine's origin: east, north, and the car's height (NAVD88).
+export const GELATINE_ROUND = [
+  [-1599, -1135, 76], [-1480, -620, 115], [-1750, 150, 200], [-2050, 1200, 290], [-1500, 2150, 330], [-700, 1550, 320],
+  [-250, 450, 290], [500, -250, 300], [1300, -900, 340], [950, -1800, 380], [0, -2300, 390], [-950, -2150, 350], [-1700, -1720, 200]];
+export class Gelatine {
+  static ROUND = 180;   // seconds
+  constructor(engine, parent) {
+    this.ship = new THREE.Group(); this.ship.visible = false; parent.add(this.ship);
+    this.curve = new THREE.CatmullRomCurve3(GELATINE_ROUND.map(([x, y, z]) => new THREE.Vector3(x, z, -y)), true, "centripetal");
+    this.curve.arcLengthDivisions = 800; this.ship.rotation.order = "YZX"; this.t = 0;
+    engine.craft("gelatine").then(c => { if (c) { this.ship.add(c.group); this.screw = c.screw; this.ship.visible = true; } })
+      .catch(err => console.warn("Gelatine model", err));
+  }
+  update(now, dt, cam, orbit) {
+    if (!this.ship.visible) return;
+    const u = (now / 1000 / Gelatine.ROUND) % 1, p = this.curve.getPointAt(u), d = this.curve.getTangentAt(u);
+    this.ship.position.copy(p);
+    this.ship.rotation.set(0, Math.atan2(-d.z, d.x), Math.asin(d.y));
+    if (this.screw) this.screw.rotation.x += dt * 40;
+    this.ship.scale.setScalar(orbit ? Math.max(1, cam.position.distanceTo(p) / 2200) : 1);   // larger from far off, as the others
   }
 }

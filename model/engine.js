@@ -10,7 +10,7 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { clockToS } from "./flight.js?v=2026-11-28q";
+import { clockToS } from "./flight.js?v=2026-12-22c";
 
 const COLOUR = { frame: [222, 205, 168], brick: [168, 92, 70], stone: [160, 160, 152], green: [150, 165, 130], iron: [140, 145, 150] };
 const FAIR = [240, 236, 224], CITY_OF_FAIR_MAP = [205, 196, 178], ROOF = [120, 104, 92], HIGHLIGHT = [214, 96, 48];
@@ -152,6 +152,23 @@ export class Engine {
       this.detail.push({ id: d.id, name: d.name, meshes, also: d.also || [] });
     }
     this.detailIds = new Set(this.detail.flatMap(d => [d.id, ...d.also]));   // also: other blocks one model stands for
+  }
+
+  // Baldwin's airships and captive balloon (manifest fair_craft), in ft about their own origins; flight.js moves them.
+  // Returns { group, screw }: the airship's screw turns on its own shaft. null where the data has none.
+  async craft(id) {
+    const d = this.man.layers.fair_craft?.models.find(m => m.id === id);
+    if (!d) return null;
+    const root = (await new GLTFLoader().parseAsync(await inflateText(this.base + d.file), "")).scene;
+    const group = new THREE.Group(); let screw = null;
+    root.scale.setScalar(1 / 0.3048); group.add(root); root.updateMatrixWorld(true);
+    root.traverse(o => { if (o.isMesh && o.material.name === "screw") screw = o; });
+    if (screw) {
+      screw.geometry.computeBoundingBox();
+      const c = screw.geometry.boundingBox.getCenter(new THREE.Vector3());
+      screw.geometry.translate(-c.x, -c.y, -c.z); screw.position.add(c);
+    }
+    return { group, screw };
   }
 
   // ---------- coordinates

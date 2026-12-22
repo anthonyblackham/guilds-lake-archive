@@ -2089,7 +2089,7 @@
      "h": 129
     },
     "6_8": {
-     "file": "terrain-6-8-ab7c3d5e.txt",
+     "file": "terrain-6-8-32adeeaf.txt",
      "w": 129,
      "h": 129
     },
@@ -2164,7 +2164,7 @@
      "h": 129
     },
     "6_9": {
-     "file": "terrain-6-9-62fee58b.txt",
+     "file": "terrain-6-9-4eb7db31.txt",
      "w": 129,
      "h": 129
     },
@@ -2239,12 +2239,12 @@
      "h": 129
     },
     "6_10": {
-     "file": "terrain-6-10-ccf23a07.txt",
+     "file": "terrain-6-10-a95bc897.txt",
      "w": 129,
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-2770247e.txt",
+     "file": "terrain-7-10-302f5fd8.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,7 +2885,7 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-260addae.txt",
+    "file": "terrain-c1902_05-overview-2f083cb1.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
@@ -2906,7 +2906,7 @@
       "file": "dip-5-8-1f3e59eb.txt"
      },
      "6_8": {
-      "file": "dip-6-8-d53aac59.txt"
+      "file": "dip-6-8-5e1363d1.txt"
      },
      "7_8": {
       "file": "dip-7-8-fb48f445.txt"
@@ -2915,7 +2915,7 @@
       "file": "dip-5-9-b62e11a7.txt"
      },
      "6_9": {
-      "file": "dip-6-9-51e74a94.txt"
+      "file": "dip-6-9-76df61ad.txt"
      },
      "7_9": {
       "file": "dip-7-9-60f41e0b.txt"
@@ -2924,10 +2924,10 @@
       "file": "dip-5-10-9baeed07.txt"
      },
      "6_10": {
-      "file": "dip-6-10-0b1db60d.txt"
+      "file": "dip-6-10-17b2c7d6.txt"
      },
      "7_10": {
-      "file": "dip-7-10-9f35fb1b.txt"
+      "file": "dip-7-10-05b20888.txt"
      },
      "8_10": {
       "file": "dip-8-10-18316a1e.txt"
@@ -2940,7 +2940,7 @@
      }
     },
     "overview": {
-     "file": "dip-overview-2b2b951c.txt"
+     "file": "dip-overview-0a51af62.txt"
     },
     "note": "int16 like the tiles: how far each vertex is drawn below its height, so the coarse ground cannot show through the fair's grass and paths; the heights themselves are unchanged"
    }
@@ -4479,10 +4479,10 @@
   "fair_lod1": {
    "kind": "mesh",
    "relative_to": "origin",
-   "vertices": 44661,
-   "triangles": 14342,
-   "file": "fair-lod1-3233cf82.txt",
-   "pos_bytes": 535932,
+   "vertices": 44571,
+   "triangles": 7772,
+   "file": "fair-lod1-45bf6423.txt",
+   "pos_bytes": 534852,
    "buildings": [
     [
      "f21",
@@ -5189,11 +5189,11 @@
     {
      "id": "f95",
      "name": "Agricultural & Horticultural Building",
-     "file": "detail-f95-4e13cee5.txt",
+     "file": "detail-f95-7b533142.txt",
      "at": [
       454.969,
       -1465.293,
-      85.0
+      87.6
      ],
      "rot_ccw_deg": 123.87,
      "source": "camera-matched model from the Sanborn, photos and a coloured view (agricultural-model/README.md)"
@@ -5430,15 +5430,67 @@
     },
     {
      "id": "f221",
-     "name": "Roast Beef Sandwiches (the Trail)",
-     "file": "detail-f221-dd04044b.txt",
+     "name": "The Trail",
+     "file": "detail-f221-f6826de7.txt",
      "at": [
       -999.5,
       -970.0,
-      18.9
+      2.1
      ],
-     "rot_ccw_deg": -79.46,
-     "source": "camera-matched model from the Sanborn and photos of the front; sides, back and inside depths assumed (roast-beef-model/README.md)"
+     "rot_ccw_deg": -78.73,
+     "source": "camera-matched model from the Sanborn's shared walls and 32 photos matched to them, the whole Trail on its pier; far fronts, backs and some roofs assumed, colours mostly assumed (trail-model/README.md)",
+     "also": [
+      "f157",
+      "f158",
+      "f160",
+      "f162",
+      "f163",
+      "f170",
+      "f171",
+      "f174",
+      "f175",
+      "f176",
+      "f183",
+      "f184",
+      "f185",
+      "f187",
+      "f188",
+      "f193",
+      "f194",
+      "f203",
+      "f205",
+      "f208",
+      "f219",
+      "f222",
+      "f225",
+      "f228",
+      "f240",
+      "f242",
+      "f248",
+      "f266",
+      "f270",
+      "f277",
+      "f373",
+      "f374",
+      "f376",
+      "f377"
+     ]
+    },
+    {
+     "id": "f317",
+     "name": "Aeronautic Concourse",
+     "file": "detail-f317-2d61e275.txt",
+     "at": [
+      -1450.5,
+      -1241.8,
+      2.1
+     ],
+     "rot_ccw_deg": 6.9,
+     "source": "camera-matched model from the Sanborn and three photos solved together (LoC stereo 2002722167, MCL JWpic-000168, UO PH037 00472); the shed's back, the hoist engine and the colours assumed (airship-model/README.md)",
+     "also": [
+      "f318",
+      "f325"
+     ]
     },
     {
      "id": "f48",
@@ -5603,7 +5655,7 @@
     {
      "id": "lakefront",
      "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
-     "file": "detail-lakefront-c30f3942.txt",
+     "file": "detail-lakefront-fe5782df.txt",
      "at": [
       -195.984,
       -911.656,
@@ -5618,7 +5670,7 @@
     {
      "id": "walkways",
      "name": "Walkways",
-     "file": "detail-walkways-f7bc5929.txt",
+     "file": "detail-walkways-b3a618db.txt",
      "at": [
       -456.56,
       -1558.99,
@@ -5628,9 +5680,98 @@
      "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground, with the grass and paths of the whole fenced grounds from the ground plan (walks-model/README.md)"
     },
     {
+     "id": "f360",
+     "name": "Government peninsula: Life Saving Station, Piehl's restaurant and the totem poles",
+     "file": "detail-f360-3e0540c5.txt",
+     "at": [
+      -1496.0,
+      796.0,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from the Sanborn's inset and matched photos; the walks are a draft from two photos; tree crowns, interiors and colours assumed (peninsula-model/README.md)",
+     "also": [
+      "f351",
+      "f355",
+      "f358",
+      "f362",
+      "f363",
+      "f364"
+     ]
+    },
+    {
+     "id": "f375",
+     "name": "Homer Davenport's Farm and the Holland Bakery",
+     "file": "detail-f375-0f4175fe.txt",
+     "at": [
+      -1029.24,
+      -1434.77,
+      28.1
+     ],
+     "rot_ccw_deg": -78.73,
+     "source": "camera-matched model from the Sanborn and matched photos; bird-house interiors, the backs and the bakery's front door assumed (davenport-model/README.md)",
+     "also": [
+      "f234"
+     ]
+    },
+    {
+     "id": "f191",
+     "name": "Emergency Hospital",
+     "file": "detail-f191-fe8067ec.txt",
+     "at": [
+      -817.55,
+      -2049.34,
+      77.1
+     ],
+     "rot_ccw_deg": 3.66,
+     "source": "camera-matched model from the Sanborn and matched photos, with the rustic shelter; north and west sides and the colours assumed (hospital-model/README.md)",
+     "also": [
+      "f192"
+     ]
+    },
+    {
+     "id": "f299",
+     "name": "Robert Burns' Cottage and the ginseng lattice",
+     "file": "detail-f299-9843aa86.txt",
+     "at": [
+      -1048.46,
+      -1748.09,
+      36.9
+     ],
+     "rot_ccw_deg": 196.86,
+     "source": "camera-matched model from the Sanborn's June 1905 site and matched photos (it was moved east of the Trail later in the fair); the lattice above its outline and the colours assumed (burns-model/README.md)",
+     "also": [
+      "f297"
+     ]
+    },
+    {
+     "id": "f78",
+     "name": "Dancing Pavilion",
+     "file": "detail-f78-4f83344e.txt",
+     "at": [
+      469.6,
+      -1037.1,
+      76.6
+     ],
+     "rot_ccw_deg": 97.67,
+     "source": "camera-matched model from the Sanborn and matched photos; parts no photo shows assumed (dancing-model/README.md)"
+    },
+    {
+     "id": "f79",
+     "name": "Majestic Ranges",
+     "file": "detail-f79-8d8dfcec.txt",
+     "at": [
+      580.7,
+      -1101.7,
+      86.1
+     ],
+     "rot_ccw_deg": 97.9,
+     "source": "camera-matched model from the Sanborn and matched photos; parts no photo shows assumed (majestic-model/README.md)"
+    },
+    {
      "id": "fence",
      "name": "Boundary fence",
-     "file": "detail-fence-f33cbc47.txt",
+     "file": "detail-fence-3a40b1ea.txt",
      "at": [
       -561.74,
       -614.69,
@@ -5642,9 +5783,32 @@
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
   },
+  "fair_craft": {
+   "kind": "models",
+   "balloon_at": [
+    -1563.35,
+    -1266.54,
+    30.2
+   ],
+   "models": [
+    {
+     "id": "city_of_portland",
+     "file": "craft-city_of_portland-c14107a1.txt"
+    },
+    {
+     "id": "gelatine",
+     "file": "craft-gelatine-a3d9c5e8.txt"
+    },
+    {
+     "id": "captive_balloon",
+     "file": "craft-captive_balloon-519b5d22.txt"
+    }
+   ],
+   "source": "photos of the airships and the balloon with people for scale (airship-model/README.md)"
+  },
   "water": {
    "kind": "features",
-   "file": "water-76b9e49e.json"
+   "file": "water-80a9c222.json"
   },
   "water_lines": {
    "kind": "features",
@@ -5656,7 +5820,7 @@
   },
   "fair_ways": {
    "kind": "features",
-   "file": "fair-ways-eee06688.json"
+   "file": "fair-ways-6280e0be.json"
   },
   "grounds": {
    "kind": "features",
