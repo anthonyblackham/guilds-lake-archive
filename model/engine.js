@@ -175,19 +175,24 @@ export class Engine {
       const j = Math.floor(u), i = Math.floor(v), fu = u - j, fv = v - i, H = k => hts[k] * T.scale;
       return H(i * O.w + j) * (1 - fu) * (1 - fv) + H(i * O.w + j + 1) * fu * (1 - fv) + H((i + 1) * O.w + j) * (1 - fu) * fv + H((i + 1) * O.w + j + 1) * fu * fv;
     };
-    p.mesh = this.gridMesh(hts, O.w, O.h, p.x0, p.y1, O.cell, T.scale, true);
+    p.mesh = this.gridMesh(hts, O.w, O.h, p.x0, p.y1, O.cell, T.scale, true, await this.dipOf(T));
     this.terrainCache[name] = p;
     return p;
   }
 
-  gridMesh(hts, w, h, x0c, y1c, cell, scale, back) {
+  // dip: how far each vertex is drawn below its height (terrain layer's "dip"), so the ground stays under the fair's grass
+  async dipOf(T, key) {
+    const d = key ? T.dip?.tiles[key] : T.dip?.overview;
+    return d ? new Int16Array(await inflateText(this.base + d.file)) : null;
+  }
+  gridMesh(hts, w, h, x0c, y1c, cell, scale, back, dip = null) {
     const g = new THREE.PlaneGeometry((w - 1) * cell, (h - 1) * cell, w - 1, h - 1);
     g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
     const water = new THREE.Color(0x6f8d99), low = new THREE.Color(0xa7ad86), mid = new THREE.Color(0x8e9a6c), high = new THREE.Color(0x5f6f4c);
     for (let i = 0; i < pos.count; i++) {
       const r = Math.floor(i / w), q = i % w, y = hts[i] * scale;
-      pos.setXYZ(i, x0c + q * cell - this.ox, y, -(y1c - r * cell - this.oy));
+      pos.setXYZ(i, x0c + q * cell - this.ox, dip ? y - dip[i] * scale : y, -(y1c - r * cell - this.oy));
       if (y < 7) c.copy(water); else if (y < 250) c.copy(low).lerp(mid, (y - 7) / 243); else c.copy(mid).lerp(high, Math.min(1, (y - 250) / 700));
       col.set([c.r, c.g, c.b], i * 3);
     }
@@ -414,7 +419,7 @@ export class Engine {
     await Promise.all(want.map(async ([key, t, tx, ty]) => {
       if (p.fine[key]) return;
       const hts = new Int16Array(await inflateText(this.base + t.file));
-      p.fine[key] = this.gridMesh(hts, t.w, t.h, T.x0 + (tx * T.tile + 0.5) * T.cell, T.y1 - (ty * T.tile + 0.5) * T.cell, T.cell, T.scale, false);
+      p.fine[key] = this.gridMesh(hts, t.w, t.h, T.x0 + (tx * T.tile + 0.5) * T.cell, T.y1 - (ty * T.tile + 0.5) * T.cell, T.cell, T.scale, false, await this.dipOf(T, key));
     }));
     return want.map(([key]) => p.fine[key]);
   }

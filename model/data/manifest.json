@@ -2169,7 +2169,7 @@
      "h": 129
     },
     "7_9": {
-     "file": "terrain-7-9-a46f86d3.txt",
+     "file": "terrain-7-9-07e153c5.txt",
      "w": 129,
      "h": 129
     },
@@ -2244,7 +2244,7 @@
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-a1169585.txt",
+     "file": "terrain-7-10-fa1ae9b4.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,10 +2885,64 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-9f402b70.txt",
+    "file": "terrain-c1902_05-overview-f94695b3.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
+   },
+   "dip": {
+    "scale": 0.1,
+    "tiles": {
+     "5_7": {
+      "file": "dip-5-7-5ad9eba2.txt"
+     },
+     "6_7": {
+      "file": "dip-6-7-b903075d.txt"
+     },
+     "7_7": {
+      "file": "dip-7-7-d3eb6533.txt"
+     },
+     "5_8": {
+      "file": "dip-5-8-1f3e59eb.txt"
+     },
+     "6_8": {
+      "file": "dip-6-8-3228f2c7.txt"
+     },
+     "7_8": {
+      "file": "dip-7-8-fb48f445.txt"
+     },
+     "5_9": {
+      "file": "dip-5-9-2d6c00ef.txt"
+     },
+     "6_9": {
+      "file": "dip-6-9-a3c664d7.txt"
+     },
+     "7_9": {
+      "file": "dip-7-9-45994594.txt"
+     },
+     "5_10": {
+      "file": "dip-5-10-dbe940f5.txt"
+     },
+     "6_10": {
+      "file": "dip-6-10-02196794.txt"
+     },
+     "7_10": {
+      "file": "dip-7-10-b8938ad9.txt"
+     },
+     "8_10": {
+      "file": "dip-8-10-d15bbac9.txt"
+     },
+     "6_11": {
+      "file": "dip-6-11-9cc6c910.txt"
+     },
+     "7_11": {
+      "file": "dip-7-11-851bec65.txt"
+     }
+    },
+    "overview": {
+     "file": "dip-overview-8b3b8c72.txt"
+    },
+    "note": "int16 like the tiles: how far each vertex is drawn below its height, so the coarse ground cannot show through the fair's grass and paths; the heights themselves are unchanged"
    }
   },
   "terrain.c1922": {
@@ -4426,8 +4480,8 @@
    "kind": "mesh",
    "relative_to": "origin",
    "vertices": 44661,
-   "triangles": 14887,
-   "file": "fair-lod1-7d03e14d.txt",
+   "triangles": 14342,
+   "file": "fair-lod1-bde8b75b.txt",
    "pos_bytes": 535932,
    "buildings": [
     [
@@ -5189,11 +5243,11 @@
     {
      "id": "f128",
      "name": "Oriental Building",
-     "file": "detail-f128-621a3fe7.txt",
+     "file": "detail-f128-2acdc7a5.txt",
      "at": [
       -99.431,
       -1931.037,
-      112.1
+      115.1
      ],
      "rot_ccw_deg": 123.198,
      "source": "camera-matched model from the Sanborn, the catalogue floor plan, photos and a coloured panorama (oriental-model/README.md)"
@@ -5229,7 +5283,7 @@
     {
      "id": "f114",
      "name": "Oregon Building",
-     "file": "detail-f114-df6afa2a.txt",
+     "file": "detail-f114-2b29b675.txt",
      "at": [
       179.829,
       -2116.194,
@@ -5241,7 +5295,7 @@
     {
      "id": "f369",
      "name": "Main Entrance",
-     "file": "detail-f369-fb92ba94.txt",
+     "file": "detail-f369-9dc58cc4.txt",
      "at": [
       576.8,
       -2076.2,
@@ -5336,11 +5390,11 @@
     {
      "id": "f120",
      "name": "Massachusetts Building",
-     "file": "detail-f120-79ea46eb.txt",
+     "file": "detail-f120-c9caf4e0.txt",
      "at": [
       -2.18,
       -2163.72,
-      113.1
+      109.1
      ],
      "rot_ccw_deg": 31.9,
      "source": "camera-matched model from the Sanborn and photos of the front; terrace built up, sides and back assumed (massachusetts-model/README.md)"
@@ -5437,7 +5491,7 @@
     {
      "id": "lakefront",
      "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
-     "file": "detail-lakefront-122c9fcd.txt",
+     "file": "detail-lakefront-d32e5b1e.txt",
      "at": [
       -195.984,
       -911.656,
@@ -5452,14 +5506,14 @@
     {
      "id": "walkways",
      "name": "Walkways",
-     "file": "detail-walkways-048b3f43.txt",
+     "file": "detail-walkways-e878e60f.txt",
      "at": [
-      150.72,
-      -1305.35,
+      -490.69,
+      -1604.81,
       2.1
      ],
      "rot_ccw_deg": 0.0,
-     "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground (walks-model/README.md)"
+     "source": "camera-matched model from the user's trace of the walks and, round the Grand Stairway, a draft of the hillside walks from a photo; draped on the graded 1905 ground, with the grass and paths of the whole fenced grounds from the ground plan (walks-model/README.md)"
     },
     {
      "id": "f66",
@@ -5488,13 +5542,25 @@
      ],
      "rot_ccw_deg": 0.0,
      "source": "the perimeter typed from the Sanborn and photos: 10 ft board fence on the town side and through the lake on the east, wire round the north and west; heights assumed (fence-model/README.md)"
+    },
+    {
+     "id": "f109",
+     "name": "Hungarian Restaurant (Csárda)",
+     "file": "detail-f109-a544b19a.txt",
+     "at": [
+      190.333,
+      -726.167,
+      26.1
+     ],
+     "rot_ccw_deg": -137.298,
+     "source": "camera-matched model from the Sanborn and two photos solved together (OHS bb000403, MCL JWpic-000103); colours, the hall's lake side and the tables assumed (hungarian-model/README.md)"
     }
    ],
    "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
   },
   "water": {
    "kind": "features",
-   "file": "water-9f98655f.json"
+   "file": "water-76b9e49e.json"
   },
   "water_lines": {
    "kind": "features",
@@ -5506,7 +5572,7 @@
   },
   "fair_ways": {
    "kind": "features",
-   "file": "fair-ways-09b887b2.json"
+   "file": "fair-ways-eee06688.json"
   },
   "grounds": {
    "kind": "features",
