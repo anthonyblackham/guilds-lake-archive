@@ -2239,17 +2239,17 @@
      "h": 129
     },
     "6_10": {
-     "file": "terrain-6-10-a95bc897.txt",
+     "file": "terrain-6-10-95881706.txt",
      "w": 129,
      "h": 129
     },
     "7_10": {
-     "file": "terrain-7-10-302f5fd8.txt",
+     "file": "terrain-7-10-f686423a.txt",
      "w": 129,
      "h": 129
     },
     "8_10": {
-     "file": "terrain-8-10-2f5ad4b2.txt",
+     "file": "terrain-8-10-db8a3222.txt",
      "w": 129,
      "h": 129
     },
@@ -2885,7 +2885,7 @@
     }
    },
    "overview": {
-    "file": "terrain-c1902_05-overview-2f083cb1.txt",
+    "file": "terrain-c1902_05-overview-c0b6d02a.txt",
     "cell": 36.0,
     "w": 638,
     "h": 805
@@ -2924,13 +2924,13 @@
       "file": "dip-5-10-9baeed07.txt"
      },
      "6_10": {
-      "file": "dip-6-10-17b2c7d6.txt"
+      "file": "dip-6-10-19f6d133.txt"
      },
      "7_10": {
-      "file": "dip-7-10-05b20888.txt"
+      "file": "dip-7-10-16f59b70.txt"
      },
      "8_10": {
-      "file": "dip-8-10-18316a1e.txt"
+      "file": "dip-8-10-f1a80699.txt"
      },
      "6_11": {
       "file": "dip-6-11-1f1cfe2d.txt"
@@ -2940,7 +2940,7 @@
      }
     },
     "overview": {
-     "file": "dip-overview-0a51af62.txt"
+     "file": "dip-overview-9ce8fddd.txt"
     },
     "note": "int16 like the tiles: how far each vertex is drawn below its height, so the coarse ground cannot show through the fair's grass and paths; the heights themselves are unchanged"
    }
@@ -4480,8 +4480,8 @@
    "kind": "mesh",
    "relative_to": "origin",
    "vertices": 44571,
-   "triangles": 7772,
-   "file": "fair-lod1-45bf6423.txt",
+   "triangles": 7472,
+   "file": "fair-lod1-ae3eaa78.txt",
    "pos_bytes": 534852,
    "buildings": [
     [
@@ -5181,7 +5181,7 @@
      "at": [
       742.466,
       -1283.786,
-      84.9
+      87.4
      ],
      "rot_ccw_deg": -56.53,
      "source": "camera-matched model from the catalogue floor plan, the Sanborn and photos (manufactures-model/README.md)"
@@ -5358,7 +5358,7 @@
      "at": [
       746.0,
       -1666.9,
-      85.1
+      87.9
      ],
      "rot_ccw_deg": 31.8,
      "source": "camera-matched model from the Sanborn and photos (from the north-east and the west); dome checked against today's lidar (ncr-model/README.md)"
@@ -5370,7 +5370,7 @@
      "at": [
       788.52,
       -1612.89,
-      83.8
+      88.1
      ],
      "rot_ccw_deg": 33.2,
      "source": "camera-matched model from the Sanborn and photos (from the north and the west); annex heights guessed (missouri-model/README.md)"
@@ -5643,7 +5643,7 @@
     {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
-     "file": "detail-sunken-gardens-0b243048.txt",
+     "file": "detail-sunken-gardens-d486a0b1.txt",
      "at": [
       259.06,
       -1593.45,
@@ -5655,7 +5655,7 @@
     {
      "id": "lakefront",
      "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
-     "file": "detail-lakefront-fe5782df.txt",
+     "file": "detail-lakefront-d24df8a8.txt",
      "at": [
       -195.984,
       -911.656,
@@ -5670,7 +5670,7 @@
     {
      "id": "walkways",
      "name": "Walkways",
-     "file": "detail-walkways-b3a618db.txt",
+     "file": "detail-walkways-80fad3dd.txt",
      "at": [
       -456.56,
       -1558.99,
@@ -5682,7 +5682,7 @@
     {
      "id": "f360",
      "name": "Government peninsula: Life Saving Station, Piehl's restaurant and the totem poles",
-     "file": "detail-f360-3e0540c5.txt",
+     "file": "detail-f360-9d08cead.txt",
      "at": [
       -1496.0,
       796.0,
@@ -5698,6 +5698,45 @@
       "f363",
       "f364"
      ]
+    },
+    {
+     "id": "bridge-of-nations",
+     "name": "Bridge of Nations",
+     "file": "detail-bridge-of-nations-4005878d.txt",
+     "at": [
+      -999.5,
+      -970.0,
+      2.1
+     ],
+     "rot_ccw_deg": -78.73,
+     "source": "camera-matched model from the Sanborn plan and photos: 28 bays measured off MCL JWpic-000171, the sides from two LoC stereographs; the west landing's sculpture is an interpretation and the colours are assumed (bridge-model/README.md)"
+    },
+    {
+     "id": "f339",
+     "name": "Exposition Guards' camp and the U.S. Military Camp",
+     "file": "detail-f339-d2470713.txt",
+     "at": [
+      -996.0,
+      -4.0,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from the guards' tents from an LoC stereograph; the lake camp's from a UO negative, within 50-100 ft; mess house and stage on the Sanborn's outlines, their fronts assumed (camps-model/README.md)",
+     "also": [
+      "f340"
+     ]
+    },
+    {
+     "id": "f189",
+     "name": "Trail stairway and booth",
+     "file": "detail-f189-82193102.txt",
+     "at": [
+      -846.0,
+      -1354.0,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from the user's trace and a matched photo (UO PH037 b216 00022); upper flight's step count, fence line and the booth's far sides assumed (trail-stairway-model/README.md)"
     },
     {
      "id": "f375",
@@ -5771,7 +5810,7 @@
     {
      "id": "fence",
      "name": "Boundary fence",
-     "file": "detail-fence-3a40b1ea.txt",
+     "file": "detail-fence-7648938b.txt",
      "at": [
       -561.74,
       -614.69,
