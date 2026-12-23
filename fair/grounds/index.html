@@ -155,7 +155,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let D, zoom = 1, fit = 1, lbList = [], lbAt = 0, focusIds = null, showCones = false;
 const map = $("#map"), sheet = $("#sheet"), panel = $("#panel"), cones = $("#cones");
-const LEAD_HOW = { printed: "1905 printed view", pick: "lead photo", star: "lead photo", auto: "chosen automatically: first sure exterior" };
+const LEAD_HOW = { printed: "1905 printed view", pick: "lead photo", star: "lead photo", auto: "lead photo" };
 
 /* ---- images: each photo is a slice of a pack file (an artifact holds few files, so ~900 photos ship in ~45 packs) ---- */
 const packs = {}, urls = {};
