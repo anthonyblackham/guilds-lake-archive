@@ -379,9 +379,6 @@ async function route() {
 }
 let statuesJson = null;
 const statueList = () => statuesJson ||= fetch("statues.json").then(r => r.json()).then(j => j.statues);
-// models that are, or carry, a statue: their entry in the catalog
-const STATUES_AT = { "bridge-of-nations": 13, "sunken-gardens": 1, lakefront: 2, f365: 11, "statue-7": 7, "statue-8": 8, "statue-15": 15 };
-
 $("yr").addEventListener("input", () => { $("yrlab").textContent = +$("yr").value >= 2025 ? "Today" : $("yr").value; });
 $("yr").addEventListener("change", async () => { $("status").hidden = false; $("status").textContent = "Laying out " + $("yr").value + "…"; await newYear(+$("yr").value); $("status").hidden = true; });
 document.querySelectorAll("[data-y]").forEach(b => b.onclick = () => newYear(+b.dataset.y));
@@ -444,10 +441,10 @@ $("view").addEventListener("pointerup", e => {
   const when = it.y0 || it.y1 ? ` · ${it.y0 ?? "?"}–${it.y1 ?? ""}` : "";
   const what = it.id.startsWith("f") ? (it.role === "fair" ? "1905 fair Sanborn" : "1905 fair Sanborn (city building)") : `Sanborn ${it.id.split("-")[0].slice(1)}, sheet ${it.id.split("-")[1]}`;
   const link = it.id.startsWith("f") && it.role === "fair" ? ` <a href="../fair/grounds/#b-${esc(it.id.slice(1))}">Photos</a>` : "";
-  const st = STATUES_AT[it.id] ? ` <a href="../fair/statues/#s${STATUES_AT[it.id]}">${it.id.startsWith("statue-") ? "In the statue catalog" : "Its statues"}</a>` : "";
-  if (it.id.startsWith("statue-")) { $("pick").innerHTML = `<b>${esc(bName(it))}</b>${st}`; return; }
+  const st = it.statue ? ` <a href="../fair/statues/#s${it.statue}">In the statue catalog</a>` : "", note = it.note ? `<span>${esc(it.note)}</span>` : "";
+  if (it.role === "piece") { $("pick").innerHTML = `<b>${esc(bName(it))}</b>${note}${st}`; return; }      // a statue or a part with no Sanborn number
   $("pick").innerHTML = `<b>${esc(bName(it))}</b>
-    <span>${esc(it.id)} · ${esc(what)}${it.con ? " · " + esc(it.con) : ""}${it.top ? " · " + Math.round(it.top) + " ft" : ""}${esc(when)}</span>${link}${st}`;
+    <span>${esc(it.id)} · ${esc(what)}${it.con ? " · " + esc(it.con) : ""}${it.top ? " · " + Math.round(it.top) + " ft" : ""}${esc(when)}</span>${note && "<br>" + note}${link}${st}`;
 });
 
 (async () => {

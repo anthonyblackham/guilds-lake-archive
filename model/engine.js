@@ -86,6 +86,80 @@ const LCC = (() => {
 const mercUnit = (lon, lat) => { const q = lat * Math.PI / 180; return [(lon + 180) / 360, (1 - Math.log(Math.tan(q) + 1 / Math.cos(q)) / Math.PI) / 2]; };
 const year = d => parseInt(String(d).slice(0, 4), 10);
 
+// ---------- what lights under the pointer inside a detailed model (manifest fair_detail.pieces)
+const NEAR = 10;                 // ft: eaves, steps and awnings this close to a Sanborn outline belong to it
+function pieceOf(ps, x, y, z) {  // the piece of a model a point belongs to: the smallest shape round it, else the nearest outline, else the rest (-1: none)
+  let best = -1, dist = NEAR * NEAR, rest = -1;
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i];
+    if (y < p.low || y > p.high) continue;
+    if (!p.rings) { rest = i; continue; }
+    for (let k = 0; k < p.rings.length; k++) {
+      const q = p.box[k], r = p.rings[k]; let inside = false;
+      if (x < q[0] || x > q[1] || z < q[2] || z > q[3]) continue;
+      for (let a = 0, b = r.length - 1; a < r.length; b = a++) if ((r[a][1] > z) !== (r[b][1] > z) && x < (r[b][0] - r[a][0]) * (z - r[a][1]) / (r[b][1] - r[a][1]) + r[a][0]) inside = !inside;
+      if (inside) return i;
+    }
+  }
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i];
+    if (!p.near || y < p.low || y > p.high) continue;
+    for (let k = 0; k < p.rings.length; k++) {
+      const q = p.box[k], r = p.rings[k];
+      if (x < q[0] - NEAR || x > q[1] + NEAR || z < q[2] - NEAR || z > q[3] + NEAR) continue;
+      for (let a = 0, b = r.length - 1; a < r.length; b = a++) {
+        const x1 = r[a][0], z1 = r[a][1], dx = r[b][0] - x1, dz = r[b][1] - z1, t = Math.max(0, Math.min(1, ((x - x1) * dx + (z - z1) * dz) / (dx * dx + dz * dz || 1)));
+        const u = x - x1 - t * dx, w = z - z1 - t * dz, d = u * u + w * w;
+        if (d < dist) { dist = d; best = i; }
+      }
+    }
+  }
+  return best >= 0 ? best : rest;
+}
+function pieceMap(o, all) {      // which piece each triangle of a mesh belongs to (-1: none), worked out once; the mesh's matrix is its place in the engine's frame
+  if (o.userData.map) return o.userData.map;
+  const mat = o.material.name, use = all.map((p, i) => i).filter(i => !(all[i].not || []).includes(mat) && (!all[i].mat || all[i].mat.includes(mat)));
+  const ps = use.map(i => all[i]), P = o.geometry.attributes.position, ix = o.geometry.index, n = (ix ? ix.count : P.count) / 3, map = new Int16Array(n).fill(-1);
+  if (ps.length === 1 && !ps[0].rings && ps[0].low === undefined && ps[0].high === undefined) return o.userData.map = map.fill(use[0]);
+  const c = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let t = 0; t < n; t++) {
+    c.set(0, 0, 0); for (let k = 3 * t; k < 3 * t + 3; k++) c.add(v.fromBufferAttribute(P, ix ? ix.getX(k) : k));
+    c.divideScalar(3).applyMatrix4(o.matrix); const i = pieceOf(ps, c.x, c.y, c.z); if (i >= 0) map[t] = use[i];
+  }
+  return o.userData.map = map;
+}
+const SKIN = {};
+function skin(o, map, id, colour) {   // [mesh, the piece's own triangles over it], or null where the mesh has none
+  const ix = o.geometry.index, side = o.material.side; let n = 0;
+  for (let t = 0; t < map.length; t++) if (map[t] === id) n++;
+  if (!n) return null;
+  const a = new (o.geometry.attributes.position.count > 65535 ? Uint32Array : Uint16Array)(3 * n);
+  for (let t = 0, k = 0; t < map.length; t++) if (map[t] === id) for (let q = 3 * t; q < 3 * t + 3; q++) a[k++] = ix ? ix.getX(q) : q;
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", o.geometry.attributes.position); g.setIndex(new THREE.BufferAttribute(a, 1));
+  const m = new THREE.Mesh(g, SKIN[side] ||= new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: .42, depthWrite: false, side, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  m.frustumCulled = false; return [o, m];
+}
+// the pointer's ray tests only the runs of 512 triangles whose box it passes through (neighbours sit together in the files), not every triangle
+const RUN = 512, inv = new THREE.Matrix4(), lray = new THREE.Ray(), runHit = new THREE.Vector3();
+function runs(o) {
+  if (o.userData.runs) return o.userData.runs;
+  const P = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : P.count, v = new THREE.Vector3(), out = [];
+  for (let a = 0; a < n; a += 3 * RUN) {
+    const b = new THREE.Box3(); for (let k = a; k < Math.min(n, a + 3 * RUN); k++) b.expandByPoint(v.fromBufferAttribute(P, ix ? ix.getX(k) : k));
+    out.push(b.expandByScalar(b.getSize(v).length() * 1e-4 + 1e-6));
+  }
+  return o.userData.runs = out;
+}
+function raycastRuns(rc, hits) {
+  const g = this.geometry, s0 = g.drawRange.start, c0 = g.drawRange.count;
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  if (!g.boundingBox) g.computeBoundingBox();
+  lray.copy(rc.ray).applyMatrix4(inv.copy(this.matrixWorld).invert());
+  if (!lray.intersectsBox(g.boundingBox)) return;
+  runs(this).forEach((b, i) => { if (lray.intersectBox(b, runHit)) { g.setDrawRange(3 * RUN * i, 3 * RUN); THREE.Mesh.prototype.raycast.call(this, rc, hits); } });
+  g.setDrawRange(s0, c0);
+}
+
 export class Engine {
   static TILE_MAPS = TILE_MAPS;
   constructor(canvas, base = "data/") {
@@ -157,6 +231,8 @@ export class Engine {
     let done = 0, lost = 0;
     queue.sort((a, b) => (b.d.id === "walkways") - (a.d.id === "walkways"));
     this.onDetail?.(0, of, 0);
+    const list = this.man.layers.fair_detail?.pieces;            // which parts of a model light by themselves; without it every model lights whole
+    this.pieces = list ? await fetch(this.base + list).then(r => r.ok ? r.json() : {}).catch(() => ({})) : {};
     await Promise.all(Array.from({ length: PARALLEL }, async () => {
       for (let q; (q = queue.shift());) {
         const { d, order } = q;
@@ -167,6 +243,8 @@ export class Engine {
       }
     }));
     if (lost && this.state) this.buildStructures(year(this.state.date), this.state.detail);   // draw the blocks that were waiting for a lost model
+    let t = performance.now();                                   // what the pointer needs, worked out ahead a few ms at a time
+    for (const e of this.detail.slice()) for (const o of e.meshes) { runs(o); pieceMap(o, e.pieces); if (performance.now() - t > 12) { await new Promise(ok => setTimeout(ok)); t = performance.now(); } }
   }
   addDetail(d, order, root) {
     root.scale.setScalar(1 / 0.3048);
@@ -176,7 +254,13 @@ export class Engine {
     const meshes = [];
     root.traverse(o => { if (o.isMesh && !o.material.name.startsWith("ground")) meshes.push(o); });   // its own pad (and ground_* review-only parts): the terrain is here
     for (const o of meshes) { o.matrixAutoUpdate = false; o.matrix.copy(o.matrixWorld); }
-    const e = { id: d.id, name: d.name, meshes, also: d.also || [], order }, ids = [d.id, ...e.also];   // also: other blocks one model stands for
+    const pieces = (this.pieces?.[d.id] || [{ b: d.id, n: d.name, whole: true }]).map((p, i) => {
+      const it = p.b && this.items.find(q => q.id === p.b), n = p.n === "-" ? "" : p.whole ? it?.name || p.n : p.n || it?.name || "";
+      return { ...p, info: n || (it && p.n !== "-") ? { ...(it || { id: p.statue ? "statue-" + p.statue : d.id + "-" + i, role: "piece" }), name: n, note: p.note, statue: p.statue } : null,
+        rings: p.rings?.map(r => r.map(([x, y]) => [x, -y])), box: p.rings?.map(r => [Math.min(...r.map(q => q[0])), Math.max(...r.map(q => q[0])), Math.min(...r.map(q => -q[1])), Math.max(...r.map(q => -q[1]))]) };
+    });
+    for (const o of meshes) o.raycast = raycastRuns;
+    const e = { id: d.id, name: d.name, meshes, pieces, also: d.also || [], order }, ids = [d.id, ...e.also];   // also: other blocks one model stands for
     this.detail.push(e); this.detail.sort((a, b) => a.order - b.order);
     for (const id of ids) this.detailIds.add(id);
     const mesh = this.fairShown;                                 // 1905 is on show: swap the block for the model
@@ -190,8 +274,7 @@ export class Engine {
     index.needsUpdate = true;
   }
   showDetail(d) {
-    const info = this.items.find(i => i.id === d.id) || { id: d.id, name: d.name, role: "fair" };
-    for (const o of d.meshes) { o.userData.picks = [{ start: 0, count: Infinity, info }]; this.groups.fair.add(o); }
+    for (const o of d.meshes) { o.userData.detail = d; this.groups.fair.add(o); }
   }
 
   // Baldwin's airships and captive balloon (manifest fair_craft), in ft about their own origins; flight.js moves them.
@@ -555,7 +638,7 @@ export class Engine {
       g.setAttribute("color", new THREE.Uint8BufferAttribute(A.col, 3, true));
       g.computeVertexNormals();
       const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-      mesh.userData.picks = A.picks;
+      mesh.userData.picks = A.picks; mesh.raycast = raycastRuns;
       this.groups[k].add(mesh);
     }
     if (useFairMesh) {
@@ -574,7 +657,7 @@ export class Engine {
       const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
       const byId = Object.fromEntries(this.items.filter(i => i.id.startsWith("f")).map(i => [i.id, i]));
       mesh.userData.picks = F.ranges.map(([id, s, c]) => ({ start: s, count: c, info: byId[id] || { id } }));
-      this.groups.fair.add(mesh); this.fairShown = mesh;
+      mesh.raycast = raycastRuns; this.groups.fair.add(mesh); this.fairShown = mesh;
       for (const d of this.detail || []) this.showDetail(d);
     }
   }
@@ -1011,6 +1094,11 @@ export class Engine {
     const meshes = [...this.groups.city.children, ...this.groups.fair.children].filter(m => m.visible && m.parent.visible);
     const hit = ray.intersectObjects(meshes, false)[0];
     if (!hit) return null;
+    const d = hit.object.userData.detail;
+    if (d) {                                 // a detailed model: the piece under the pointer; lawns, walks and lamps are nobody's
+      const i = pieceMap(hit.object, d.pieces)[hit.faceIndex], info = d.pieces[i]?.info;
+      return info ? { mesh: hit.object, detail: d, pick: { start: i, count: Infinity, info } } : null;
+    }
     const picks = hit.object.userData.picks || [];
     let lo = 0, hi = picks.length - 1;
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (picks[mid].start <= hit.faceIndex) lo = mid; else hi = mid - 1; }
@@ -1019,7 +1107,7 @@ export class Engine {
 
   pick(clientX, clientY) { return this.hitAt(clientX, clientY)?.pick.info || null; }
 
-  // hovering: light the building under the pointer (a block's triangles, or a detailed model's materials); returns its info
+  // hovering: light the building under the pointer (a block's triangles, or a piece of a detailed model); returns its info
   hover(clientX, clientY) {
     const h = clientX == null ? null : this.hitAt(clientX, clientY);
     this.setHot(h);
@@ -1027,17 +1115,16 @@ export class Engine {
   }
 
   setHot(h) {
-    const id = h ? h.pick.info.id + (h.pick.count === Infinity ? "" : "@" + h.pick.start) : null;
+    const id = h ? (h.detail ? h.detail.id + "#" : h.pick.info.id + "@") + h.pick.start : null;
     if (id && this.hot?.id === id && this.hot.mesh.parent) return;
     this.hot?.undo(); this.hot = null;
     if (!h) return;
     const HOT = new THREE.Color(0xff6b3d);
-    if (h.pick.count === Infinity) {           // a detailed model: warm every material it uses
-      const d = (this.detail || []).find(d => d.id === h.pick.info.id), mats = new Set();
-      for (const o of d?.meshes || [h.mesh]) [].concat(o.material).forEach(m => m.emissive && mats.add(m));
-      const was = [...mats].map(m => [m, m.emissive.clone()]);
-      for (const m of mats) m.emissive.copy(HOT).multiplyScalar(.35);
-      this.hot = { id, mesh: h.mesh, undo: () => { for (const [m, e] of was) m.emissive.copy(e); } };
+    if (h.detail) {                            // a piece of a detailed model: its triangles drawn once more, tinted, over themselves
+      const p = h.detail.pieces[h.pick.start];
+      p.skins ??= h.detail.meshes.map(o => skin(o, pieceMap(o, h.detail.pieces), h.pick.start, HOT)).filter(Boolean);
+      for (const [o, m] of p.skins) o.add(m);
+      this.hot = { id, mesh: h.mesh, undo: () => { for (const [o, m] of p.skins) o.remove(m); } };
       return;
     }
     const g = h.mesh.geometry, c = g.attributes.color, ix = g.index?.array, vs = new Set();

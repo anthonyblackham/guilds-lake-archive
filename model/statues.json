@@ -157,10 +157,9 @@
    "id": 9,
    "entry": 9,
    "all": [
-    9,
-    10
+    9
    ],
-   "title": "Bison and Cougar",
+   "title": "Bison and Lynx",
    "line": "Edward Clark Potter. Fountain at the inner end of the northwest Sunken Garden.",
    "target": [
     7636722.5,
@@ -175,12 +174,11 @@
   },
   {
    "id": 10,
-   "entry": 9,
+   "entry": 10,
    "all": [
-    9,
     10
    ],
-   "title": "Bison and Cougar",
+   "title": "Bison and Lynx",
    "line": "Edward Clark Potter. Fountain at the inner end of the southeast Sunken Garden.",
    "target": [
     7636787.6,

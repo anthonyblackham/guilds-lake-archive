@@ -5643,7 +5643,7 @@
     {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
-     "file": "detail-sunken-gardens-d6c040c2.bin",
+     "file": "detail-sunken-gardens-3b567274.bin",
      "at": [
       259.06,
       -1593.45,
@@ -5856,7 +5856,8 @@
      "source": "the perimeter typed from the Sanborn and photos: 10 ft board fence on the town side and through the lake on the east, wire round the north and west; heights assumed (fence-model/README.md)"
     }
    ],
-   "note": "GLB, packed (lewis-clark-1905-model/scripts/pack_glb.py; model/unpack_glb.js turns it back) and deflated, in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
+   "note": "GLB, packed (lewis-clark-1905-model/scripts/pack_glb.py; model/unpack_glb.js turns it back) and deflated, in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block",
+   "pieces": "fair-pieces-109bd9ab.json"
   },
   "fair_craft": {
    "kind": "models",
