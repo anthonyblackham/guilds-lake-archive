@@ -71,6 +71,9 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
   background: rgba(246, 241, 229, .92); border: 1px solid rgba(35, 32, 27, .2); border-radius: 2px; padding: 1px 6px }
 .tag.hovertag { border-color: #ff6b3d; z-index: 2 }
 .status { position: fixed; inset: 0; display: grid; place-items: center; font: italic 17px var(--serif); color: #4d473c; pointer-events: none; z-index: 3 }
+.more { position: fixed; z-index: 1; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+  text-align: center; font: 13px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 10px; pointer-events: none }
+.more[hidden] { display: none }
 .back { font: 13px var(--sans); color: var(--accent) }
 .home { justify-self: start }
 .surveys { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--accent) }
@@ -132,6 +135,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
   <a class="go" id="c-go" href="#"></a>
 </section>
 <div class="status" id="status">Loading the model…</div>
+<div class="more" id="more" role="status" hidden></div>
 <section class="panel" id="panel" aria-label="Model controls">
   <div class="head">
     <div><div class="k">Guild's Lake Archive · Model</div><h1 id="title">Loading…</h1></div>
@@ -189,8 +193,8 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--panel); bo
 } }
 </script>
 <script type="module">
-import { Engine } from "./engine.js?v=2026-12-22c";
-import { Flight, Balloon, Gelatine, LEG_TEXT, sToClock } from "./flight.js?v=2026-12-22c";
+import { Engine } from "./engine.js?v=2026-12-23a";
+import { Flight, Balloon, Gelatine, LEG_TEXT, sToClock } from "./flight.js?v=2026-12-23a";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // each Show box covers one or more engine layers; the mountains are always on, the airship's route is on its card
@@ -207,6 +211,11 @@ const LOOP = [["11:18", "11:22", 40], ["11:22", "11:44", 6], ["11:44", "11:49", 
 const engine = new Engine($("view"), "data/");
 engine.tagsEl = $("tags");
 window.modelEngine = engine;   // for the browser console while the engine is being built
+const more = $("more");
+engine.onDetail = (n, of, lost) => {
+  more.textContent = n + lost < of ? `Adding detail: ${n} of ${of}` : lost ? `${lost} of ${of} detailed models could not be loaded: plain blocks stand there. Reload to retry.` : "";
+  more.hidden = !more.textContent;
+};
 let balloon = null, gelatine = null, lastTick = 0, index = null, current = null, wanted = {}, year = 1905, openPin = null, flight = null, seg = -1, pinsOn = true, surface = null;
 // the ground surface follows the date (1896-1906 surveys to 1911, the Port's 1922 survey for 1912-25, today after)
 // unless the reader picks one; a new date resets it
@@ -443,8 +452,9 @@ $("view").addEventListener("pointerup", e => {
 
 (async () => {
   try {
+    const pins = fetch("pins.json").then(r => r.json()); pins.catch(() => {});
     await engine.load();
-    index = await (await fetch("pins.json")).json();
+    index = await pins;
     $("pins").innerHTML = index.pins.map(p => `<button type="button" class="pinlab" data-pin="${esc(p.id)}">${esc(p.label)}</button>`).join("");
     $("pins").querySelectorAll("button").forEach(b => b.onclick = () => { location.hash = "pin-" + b.dataset.pin; });
     engine.setPins(index.pins);

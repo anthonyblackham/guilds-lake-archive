@@ -5153,7 +5153,7 @@
     {
      "id": "f142",
      "name": "Forestry Building",
-     "file": "detail-f142-49f27a2f.txt",
+     "file": "detail-f142-6c621ee1.bin",
      "at": [
       -274.964,
       -2093.319,
@@ -5165,7 +5165,7 @@
     {
      "id": "f38",
      "name": "Mining Building",
-     "file": "detail-f38-f18e4fd3.txt",
+     "file": "detail-f38-0846b80a.bin",
      "at": [
       1033.057,
       -1118.177,
@@ -5177,7 +5177,7 @@
     {
      "id": "f61",
      "name": "Manufacturers, Liberal Arts and Varied Industries Building",
-     "file": "detail-f61-6c099dbd.txt",
+     "file": "detail-f61-08bfb7d7.bin",
      "at": [
       742.466,
       -1283.786,
@@ -5189,7 +5189,7 @@
     {
      "id": "f95",
      "name": "Agricultural & Horticultural Building",
-     "file": "detail-f95-7b533142.txt",
+     "file": "detail-f95-ddaa443f.bin",
      "at": [
       454.969,
       -1465.293,
@@ -5201,7 +5201,7 @@
     {
      "id": "f111",
      "name": "Foreign Palace",
-     "file": "detail-f111-f1416b2c.txt",
+     "file": "detail-f111-7117519a.bin",
      "at": [
       106.017,
       -1697.124,
@@ -5213,7 +5213,7 @@
     {
      "id": "f345",
      "name": "U. S. Government Building",
-     "file": "detail-f345-645a84fe.txt",
+     "file": "detail-f345-108268ed.bin",
      "at": [
       -1455.214,
       1478.057,
@@ -5231,7 +5231,7 @@
     {
      "id": "f21",
      "name": "Machinery, Electricity and Transportation Building",
-     "file": "detail-f21-0b68572e.txt",
+     "file": "detail-f21-f27d2e08.bin",
      "at": [
       1406.45,
       -1240.75,
@@ -5243,7 +5243,7 @@
     {
      "id": "f128",
      "name": "Oriental Building",
-     "file": "detail-f128-2acdc7a5.txt",
+     "file": "detail-f128-cc244311.bin",
      "at": [
       -99.431,
       -1931.037,
@@ -5255,7 +5255,7 @@
     {
      "id": "f154",
      "name": "California Building",
-     "file": "detail-f154-30906e96.txt",
+     "file": "detail-f154-e0a7e4ee.bin",
      "at": [
       -416.759,
       -1836.13,
@@ -5267,7 +5267,7 @@
     {
      "id": "f143",
      "name": "Water Tower",
-     "file": "detail-f143-3589b071.txt",
+     "file": "detail-f143-9c512953.bin",
      "at": [
       -285.585,
       -2260.503,
@@ -5283,7 +5283,7 @@
     {
      "id": "f114",
      "name": "Oregon Building",
-     "file": "detail-f114-2b29b675.txt",
+     "file": "detail-f114-067e1626.bin",
      "at": [
       179.829,
       -2116.194,
@@ -5295,7 +5295,7 @@
     {
      "id": "f369",
      "name": "Main Entrance",
-     "file": "detail-f369-9dc58cc4.txt",
+     "file": "detail-f369-c8dc64f2.bin",
      "at": [
       576.8,
       -2076.2,
@@ -5318,7 +5318,7 @@
     {
      "id": "f150",
      "name": "Washington Building",
-     "file": "detail-f150-163293c9.txt",
+     "file": "detail-f150-afe46c31.bin",
      "at": [
       -318.4,
       -1622.05,
@@ -5330,7 +5330,7 @@
     {
      "id": "f103",
      "name": "Coos County Building",
-     "file": "detail-f103-90dc0905.txt",
+     "file": "detail-f103-c2a92129.bin",
      "at": [
       267.2,
       -2192.7,
@@ -5342,7 +5342,7 @@
     {
      "id": "f328",
      "name": "American Inn",
-     "file": "detail-f328-eb66f2d6.txt",
+     "file": "detail-f328-5291928e.bin",
      "at": [
       -2153.124,
       -922.741,
@@ -5354,7 +5354,7 @@
     {
      "id": "f56",
      "name": "National Cash Register",
-     "file": "detail-f56-d00d4208.txt",
+     "file": "detail-f56-bcbebd61.bin",
      "at": [
       746.0,
       -1666.9,
@@ -5366,7 +5366,7 @@
     {
      "id": "f365",
      "name": "Missouri Building",
-     "file": "detail-f365-f0599794.txt",
+     "file": "detail-f365-f5a657be.bin",
      "at": [
       788.52,
       -1612.89,
@@ -5378,7 +5378,7 @@
     {
      "id": "f39",
      "name": "Auditorium (Festival Hall)",
-     "file": "detail-f39-321dd3c7.txt",
+     "file": "detail-f39-ab26d9c9.bin",
      "at": [
       1060.31,
       -1399.92,
@@ -5390,7 +5390,7 @@
     {
      "id": "f120",
      "name": "Massachusetts Building",
-     "file": "detail-f120-c9caf4e0.txt",
+     "file": "detail-f120-92c39064.bin",
      "at": [
       -2.18,
       -2163.72,
@@ -5402,7 +5402,7 @@
     {
      "id": "f129",
      "name": "Masonic Building",
-     "file": "detail-f129-b6c41463.txt",
+     "file": "detail-f129-581dcc7e.bin",
      "at": [
       -85.64,
       -2194.84,
@@ -5414,7 +5414,7 @@
     {
      "id": "f146",
      "name": "Fine Arts Building",
-     "file": "detail-f146-39e0e165.txt",
+     "file": "detail-f146-1c453296.bin",
      "at": [
       -267.2,
       -2280.4,
@@ -5431,7 +5431,7 @@
     {
      "id": "f221",
      "name": "The Trail",
-     "file": "detail-f221-f6826de7.txt",
+     "file": "detail-f221-4080b96d.bin",
      "at": [
       -999.5,
       -970.0,
@@ -5479,7 +5479,7 @@
     {
      "id": "f317",
      "name": "Aeronautic Concourse",
-     "file": "detail-f317-2d61e275.txt",
+     "file": "detail-f317-e12a0c17.bin",
      "at": [
       -1450.5,
       -1241.8,
@@ -5495,7 +5495,7 @@
     {
      "id": "f48",
      "name": "Roast Beef Sandwiches (by the Missouri Building)",
-     "file": "detail-f48-e75e6151.txt",
+     "file": "detail-f48-df1657c8.bin",
      "at": [
       900.45,
       -1562.95,
@@ -5507,7 +5507,7 @@
     {
      "id": "f46",
      "name": "Colorado Building",
-     "file": "detail-f46-22cd4895.txt",
+     "file": "detail-f46-64495313.bin",
      "at": [
       984.9,
       -1501.5,
@@ -5519,7 +5519,7 @@
     {
      "id": "f28",
      "name": "U.S. Geological Concentrating Pavilion (placeholder)",
-     "file": "detail-f28-8fad9514.txt",
+     "file": "detail-f28-fe06cede.bin",
      "at": [
       1169.873,
       -1072.647,
@@ -5531,7 +5531,7 @@
     {
      "id": "f66",
      "name": "Ambulance, Armory and Police Station",
-     "file": "detail-f66-b8b1afbf.txt",
+     "file": "detail-f66-8b3b3e9c.bin",
      "at": [
       660.15,
       -1842.68,
@@ -5547,7 +5547,7 @@
     {
      "id": "f109",
      "name": "Hungarian Restaurant (Csárda)",
-     "file": "detail-f109-a544b19a.txt",
+     "file": "detail-f109-4f3745e5.bin",
      "at": [
       190.333,
       -726.167,
@@ -5559,7 +5559,7 @@
     {
      "id": "f91",
      "name": "Utah Building",
-     "file": "detail-f91-99ea349d.txt",
+     "file": "detail-f91-a385f5b5.bin",
      "at": [
       330.699,
       -662.65,
@@ -5571,7 +5571,7 @@
     {
      "id": "f105",
      "name": "Utah Literature booth",
-     "file": "detail-f105-438523f0.txt",
+     "file": "detail-f105-9381ed11.bin",
      "at": [
       220.614,
       -584.122,
@@ -5583,7 +5583,7 @@
     {
      "id": "f92",
      "name": "Idaho Building",
-     "file": "detail-f92-94b94eea.txt",
+     "file": "detail-f92-4fb035e4.bin",
      "at": [
       393.31,
       -800.75,
@@ -5595,7 +5595,7 @@
     {
      "id": "f93",
      "name": "Lincoln Homestead (Illinois) and Maine Building",
-     "file": "detail-f93-4ce8ff4c.txt",
+     "file": "detail-f93-153be9cb.bin",
      "at": [
       446.05,
       -880.33,
@@ -5607,7 +5607,7 @@
     {
      "id": "f94",
      "name": "Illinois Rest Pavilion",
-     "file": "detail-f94-eb5d7024.txt",
+     "file": "detail-f94-be44c37c.bin",
      "at": [
       446.05,
       -880.33,
@@ -5619,7 +5619,7 @@
     {
      "id": "f98",
      "name": "New York Building",
-     "file": "detail-f98-6713d439.txt",
+     "file": "detail-f98-cda6a5e1.bin",
      "at": [
       359.06,
       -1014.46,
@@ -5631,7 +5631,7 @@
     {
      "id": "f80",
      "name": "Y.W.C.A. Building",
-     "file": "detail-f80-319e0e99.txt",
+     "file": "detail-f80-7855e15f.bin",
      "at": [
       492.5,
       -1114.4,
@@ -5643,7 +5643,7 @@
     {
      "id": "sunken-gardens",
      "name": "Sunken Gardens",
-     "file": "detail-sunken-gardens-d486a0b1.txt",
+     "file": "detail-sunken-gardens-d6c040c2.bin",
      "at": [
       259.06,
       -1593.45,
@@ -5655,7 +5655,7 @@
     {
      "id": "lakefront",
      "name": "Lake front: the Band Stand, its plaza, the Esplanade and the Grand Stairway",
-     "file": "detail-lakefront-d24df8a8.txt",
+     "file": "detail-lakefront-c835f29e.bin",
      "at": [
       -195.984,
       -911.656,
@@ -5670,7 +5670,7 @@
     {
      "id": "walkways",
      "name": "Walkways",
-     "file": "detail-walkways-80fad3dd.txt",
+     "file": "detail-walkways-999dfc8d.bin",
      "at": [
       -456.56,
       -1558.99,
@@ -5682,7 +5682,7 @@
     {
      "id": "f360",
      "name": "Government peninsula: Life Saving Station, Piehl's restaurant and the totem poles",
-     "file": "detail-f360-9d08cead.txt",
+     "file": "detail-f360-457d2f16.bin",
      "at": [
       -1496.0,
       796.0,
@@ -5702,7 +5702,7 @@
     {
      "id": "bridge-of-nations",
      "name": "Bridge of Nations",
-     "file": "detail-bridge-of-nations-2212ec05.txt",
+     "file": "detail-bridge-of-nations-b41f82b6.bin",
      "at": [
       -999.5,
       -970.0,
@@ -5714,7 +5714,7 @@
     {
      "id": "f339",
      "name": "Exposition Guards' camp and the U.S. Military Camp",
-     "file": "detail-f339-d2470713.txt",
+     "file": "detail-f339-7367de65.bin",
      "at": [
       -996.0,
       -4.0,
@@ -5729,7 +5729,7 @@
     {
      "id": "f189",
      "name": "Trail stairway and booth",
-     "file": "detail-f189-82193102.txt",
+     "file": "detail-f189-ce48d587.bin",
      "at": [
       -846.0,
       -1354.0,
@@ -5741,7 +5741,7 @@
     {
      "id": "f375",
      "name": "Homer Davenport's Farm and the Holland Bakery",
-     "file": "detail-f375-0f4175fe.txt",
+     "file": "detail-f375-d881d1bb.bin",
      "at": [
       -1029.24,
       -1434.77,
@@ -5756,7 +5756,7 @@
     {
      "id": "f191",
      "name": "Emergency Hospital",
-     "file": "detail-f191-fe8067ec.txt",
+     "file": "detail-f191-179ec97a.bin",
      "at": [
       -817.55,
       -2049.34,
@@ -5771,7 +5771,7 @@
     {
      "id": "f299",
      "name": "Robert Burns' Cottage and the ginseng lattice",
-     "file": "detail-f299-9843aa86.txt",
+     "file": "detail-f299-883dc236.bin",
      "at": [
       -1048.46,
       -1748.09,
@@ -5786,7 +5786,7 @@
     {
      "id": "f78",
      "name": "Dancing Pavilion",
-     "file": "detail-f78-4f83344e.txt",
+     "file": "detail-f78-0e9c80b7.bin",
      "at": [
       469.6,
       -1037.1,
@@ -5798,7 +5798,7 @@
     {
      "id": "f79",
      "name": "Majestic Ranges",
-     "file": "detail-f79-8d8dfcec.txt",
+     "file": "detail-f79-c7086571.bin",
      "at": [
       580.7,
       -1101.7,
@@ -5810,7 +5810,7 @@
     {
      "id": "statue-7",
      "name": "The Buffalo Dance (statue)",
-     "file": "detail-statue-7-7f41a4aa.txt",
+     "file": "detail-statue-7-e8891811.bin",
      "at": [
       296.0,
       -1154.0,
@@ -5822,7 +5822,7 @@
     {
      "id": "statue-8",
      "name": "A Step Toward Civilization (statue)",
-     "file": "detail-statue-8-f2087d35.txt",
+     "file": "detail-statue-8-0d35b525.bin",
      "at": [
       1406.45,
       -1240.75,
@@ -5834,7 +5834,7 @@
     {
      "id": "statue-15",
      "name": "Boat Landing groups: Venus and Neptune",
-     "file": "detail-statue-15-3e1ebe54.txt",
+     "file": "detail-statue-15-8b53db41.bin",
      "at": [
       -196.0,
       -1504.0,
@@ -5846,7 +5846,7 @@
     {
      "id": "fence",
      "name": "Boundary fence",
-     "file": "detail-fence-7648938b.txt",
+     "file": "detail-fence-6ccf5032.bin",
      "at": [
       -561.74,
       -614.69,
@@ -5856,7 +5856,7 @@
      "source": "the perimeter typed from the Sanborn and photos: 10 ft board fence on the town side and through the lake on the east, wire round the north and west; heights assumed (fence-model/README.md)"
     }
    ],
-   "note": "GLB (deflate + base64) in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
+   "note": "GLB, packed (lewis-clark-1905-model/scripts/pack_glb.py; model/unpack_glb.js turns it back) and deflated, in metres: +X plan right, -Z plan top, +Y up; place at origin + at (ft, NAVD88), turned rot_ccw_deg counter-clockwise; shown in 1905 in place of the building's block"
   },
   "fair_craft": {
    "kind": "models",
@@ -5868,15 +5868,15 @@
    "models": [
     {
      "id": "city_of_portland",
-     "file": "craft-city_of_portland-c14107a1.txt"
+     "file": "craft-city_of_portland-5cfa9905.bin"
     },
     {
      "id": "gelatine",
-     "file": "craft-gelatine-a3d9c5e8.txt"
+     "file": "craft-gelatine-eccb167f.bin"
     },
     {
      "id": "captive_balloon",
-     "file": "craft-captive_balloon-519b5d22.txt"
+     "file": "craft-captive_balloon-4ab643ea.bin"
     }
    ],
    "source": "photos of the airships and the balloon with people for scale (airship-model/README.md)"

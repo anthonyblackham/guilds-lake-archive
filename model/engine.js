@@ -10,19 +10,27 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { clockToS } from "./flight.js?v=2026-12-22c";
+import { clockToS } from "./flight.js?v=2026-12-23a";
+import { unpackGlb } from "./unpack_glb.js?v=2026-12-23a";
 
 const COLOUR = { frame: [222, 205, 168], brick: [168, 92, 70], stone: [160, 160, 152], green: [150, 165, 130], iron: [140, 145, 150] };
 const FAIR = [240, 236, 224], CITY_OF_FAIR_MAP = [205, 196, 178], ROOF = [120, 104, 92], HIGHLIGHT = [214, 96, 48];
 const STOREY_DEFAULT = 12, FINE_RADIUS = 4500, STRUCT_RADIUS = 4500, ROUTE_ABOVE = 300;
 const SANBORN_YEARS = 15;   // how long an undated-end Sanborn footprint is assumed to stand after its edition
 
-export async function inflateText(url) {
-  const t = (await (await fetch(url)).text()).trim();
-  const s = atob(t), b = new Uint8Array(s.length);
-  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+export async function inflateText(url) {   // a deflated data file: .bin as it is, .txt as base64 text
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  let b;
+  if (url.endsWith(".bin")) b = await r.arrayBuffer();
+  else {
+    const s = atob((await r.text()).trim()); b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  }
   return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
 }
+const glbScene = async url => (await new GLTFLoader().parseAsync(unpackGlb(new Uint8Array(await inflateText(url))).buffer, "")).scene;
+const PARALLEL = 6;   // detailed models fetched at a time
 const getJSON = async url => (await fetch(url)).json();
 
 // Ground maps streamed from a web tile service instead of a fixed exported image: each terrain piece gets its own
@@ -122,36 +130,68 @@ export class Engine {
     this.man = await (await fetch(this.base + "manifest.json", { cache: "no-cache" })).json();   // always the current data (file names are content-hashed)
     [this.ox, this.oy] = this.man.origin;
     this.structTiles = {}; this.items = [];
+    // everything the first view needs, asked for together; the detailed models follow once it stands (loadDetail)
+    const L = this.man.layers, F = L.fair_lod1, T = L["terrain.c1902_05"];
+    this.early = {};
+    for (const f of [F.file, L.backdrop.file, T?.overview.file, T?.dip?.overview?.file, L.hills_1906?.file]) if (f) (this.early[f] = inflateText(this.base + f)).catch(() => {});
+    const lines = Promise.all(["water", "water_lines", "transport", "grounds", "fair_ways", "route", "surveys"].map(k => L[k] ? getJSON(this.base + L[k].file) : null));
+    lines.catch(() => {});
     if (!this.lite) await this.structuresNear(0, 0);
-    const F = this.man.layers.fair_lod1;
-    const b = await inflateText(this.base + F.file);
+    const b = await this.data(F.file);
     this.fairMesh = { pos: new Float32Array(b, 0, F.vertices * 3), idx: new Uint32Array(b, F.pos_bytes, F.triangles * 3), ranges: F.buildings };
     this.fairMeshIds = new Set(F.buildings.map(r => r[0]));
-    await this.loadDetail();
-    const L = this.man.layers;
-    [this.water, this.waterLines, this.transport, this.grounds, this.fairWays, this.route, this.surveys] = await Promise.all(
-      ["water", "water_lines", "transport", "grounds", "fair_ways", "route", "surveys"].map(k => L[k] ? getJSON(this.base + L[k].file) : null));
+    this.detail = []; this.detailIds = new Set();
+    this.detailWanted = new Set((L.fair_detail?.models || []).flatMap(d => [d.id, ...(d.also || [])]));
+    [this.water, this.waterLines, this.transport, this.grounds, this.fairWays, this.route, this.surveys] = await lines;
     this.terrainCache = {};
     await this.buildBackdrop();
   }
+  data(file) { const p = this.early?.[file]; if (p) delete this.early[file]; return p || inflateText(this.base + file); }   // asked for early in load(), or now
 
   // ---------- detailed fair building models (manifest fair_detail): a GLB in metres placed at origin + at (ft, NAVD88),
   // turned counter-clockwise; each mesh is baked into the engine frame so picking treats it like the other structures
+  // Started by the first apply(), several at a time, the walks and lawns first; a building's plain block stands until its
+  // model is here, and stays if the model cannot be had. onDetail(done, of, lost) tells the page.
   async loadDetail() {
-    this.detail = [];
-    for (const d of this.man.layers.fair_detail?.models || []) {
-      const gltf = await new GLTFLoader().parseAsync(await inflateText(this.base + d.file), "");
-      const root = gltf.scene;
-      root.scale.setScalar(1 / 0.3048);
-      root.rotation.y = THREE.MathUtils.degToRad(d.rot_ccw_deg);
-      root.position.set(d.at[0], d.at[2], -d.at[1]);
-      root.updateMatrixWorld(true);
-      const meshes = [];
-      root.traverse(o => { if (o.isMesh && !o.material.name.startsWith("ground")) meshes.push(o); });   // its own pad (and ground_* review-only parts): the terrain is here
-      for (const o of meshes) { o.matrixAutoUpdate = false; o.matrix.copy(o.matrixWorld); }
-      this.detail.push({ id: d.id, name: d.name, meshes, also: d.also || [] });
-    }
-    this.detailIds = new Set(this.detail.flatMap(d => [d.id, ...d.also]));   // also: other blocks one model stands for
+    const queue = (this.man.layers.fair_detail?.models || []).map((d, order) => ({ d, order })), of = queue.length;
+    let done = 0, lost = 0;
+    queue.sort((a, b) => (b.d.id === "walkways") - (a.d.id === "walkways"));
+    this.onDetail?.(0, of, 0);
+    await Promise.all(Array.from({ length: PARALLEL }, async () => {
+      for (let q; (q = queue.shift());) {
+        const { d, order } = q;
+        try { this.addDetail(d, order, await glbScene(this.base + d.file).catch(() => glbScene(this.base + d.file))); done++; }   // once more before giving up
+        catch (err) { lost++; console.warn(d.name, err); for (const id of [d.id, ...(d.also || [])]) this.detailWanted.delete(id); }
+        this.onDetail?.(done, of, lost);
+        await new Promise(ok => setTimeout(ok));                 // let the page draw and answer the mouse in between
+      }
+    }));
+    if (lost && this.state) this.buildStructures(year(this.state.date), this.state.detail);   // draw the blocks that were waiting for a lost model
+  }
+  addDetail(d, order, root) {
+    root.scale.setScalar(1 / 0.3048);
+    root.rotation.y = THREE.MathUtils.degToRad(d.rot_ccw_deg);
+    root.position.set(d.at[0], d.at[2], -d.at[1]);
+    root.updateMatrixWorld(true);
+    const meshes = [];
+    root.traverse(o => { if (o.isMesh && !o.material.name.startsWith("ground")) meshes.push(o); });   // its own pad (and ground_* review-only parts): the terrain is here
+    for (const o of meshes) { o.matrixAutoUpdate = false; o.matrix.copy(o.matrixWorld); }
+    const e = { id: d.id, name: d.name, meshes, also: d.also || [], order }, ids = [d.id, ...e.also];   // also: other blocks one model stands for
+    this.detail.push(e); this.detail.sort((a, b) => a.order - b.order);
+    for (const id of ids) this.detailIds.add(id);
+    const mesh = this.fairShown;                                 // 1905 is on show: swap the block for the model
+    if (!mesh?.parent) return;
+    this.setHot(null);
+    this.collapse(mesh.geometry.index, ids); this.showDetail(e);
+  }
+  collapse(index, ids) {      // take blocks out of the fair mesh, keeping the triangle count (picking ranges stay valid)
+    const F = this.fairMesh, want = new Set(ids);
+    for (const [id, s0, c0] of F.ranges) if (want.has(id)) index.array.fill(index.array[s0 * 3], s0 * 3, (s0 + c0) * 3);
+    index.needsUpdate = true;
+  }
+  showDetail(d) {
+    const info = this.items.find(i => i.id === d.id) || { id: d.id, name: d.name, role: "fair" };
+    for (const o of d.meshes) { o.userData.picks = [{ start: 0, count: Infinity, info }]; this.groups.fair.add(o); }
   }
 
   // Baldwin's airships and captive balloon (manifest fair_craft), in ft about their own origins; flight.js moves them.
@@ -159,7 +199,7 @@ export class Engine {
   async craft(id) {
     const d = this.man.layers.fair_craft?.models.find(m => m.id === id);
     if (!d) return null;
-    const root = (await new GLTFLoader().parseAsync(await inflateText(this.base + d.file), "")).scene;
+    const root = await glbScene(this.base + d.file);
     const group = new THREE.Group(); let screw = null;
     root.scale.setScalar(1 / 0.3048); group.add(root); root.updateMatrixWorld(true);
     root.traverse(o => { if (o.isMesh && o.material.name === "screw") screw = o; });
@@ -185,7 +225,7 @@ export class Engine {
   async period(name) {
     if (this.terrainCache[name]) return this.terrainCache[name];
     const T = this.man.layers["terrain." + name], O = T.overview;
-    const hts = new Int16Array(await inflateText(this.base + O.file));
+    const hts = new Int16Array(await this.data(O.file));
     const p = { name, T, O, hts, x0: T.x0 + O.cell / 2, y1: T.y1 - O.cell / 2, fine: {} };
     p.h = (X, Y) => {  // bilinear on the overview, NAVD88 ft
       const u = Math.min(Math.max((X - p.x0) / O.cell, 0), O.w - 1.001), v = Math.min(Math.max((p.y1 - Y) / O.cell, 0), O.h - 1.001);
@@ -200,7 +240,7 @@ export class Engine {
   // dip: how far each vertex is drawn below its height (terrain layer's "dip"), so the ground stays under the fair's grass
   async dipOf(T, key) {
     const d = key ? T.dip?.tiles[key] : T.dip?.overview;
-    return d ? new Int16Array(await inflateText(this.base + d.file)) : null;
+    return d ? new Int16Array(await this.data(d.file)) : null;
   }
   gridMesh(hts, w, h, x0c, y1c, cell, scale, back, dip = null) {
     const g = new THREE.PlaneGeometry((w - 1) * cell, (h - 1) * cell, w - 1, h - 1);
@@ -399,7 +439,7 @@ export class Engine {
   // ---------- the hills before the cuts (1906 sheets), drawn over the terrain where they have data
   async buildHills() {
     if (this.groups.hills_1906.children.length) return;
-    const L = this.man.layers.hills_1906, hts = new Int16Array(await inflateText(this.base + L.file));
+    const L = this.man.layers.hills_1906, hts = new Int16Array(await this.data(L.file));
     this.hillsGrid = { L, hts };
     const pos = [], col = [], idx = [], id = new Int32Array(L.w * L.h).fill(-1), c = new THREE.Color();
     const low = new THREE.Color(0xa7ad86), mid = new THREE.Color(0x8e9a6c), high = new THREE.Color(0x5f6f4c);
@@ -497,7 +537,7 @@ export class Engine {
       if (end != null && end < yr) continue;
       const fairRow = it.id.startsWith("f");
       if (fairRow && yr !== 1905) continue;                    // the exposition stood one summer
-      if (fairRow && useFairMesh && (this.fairMeshIds.has(it.id) || this.detailIds?.has(it.id))) continue;
+      if (fairRow && useFairMesh && (this.fairMeshIds.has(it.id) || this.detailWanted?.has(it.id))) continue;
       const A = fairRow && it.role === "fair" ? acc.fair : acc.city;
       const ring = it.xy[0];
       const gz = ring.map(([x, y]) => h(x, y));
@@ -523,12 +563,8 @@ export class Engine {
       for (let i = 0; i < n; i++) { pos[3 * i] = F.pos[3 * i]; pos[3 * i + 1] = F.pos[3 * i + 2]; pos[3 * i + 2] = -F.pos[3 * i + 1]; }
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      let idx = F.idx;
-      if (this.detailIds?.size) {   // a building with a detailed model: collapse its triangles (picking ranges stay valid)
-        idx = F.idx.slice();
-        for (const [id, s0, c0] of F.ranges) if (this.detailIds.has(id)) idx.fill(idx[s0 * 3], s0 * 3, (s0 + c0) * 3);
-      }
-      g.setIndex(new THREE.BufferAttribute(idx, 1));
+      g.setIndex(new THREE.BufferAttribute(F.idx.slice(), 1));
+      this.collapse(g.index, this.detailIds || []);
       g.computeVertexNormals();
       const col = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) col.set(FAIR.map(v => v / 255), 3 * i);
@@ -538,11 +574,8 @@ export class Engine {
       const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
       const byId = Object.fromEntries(this.items.filter(i => i.id.startsWith("f")).map(i => [i.id, i]));
       mesh.userData.picks = F.ranges.map(([id, s, c]) => ({ start: s, count: c, info: byId[id] || { id } }));
-      this.groups.fair.add(mesh);
-      for (const d of this.detail || []) {
-        const info = byId[d.id] || { id: d.id, name: d.name, role: "fair" };
-        for (const o of d.meshes) { o.userData.picks = [{ start: 0, count: Infinity, info }]; this.groups.fair.add(o); }
-      }
+      this.groups.fair.add(mesh); this.fairShown = mesh;
+      for (const d of this.detail || []) this.showDetail(d);
     }
   }
 
@@ -843,7 +876,7 @@ export class Engine {
 
   // ---------- Cascades backdrop, bent for the earth's curve, sunk under the city terrain
   async buildBackdrop() {
-    const B = this.man.layers.backdrop, h = new Int16Array(await inflateText(this.base + B.file));
+    const B = this.man.layers.backdrop, h = new Int16Array(await this.data(B.file));
     this.backdropHts = h;
     const g = new THREE.PlaneGeometry(1, 1, B.w - 1, B.h - 1); g.rotateX(-Math.PI / 2);
     const T = this.man.layers["terrain.today"], pos = g.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
@@ -885,6 +918,7 @@ export class Engine {
     if (flySeconds > 0 && this.started) this.fly = { from: { pos: this.camera.position.clone(), tgt: this.controls.target.clone() }, to, t0: performance.now(), dur: flySeconds * 1000 };
     else { this.camera.position.copy(to.pos); this.controls.target.copy(to.tgt); }
     this.started = true; this.placePins();
+    this.details ??= this.loadDetail();                          // the first view stands: now the detailed models
     this.labelsOn = state.labels ?? "landmarks";
     if (this.flight) { this.flight.stop(); this.flight.mode = state.camera.mode === "orbit" || !state.camera.mode ? "orbit" : state.camera.mode;
       this.controls.enabled = this.flight.mode === "orbit"; this.flight.group.visible = !!(state.layers || {}).route;
