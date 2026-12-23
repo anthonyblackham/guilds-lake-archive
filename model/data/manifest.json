@@ -5702,14 +5702,14 @@
     {
      "id": "bridge-of-nations",
      "name": "Bridge of Nations",
-     "file": "detail-bridge-of-nations-4005878d.txt",
+     "file": "detail-bridge-of-nations-2212ec05.txt",
      "at": [
       -999.5,
       -970.0,
       2.1
      ],
      "rot_ccw_deg": -78.73,
-     "source": "camera-matched model from the Sanborn plan and photos: 28 bays measured off MCL JWpic-000171, the sides from two LoC stereographs; the west landing's sculpture is an interpretation and the colours are assumed (bridge-model/README.md)"
+     "source": "camera-matched model from the Sanborn plan and photos: 28 bays measured off MCL JWpic-000171, the sides from two LoC stereographs; the east landing's groups are probably Philip Martiny's Venus and Neptune from St. Louis, their spacing assumed; the west landing's sculpture is an interpretation and the colours are assumed (bridge-model/README.md)"
     },
     {
      "id": "f339",
@@ -5806,6 +5806,42 @@
      ],
      "rot_ccw_deg": 97.9,
      "source": "camera-matched model from the Sanborn and matched photos; parts no photo shows assumed (majestic-model/README.md)"
+    },
+    {
+     "id": "statue-7",
+     "name": "The Buffalo Dance (statue)",
+     "file": "detail-statue-7-7f41a4aa.txt",
+     "at": [
+      296.0,
+      -1154.0,
+      79.6
+     ],
+     "rot_ccw_deg": 238.0,
+     "source": "camera-matched model from two matched photos; position within about 12 ft, the back assumed (buffalo-dance-model/README.md)"
+    },
+    {
+     "id": "statue-8",
+     "name": "A Step Toward Civilization (statue)",
+     "file": "detail-statue-8-f2087d35.txt",
+     "at": [
+      1406.45,
+      -1240.75,
+      68.6
+     ],
+     "rot_ccw_deg": -90.0,
+     "source": "camera-matched model from photos; position within about 10 ft (machinery-model/README.md)"
+    },
+    {
+     "id": "statue-15",
+     "name": "Boat Landing groups: Venus and Neptune",
+     "file": "detail-statue-15-3e1ebe54.txt",
+     "at": [
+      -196.0,
+      -1504.0,
+      2.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from two photos and the St. Louis Official Guide's pictures of Philip Martiny's fountains; probably those groups, position within about 10 ft, the platforms and backs assumed (small-buildings-model/README.md)"
     },
     {
      "id": "fence",
