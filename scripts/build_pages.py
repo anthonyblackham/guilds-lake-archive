@@ -371,6 +371,9 @@ describe as shaded relief in the same colours. Click any panel for the full-size
     theme, and the spots where the cameras stood.</p></a>
   <a class="door" href="stereographs/"><span class="k">Photographs</span><h3>The fair in stereo</h3>
     <p>Ninety stereograph cards from the Library of Congress, set wiggling so the 1905 scenes stand out in depth.</p></a>
+  <a class="door" href="statues/"><span class="k">Catalog</span><h3>The statues</h3>
+    <p>Sixteen statues and groups from the grounds: who made them, where they stood, which came from the St. Louis fair,
+    and the one still standing.</p></a>
   <a class="door" href="../model/#pin-fair"><span class="k">3D model</span><h3>The fair in 3D</h3>
     <p>The grounds, the lake and the hills in three dimensions, with the airship flying its loop over the Aeronautic
     Concourse.</p></a>
