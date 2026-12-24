@@ -57,7 +57,7 @@ Blackham)*. The scans the lines were traced from belong to their archives; see e
   at the sheet's lower right (residuals under 11 ft); the drawn Cornell Road and Summit Court fall on today's within
   10-20 ft. The heights written on the sheet read about 9 ft below today's ground (median), outside the working as well
   as inside it, which looks like a different datum; it is not confirmed, so `elev_city` = printed and every point is
-  flagged. The cut areas are the user's tracing of the sheet's dated edges; the dates are as written on the lines.
+  flagged. The cut areas are the author's tracing of the sheet's dated edges; the dates are as written on the lines.
 - **Forestry extension:** the stadia shots carry their own benchmark and read about 15 ft high against the city
   datum; `elev_city` = printed - 15. One short Russell & Blyth 300 ft piece reads ~12 ft below today's ground (flagged).
 - **Port of Portland 1922:** printed on the U.S.G.S. datum, so `elev_city` = printed + 2.45 ft (NAVD88 = printed +
@@ -111,3 +111,8 @@ derived, modern data), `source` (in words), `source_id` (catalogue id), `flag`, 
 ## Rebuilding
 `python scripts/export_hydrography.py` regenerates the file from the project's working layers, the 1922 trace on true ground
 (`pop1922_trueground.gpkg`) and the West Channel yardage table, the NHD extract and the 1996 flood hazard download.
+
+# The 1905 fair
+
+The fairground as map data (buildings, fence, walks, lawns, trees, lamps, statues) lives with the 3D model:
+[Lewis & Clark Fair 1905: A GIS Reconstruction](https://github.com/anthonyblackham/lewis-clark-1905-model/tree/main/gis).

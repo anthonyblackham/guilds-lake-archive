@@ -374,15 +374,21 @@ describe as shaded relief in the same colours. Click any panel for the full-size
   <a class="door" href="statues/"><span class="k">Catalog</span><h3>The statues</h3>
     <p>Sixteen statues and groups from the grounds: who made them, where they stood, which came from the St. Louis fair,
     and the one still standing.</p></a>
-  <a class="door" href="../model/#pin-fair"><span class="k">3D model</span><h3>The fair in 3D</h3>
-    <p>The grounds, the lake and the hills in three dimensions, with the airship flying its loop over the Aeronautic
-    Concourse.</p></a>
+  <a class="door" href="../model/#pin-fair"><span class="k">3D model</span><h3>The lake and the hills in 3D</h3>
+    <p>The fair in its wider setting, before and after the hills were washed into the lake, with the airship flying its
+    loop over the Aeronautic Concourse.</p></a>
 </div>
+
+<h2>The fair, rebuilt to scale</h2>
+<p><a href="https://anthonyblackham.com/lewis-clark-1905-model/">Lewis &amp; Clark Fair 1905: A GIS Reconstruction</a> puts the photographs, plans and maps in this
+archive to work: the whole fairground in 3D as it stood in June 1905, and as map data you can open in QGIS or ArcGIS.</p>
+<p><a class="dl" href="https://anthonyblackham.com/lewis-clark-1905-model/">Open the 3D model</a>
+&nbsp; <span class="note"><a href="https://github.com/anthonyblackham/lewis-clark-1905-model/tree/main/gis">Map data (GeoPackage) and what is in it</a> &middot; <a href="https://github.com/anthonyblackham/lewis-clark-1905-model">Files and sources</a></span></p>
+<figure class="overview"><a href="https://github.com/anthonyblackham/lewis-clark-1905-model/tree/main/gis"><img loading="lazy" src="https://raw.githubusercontent.com/anthonyblackham/lewis-clark-1905-model/main/gis/fair-map.png" alt="Map of the 1905 fair: buildings coloured by group, the lake, fence, walks, lawns, trees, lamps and statues"></a>
+<figcaption>The map data, drawn. Buildings are coloured by the ground plan's groups; the lake is at fair level.</figcaption></figure>
 
 <h2>Coming to this page</h2>
 <div class="doors">
-  <div class="door soon"><span class="k">Data</span><h3>Fair buildings</h3>
-    <p>The footprints as a free GeoPackage, with names, concessions and sources.</p></div>
   <div class="door soon"><span class="k">Story</span><h3>The fair and the lake</h3>
     <p>How a lake nobody wanted became a world's fair, and what the fair set off.</p></div>
 </div>
@@ -403,7 +409,8 @@ describe as shaded relief in the same colours. Click any panel for the full-size
     write("fair/index.html", page("The 1905 Exposition - Guild's Lake Archive",
                                   [("Guild's Lake Archive", ""), ("The fair", None)],
                                   "<h1>The 1905 Exposition</h1><p>For one summer, Guild's Lake was a world's fair. "
-                                  "Drag the map to see where it stood.</p>", fair, 1))
+                                  "Drag the map to see where it stood.</p>",
+                                  fair, 1))
 
     write("topography/index.html", page("Historic topography - Guild's Lake Archive",
                                         [("Guild's Lake Archive", ""), ("Maps & data", None)],
