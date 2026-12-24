@@ -178,7 +178,7 @@ function sorted(list) {
 }
 function card(d) {
   const img = d.thumb ? `<img loading="lazy" src="${esc(d.thumb)}" alt="">`
-    : `<div class="none"><b>${esc(d.kind || "item")}</b>${d.rights === "permission" ? "Preview not published" : "No preview"}<br>see ${esc(d.holder)}</div>`;
+    : `<div class="none"><b>${esc(d.kind || "item")}</b>No preview<br>see ${esc(d.holder)}</div>`;
   return `<button class="card" type="button" data-id="${esc(d.id)}"><div class="thumb">${img}</div>
     <div class="meta"><span class="kind">${esc(d.kind || "")}</span><span class="t">${esc(d.title)}</span>
     <span class="s">${esc(d.date || "undated")} · ${esc(d.holder)}</span></div></button>`;

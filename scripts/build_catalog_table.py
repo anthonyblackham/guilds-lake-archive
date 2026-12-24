@@ -109,6 +109,25 @@ def collect(project):
     return items
 
 
+SMALL = 400      # px: previews of pictures whose holder asks for permission to reproduce them (author, 2026-12-23: small, credited, linked to the holder)
+NO_HOLDER = {"uo-copy-uo-westover-1", "uo-copy-uo-westover-2", "misc-westover-1921"}      # nobody to credit yet: no preview
+
+
+def finish(out, project):
+    """Last step, on every row: the city archives' record links (catalog/efiles_records.csv) and the small previews."""
+    with open(HERE / "catalog" / "efiles_records.csv", newline="", encoding="utf-8") as f:
+        rec = {r["archive_id"]: r["url"] for r in csv.DictReader(f)}
+    for r in out:
+        r["url_original"] = r["url_original"] or rec.get(r["archive_id"], "")
+        if "oregondigital.org/catalog?q=" in r["url_original"]:
+            r["url_original"] = re.sub(r"_print.*$", "", r["url_original"])
+        src = project / r["local_path"]
+        if not r["thumb"] and r["rights"] in ("permission", "unknown") and r["id"] not in NO_HOLDER and r["local_path"] and src.exists():
+            if make_thumb(src, HERE / "thumbs" / f"{r['id']}.jpg", SMALL):
+                r["thumb"] = f"thumbs/{r['id']}.jpg"
+    return out
+
+
 def make_thumb(src, dst, size=640):
     """640 px JPEG from an image (large mosaics read reduced) or a PDF's first page."""
     import cv2
@@ -313,7 +332,7 @@ def step4(project):
         if od:
             url = f"https://oregondigital.org/concern/images/{od.group(1)}"
         elif callno:
-            url = "https://oregondigital.org/catalog?q=" + callno.replace("_print_copy1", "")
+            url = "https://oregondigital.org/catalog?q=" + re.sub(r"_print.*$", "", callno)      # Oregon Digital knows the number without "_print"
         else:
             url = ""
         desc = re.sub(r"^.*?\)\.?\s*", "", L.split('"', 2)[-1]).strip() if q else ""
@@ -408,6 +427,7 @@ def main():
         row = {k: r.get(k, "") for k in FIELDS}
         row["thumb"] = thumb
         out.append(row)
+    finish(out, project)
     with open(HERE / "catalog" / "sources.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader(); w.writerows(out)
     from collections import Counter
