@@ -82,7 +82,7 @@ and credit (CC BY 4.0), same coordinate system (EPSG:2913) and height datum (Cit
 ## Layers
 | Layer | What |
 |---|---|
-| `lakes` | Guild's Lake in **1852** (GLO meanders, M/1542, 229 ac), **Aug 1902** (Huber & Maxwell, 8 ft shore, 283 ac) and **1905** (fair time, ~13 ft, 306 ac; derived) and **Sep 1922** (Port of Portland sheet 1, 9.35 ft, 83 ac); **Kittredge Lake** (Port of Portland, Dec 1922, 9.35 ft) and **Doane Lake** (county survey G8/15, c. 1906-10) |
+| `lakes` | Guild's Lake in **1852** (GLO meanders, M/1542, 229 ac), **Aug 1902** (Huber & Maxwell, 8 ft shore, 283 ac) and **1905** (fair time, 18 ft, 364 ac; derived) and **Sep 1922** (Port of Portland sheet 1, 9.35 ft, 83 ac); **Kittredge Lake** (Port of Portland, Dec 1922, 9.35 ft) and **Doane Lake** (county survey G8/15, c. 1906-10) |
 | `river` | the Willamette at its water line on the Port of Portland's two 1922 surveys (Sep and Dec 1922, 6.05 ft = 3.6 ft U.S.G.S.): the main channel and the West Channel behind Swan Island, plus a separate strip the tracer carried across between the sheets (flagged **extrapolated**) |
 | `streams` | Balch Creek as drawn **c. 1910** (Forestry Extension sheet) and **1896** (USGS), and **today** from the USGS National Hydrography Dataset, split into open channel and the piped section under the fill |
 | `sewers` | the Balch Gulch trunk sewer across the lake bed from the City of Portland's storm pipe records: the 1921 54 in monolithic concrete main (part still in service, part abandoned 2016) and the later pipes on its line (1972, 2016, undated), picked out along its path on the Port of Portland's 1924 reclamation map |
@@ -96,9 +96,10 @@ abandoned, open or piped today), `date`, `date_to` and `date_qualifier` (ISO 860
 derived, modern data), `source` (in words), `source_id` (catalogue id), `flag`, `note`.
 
 ## Notes
-- **1905 lake** is derived: the 13 ft contour of the Huber & Maxwell 1902 ground, connected to the 1902 lake. The
-  level comes from the Oregon Daily Journal (8 Mar 1907: "eight feet of water during the exposition") and Olmsted's
-  planned El. 12. It is only as complete as Huber's traced contours.
+- **1905 lake** is derived, and is the same shoreline as in the
+  [fair reconstruction](https://github.com/anthonyblackham/lewis-clark-1905-model/tree/main/gis): the Huber & Maxwell 1902 ground filled to
+  18 ft, the lake level printed on the 1905 Sanborn, less the ground built up for the fair, stopped at the dam on the outlet slough. The level
+  is uncertain: Olmsted planned 12 ft, and the Oregon Daily Journal's "eight feet of water" (8 Mar 1907) works out to about 13.
 - **Pence canal and flume** are what the 1906 map shows, not what was built (about 26 miles built against 35 claimed).
 - **1922 water lines** are the Port's own: 3.6 ft U.S.G.S. for the river and 6.9 ft U.S.G.S. for the creeks and lakes
   on the survey days (city = U.S.G.S. 1922 + 2.45 ft). The lakes stood 3.3 ft above the river behind the fill.

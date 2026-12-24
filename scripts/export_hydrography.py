@@ -88,43 +88,12 @@ def rec(name, kind, status, date, source, source_id="", method="hand", date_to="
             "note": note}
 
 
-def fair_time_lake(level=13.0, cell=10.0):
-    """The lake at fair time: everything below `level` on the Huber & Maxwell 1902 ground (its traced contours and
-    soundings, from historic_topography.gpkg), connected to the 1902 lake."""
-    sys.path.insert(0, str(HERE / "scripts" / "figures"))
-    import topo_cards as TC
-    feats = []
-    for L, _ in list_layers(TOPO):
-        if L.startswith("huber_1902"):
-            m, _, g, d = read(TOPO, layer=L)
-            f = dict(zip(m["fields"], d))
-            for q, e, k in zip(from_wkb(g), f["elev_city"], f["kind"]):
-                if e is not None and np.isfinite(e) and k in ("contour", "sounding", "spot"):
-                    feats.append((q, float(e)))
-    lake02 = translate(layer(Q / "expo-model.gpkg", "huber_1902_lakebed_refit")[0][0], *HUBER_SHIFT)
-    x0, y0, x1, y1 = lake02.buffer(1500).bounds
-    gx, gy = np.meshgrid(np.arange(x0, x1, cell), np.arange(y1, y0, -cell))
-    z = TC.own_surface(feats, gx.astype(np.float32), gy.astype(np.float32), near_ft=400.0)
-    wet = (np.nan_to_num(z, nan=99) < level).astype(np.uint8)
-    seed = np.zeros_like(wet)
-    lk = np.array(lake02.exterior.coords)
-    cv2.fillPoly(seed, [np.c_[(lk[:, 0] - x0) / cell, (y1 - lk[:, 1]) / cell].round().astype(np.int32)], 1)
-    wet = np.maximum(wet, seed)
-    n, lab = cv2.connectedComponents(wet)
-    keep = np.isin(lab, np.unique(lab[(seed > 0) & (wet > 0)]))
-    keep = cv2.morphologyEx(keep.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    cs, hier = cv2.findContours(keep, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
-    polys = []
-    for i, c in enumerate(cs):
-        if hier[0][i][3] != -1 or len(c) < 4:
-            continue
-        ring = [(x0 + (p[0][0] + 0.5) * cell, y1 - (p[0][1] + 0.5) * cell) for p in c]
-        holes = [[(x0 + (p[0][0] + 0.5) * cell, y1 - (p[0][1] + 0.5) * cell) for p in cs[j]]
-                 for j in range(len(cs)) if hier[0][j][3] == i and len(cs[j]) >= 4]
-        pg = Polygon(ring, holes).buffer(0)
-        if pg.area > 43560:
-            polys.append(pg)
-    return unary_union(polys).simplify(4)
+def fair_time_lake():
+    """The lake at fair time, with its record: the `lake` layer of the 1905 fair reconstruction (lewis-clark-1905-model/gis),
+    so the two projects publish one shoreline."""
+    q, a = layer(HERE.parent / "lewis-clark-1905-model" / "gis" / "lewis_clark_fair_1905.gpkg", "lake")[0]
+    return q, rec("Guild's Lake", "lake", "existing", "1905", a["source"], a["source_id"], method="derived", level=float(a["level_ft_city"]),
+                  flag="derived; the level is uncertain (12 to 18 ft in different sources)", note=a["note"])
 
 
 def city_trunk_sewer(trace, near_ft=30.0):
@@ -182,12 +151,7 @@ def main():
                  "Huber & Maxwell survey (Olmsted job 2399 plan 9), the user's outline re-fitted to the 14-corner "
                  "georeference", "map-job02399-plan09-huber-maxwell-survey-blu", level=8.0,
                  note="low water before the fair; 8 ft = the shore the soundings are measured from")))
-    rows.append((fair_time_lake(), rec("Guild's Lake", "lake", "existing", "1905", "derived from the Huber & Maxwell "
-                 "1902 contours and soundings; level from the Oregon Daily Journal (8 Mar 1907, p 5: 'eight feet of "
-                 "water during the exposition') and Olmsted's planned El. 12", "map-job02399-plan09-huber-maxwell-"
-                 "survey-blu", method="derived", level=13.0,
-                 flag="derived: the 13 ft contour of the 1902 ground; only as complete as Huber's traced lines",
-                 note="the fair-time lake (the shore raised by damming and dredging)")))
+    rows.append(fair_time_lake())
     pw = {str(a["notes"]): q for q, a in layer(POP, "water")}
     rows.append((pw["Guilds Lake"], rec("Guild's Lake", "lake", "existing", "Sep 1922", "The Port of Portland, "
                  "Topographic Map of Guild's Lake, sheet 1 (surveyed Sep 1922), the user's outline", POP1, level=POP_LAKES,
