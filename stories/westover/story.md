@@ -1,7 +1,7 @@
 ---
 title: Westover Terraces
 subtitle: How two Seattle regraders washed Goldsmith Hill into Guild's Lake and sold the terraces it left, 1909-1914
-status: Draft. All five chapters, for review.
+status: Five chapters.
 ---
 
 Above NW Cornell Road, where Westover Road climbs in long curves between terraced lots, there was a hill. Between 1910

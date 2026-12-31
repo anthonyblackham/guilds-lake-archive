@@ -1,7 +1,7 @@
 ---
 title: Filling Guild's Lake
 subtitle: How the Port of Portland pumped the Willamette into Guild's Lake for the railroads and the landowners, 1921-1929
-status: Draft. All five chapters, for review; 1923-1929 rest on one secondary source.
+status: Five chapters. 1923-1929 rest on one secondary source.
 ---
 
 Lafe Pence and then Lewis-Wiley set out to fill Guild's Lake by washing the West Hills into it. Between them they

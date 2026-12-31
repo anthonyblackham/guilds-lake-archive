@@ -1,7 +1,7 @@
 ---
 title: Over Portland by Airship
 subtitle: Lincoln Beachey, the boy aeronaut, and his flight from the Exposition to a downtown roof, September 1905
-status: Draft. All four chapters, for review.
+status: Four chapters.
 ---
 
 On a late September morning in 1905 an airship rose from the Aeronautic Concourse at the Lewis and Clark Exposition,

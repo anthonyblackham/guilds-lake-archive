@@ -1,7 +1,7 @@
 ---
 title: Lafe Pence and the Scotch Nubbin
 subtitle: How a promoter set out to wash the West Hills into Guild's Lake, 1905-1909
-status: Draft. All seven chapters, for review.
+status: Seven chapters.
 ---
 
 ## 1. The promoter
