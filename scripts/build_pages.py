@@ -203,7 +203,7 @@ def main():
   <a class="door" href="site/"><span class="k">Sources</span><h3>The catalogue</h3>
     <p>{n_sources:,} photographs, maps, surveys, letters and newspaper pages, each linked to the archive that holds the original.</p></a>
   <a class="door" href="stories/"><span class="k">Stories</span><h3>Illustrated write-ups</h3>
-    <p>What the sources say, told with maps and pictures: Lafe Pence and the Scotch Nubbin, Lewis-Wiley and Westover Terraces, the dredges that filled the lake, and Lincoln Beachey's airship flight over Portland.</p></a>
+    <p>What the sources say, told with maps and pictures: the 1905 fair and its lake, Lafe Pence and the Scotch Nubbin, Lewis-Wiley and Westover Terraces, the dredges that filled the lake, and Lincoln Beachey's airship flight over Portland.</p></a>
   <a class="door" href="topography/"><span class="k">Maps &amp; data</span><h3>Historic topography</h3>
     <p>The ground before it was cut and filled: {n_drawings(surveys)} surveys traced into {n_features:,} contours and spot heights, free to download (CC BY 4.0).</p></a>
   <a class="door" href="fair/"><span class="k">The fair</span><h3>The 1905 Exposition</h3>
@@ -216,6 +216,10 @@ def main():
 
     stories = """
 <div class="list">
+  <div class="item"><h3><a href="fair/">Too Much Water</a></h3>
+    <div class="meta">Seven chapters &middot; 1902-1910</div>
+    <p>The 1905 world's fair told from the lake: the site nobody offered, the dam and pumps that held it, the cold nights
+    and sham battles, the wrecking of the halls, and the park Olmsted drew that was never made.</p></div>
   <div class="item"><h3><a href="pence/">Lafe Pence and the Scotch Nubbin</a></h3>
     <div class="meta">Draft &middot; seven chapters &middot; 1857-1923</div>
     <p>How a promoter set out to wash the West Hills into Guild's Lake: the water claims, the flume war in Macleay Park,
@@ -387,10 +391,10 @@ archive to work: the whole fairground in 3D as it stood in June 1905, and as map
 <figure class="overview"><a href="https://github.com/anthonyblackham/lewis-clark-1905-model/tree/main/gis"><img loading="lazy" src="https://raw.githubusercontent.com/anthonyblackham/lewis-clark-1905-model/main/gis/fair-map.png" alt="Map of the 1905 fair: buildings coloured by group, the lake, fence, walks, lawns, trees, lamps and statues"></a>
 <figcaption>The map data, drawn. Buildings are coloured by the ground plan's groups; the lake is at fair level.</figcaption></figure>
 
-<h2>Coming to this page</h2>
+<h2>The story</h2>
 <div class="doors">
-  <div class="door soon"><span class="k">Story</span><h3>The fair and the lake</h3>
-    <p>How a lake nobody wanted became a world's fair, and what the fair set off.</p></div>
+  <a class="door" href="../stories/fair/"><span class="k">Story</span><h3>Too Much Water</h3>
+    <p>How a lake nobody offered won Portland its world's fair, and what became of both, 1902-1910.</p></a>
 </div>
 
 <h2>Related</h2>
