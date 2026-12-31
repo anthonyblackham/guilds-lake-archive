@@ -5844,6 +5844,18 @@
      "source": "camera-matched model from two photos and the St. Louis Official Guide's pictures of Philip Martiny's fountains; probably those groups, position within about 10 ft, the platforms and backs assumed (small-buildings-model/README.md)"
     },
     {
+     "id": "lighthouse",
+     "name": "Model lighthouse",
+     "file": "detail-lighthouse-8ca9507e.bin",
+     "at": [
+      36.0,
+      2096.0,
+      20.1
+     ],
+     "rot_ccw_deg": 0.0,
+     "source": "camera-matched model from a rooftop photo (UO PH037 b228 00071), a night stereograph (LoC 2022653978) and the Morning Oregonian of 13 April 1905, p. 9 (60 ft high, a searchlight on top); position within about 30 ft across the view and 100 ft along it; the round section, gallery rail, searchlight and piles assumed (lighthouse-model/README.md)"
+    },
+    {
      "id": "fence",
      "name": "Boundary fence",
      "file": "detail-fence-6ccf5032.bin",
