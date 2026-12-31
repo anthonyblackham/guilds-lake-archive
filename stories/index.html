@@ -39,6 +39,10 @@ h2 { font: 600 24px/1.2 var(--serif); margin: 40px 0 10px }
 .door.feature img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9 }
 .door.feature .txt { padding: 22px 22px 20px; align-self: center }
 @media (max-width: 640px) { .door.feature { grid-template-columns: 1fr } }
+.doors.pics { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) }
+.pics .door { padding: 0; overflow: hidden }
+.pics .door img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover }
+.pics .door .txt { padding: 16px 20px 18px }
 .list { display: grid; gap: 14px }
 .item { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px }
 .item h3 { font: 600 20px/1.25 var(--serif); margin: 0 0 4px }
@@ -97,13 +101,18 @@ th { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacin
 </style></head>
 <body><div class="wrap">
 <nav class="top"><a href="../">Guild&#x27;s Lake Archive</a> <span class="here">Stories</span></nav>
-<header><h1>Stories</h1><p>Illustrated write-ups built from the archive's sources.</p></header>
+<header><h1>Stories</h1><p>Illustrated write-ups and interactive maps built from the archive's sources.</p></header>
 <main>
 <div class="list">
-  <div class="item"><h3><a href="fair/">Too Much Water</a></h3>
+  <div class="item"><h3><a href="fair/">Too Much Water: The 1905 Fair on Guild's Lake</a></h3>
     <div class="meta">Seven chapters &middot; 1902-1910</div>
     <p>The 1905 world's fair told from the lake: the site nobody offered, the dam and pumps that held it, the cold nights
     and sham battles, the wrecking of the halls, and the park Olmsted drew that was never made.</p></div>
+  <div class="item"><h3><a href="airship/">Over Portland by Airship</a></h3>
+    <div class="meta">Four chapters &middot; September 1905</div>
+    <p>Lincoln Beachey, an 18-year-old aeronaut, flies an airship from the Exposition to the roof of the Chamber of
+    Commerce and back: the newspaper accounts, Harry Murphy's drawing of the course, the route on today's city, and
+    the flight in the 3D model.</p></div>
   <div class="item"><h3><a href="pence/">Lafe Pence and the Scotch Nubbin</a></h3>
     <div class="meta">Seven chapters &middot; 1857-1923</div>
     <p>How a promoter set out to wash the West Hills into Guild's Lake: the water claims, the flume war in Macleay Park,
@@ -116,18 +125,17 @@ th { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacin
     <div class="meta">Five chapters &middot; 1921-1929</div>
     <p>The Port of Portland digs a new channel round Swan Island and pumps the river bottom into the lake: the railroads'
     terminal, the dredge Tualatin's record month, the owners' fill priced tract by tract, and what it all added up to.</p></div>
-  <div class="item"><h3><a href="subdivisions/">Platting the hills above Guild's Lake</a></h3>
-    <div class="meta">Interactive map &middot; 1882-1925</div>
-    <p>A year slider: the subdivisions around Westover Terraces, the Scotch Nubbin and the Industrial Center fill
-    site fill in as their plats were filed, alongside the sluicing and dredging that reshaped the ground under them.</p></div>
-  <div class="item"><h3><a href="development/">Cutting the hills, filling the lake</a></h3>
-    <div class="meta">Interactive 3D &middot; 1890-1985</div>
-    <p>A year slider over a small 3D model: each dated piece of ground taken off the hills or out of the river, and
-    where it went, from the first ship channel and Pence's sluicing to the Port's fill, Swan Island and Mocks Bottom.</p></div>
-  <div class="item"><h3><a href="airship/">Over Portland by Airship</a></h3>
-    <div class="meta">Four chapters &middot; September 1905</div>
-    <p>Lincoln Beachey, an 18-year-old aeronaut, flies an airship from the Exposition to the roof of the Chamber of
-    Commerce and back: the newspaper accounts, Harry Murphy's drawing of the course, the route on today's city, and
-    the flight in the 3D model.</p></div>
+</div>
+
+<h2>Interactive maps</h2>
+<div class="doors pics">
+  <a class="door" href="subdivisions/"><img loading="lazy" src="subdivisions/thumb.jpg" width="800" height="450" alt="Plats coloured by the year they were filed, over a shaded relief map">
+    <div class="txt"><span class="k">Year slider &middot; 1882-1925</span><h3>Plats by Year</h3>
+    <p>The subdivisions around Westover Terraces, the Scotch Nubbin and the Industrial Center appear as their plats were
+    filed, alongside the sluicing and dredging that reshaped the ground under them.</p></div></a>
+  <a class="door" href="development/"><img loading="lazy" src="development/thumb.jpg" width="800" height="450" alt="3D view of the hills and Guild's Lake with the cuts in blue and the fill in orange">
+    <div class="txt"><span class="k">3D year slider &middot; 1890-1985</span><h3>Earthmoving by Year</h3>
+    <p>Each dated piece of ground taken off the hills or out of the river, and where it went, from the first ship channel
+    and Pence's sluicing to the Port's fill, Swan Island and Mocks Bottom.</p></div></a>
 </div></main>
 </div></body></html>

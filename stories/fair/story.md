@@ -1,5 +1,5 @@
 ---
-title: Too Much Water
+title: Too Much Water: The 1905 Fair on Guild's Lake
 subtitle: The lake that won Portland its world's fair, and what became of both, 1902-1910
 status: Published 31 December 2026.
 ---
